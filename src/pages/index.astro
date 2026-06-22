@@ -1,0 +1,522 @@
+---
+const title = "EcoScout - pripravené dopyty pre technické firmy";
+---
+
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+<style is:global>
+    :root{
+      --es-text:#111827; --es-muted:#667085; --es-line:rgba(17,24,39,.08);
+      --es-green-dark:#128743; --es-green-soft:#e9f8ef; --es-red:#ef4444;
+      --es-red-soft:#fff1f1; --es-dark:#0f172a; --es-card:rgba(255,255,255,.84);
+      --es-shadow:0 22px 70px rgba(15,23,42,.075); --es-soft-shadow:0 12px 34px rgba(15,23,42,.055);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--es-text);
+      background:radial-gradient(circle at 0% 0%, rgba(53,198,111,.16), transparent 32rem),radial-gradient(circle at 100% 10%, rgba(53,198,111,.10), transparent 36rem),linear-gradient(180deg,#fbfcfb 0%,#f4f7f5 100%);
+      font-size:14px;line-height:1.45;
+    }
+    a{text-decoration:none;color:inherit}
+    .es-wrap{width:min(1440px,calc(100% - 72px));margin:0 auto}
+    .es-nav{position:sticky;top:12px;z-index:50;height:62px;margin:12px 0 10px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:28px;border:1px solid rgba(17,24,39,.08);background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-radius:999px;box-shadow:0 12px 35px rgba(15,23,42,.07)}
+    .es-brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.03em}
+    .es-brand-mark{width:34px;height:34px;border-radius:13px;background:linear-gradient(145deg,#43d77a,#18a152);color:#fff;display:grid;place-items:center;font-weight:950;box-shadow:0 12px 24px rgba(53,198,111,.28)}
+    .es-nav-links{display:flex;gap:28px;color:#475467;font-size:13px;font-weight:850}
+    .es-nav-cta,.es-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:13px;font-weight:900;padding:12px 19px;border:1px solid transparent;white-space:nowrap;background:var(--es-dark);color:#fff;box-shadow:0 15px 32px rgba(15,23,42,.16)}
+
+    .es-top{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:stretch;padding:26px 0 28px}
+    .es-card{background:var(--es-card);border:1px solid rgba(255,255,255,.84);backdrop-filter:blur(24px);border-radius:30px;box-shadow:var(--es-shadow)}
+    .es-savings{height:560px;padding:36px 34px;display:flex;flex-direction:column;justify-content:center}
+    .es-label{margin:0 0 22px;color:#64748b;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:950}
+    .es-save-list{display:grid}
+    .es-save-item{display:grid;grid-template-columns:58px 1fr;gap:17px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(17,24,39,.07)}
+    .es-save-item:last-child{border-bottom:0}
+    .es-icon,.es-panel-icon,.es-mini-icon,.es-status-icon{
+      display:flex;align-items:center;justify-content:center;background:var(--es-green-soft);color:var(--es-green-dark);flex-shrink:0;
+    }
+    .es-icon{width:48px;height:48px;border-radius:18px}
+    .es-panel-icon{width:38px;height:38px;border-radius:14px}
+    .es-mini-icon{width:36px;height:36px;border-radius:13px}
+    .es-status-icon{width:34px;height:34px;border-radius:13px}
+    .es-icon svg,.es-panel-icon svg,.es-mini-icon svg,.es-status-icon svg{display:block;flex:none;max-width:70%;max-height:70%;}
+    .es-save-copy strong{display:block;font-size:14px;letter-spacing:-.02em;margin-bottom:3px}
+    .es-save-copy span{display:block;color:var(--es-muted);font-size:12.5px;line-height:1.35;font-weight:650}
+
+    .es-output{height:560px;padding:34px;display:flex;flex-direction:column;min-width:0}
+    .es-output-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:23px}
+    .es-kicker{display:block;color:#64748b;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:950;margin-bottom:13px}
+    .es-output-title{margin:0;font-size:28px;line-height:1.05;letter-spacing:-.045em}
+    .es-score{display:flex;align-items:center;gap:18px;white-space:nowrap}
+    .es-score-pill{background:var(--es-green-soft);color:#0f8b45;border-radius:999px;padding:10px 14px;font-size:13px;font-weight:950}
+    .es-priority{font-size:13px;font-weight:900;color:#111827}
+    .es-lead-grid{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:16px;flex:1;min-height:0}
+    .es-panel{background:rgba(255,255,255,.64);border:1px solid var(--es-line);border-radius:24px;padding:19px;min-height:252px}
+    .es-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:15px;font-size:15px;font-weight:950;letter-spacing:-.02em}
+    .es-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(17,24,39,.065);font-size:13px}
+    .es-row:last-child{border-bottom:0}
+    .es-row span{color:#667085}
+    .es-row strong{text-align:right;font-weight:900;color:#111827}
+    .es-mount-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+    .es-mount{background:rgba(255,255,255,.68);border:1px solid var(--es-line);border-radius:17px;padding:12px 13px;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;min-height:68px}
+    .es-mount span:not(.es-mini-icon){display:block;color:#64748b;font-size:11px;font-weight:850;margin-bottom:2px}
+    .es-mount strong{display:block;font-size:13px;letter-spacing:-.01em}
+    .es-recommend{margin-top:16px;display:grid;grid-template-columns:178px 1fr;align-items:center;gap:14px;min-height:62px;padding:12px 16px;background:rgba(255,255,255,.68);border:1px solid var(--es-line);border-radius:18px;font-size:13.5px;font-weight:900}
+    .es-recommend-label{display:flex;align-items:center;gap:10px;color:#64748b;text-transform:uppercase;font-size:11px;letter-spacing:.1em;font-weight:950}
+
+    .es-bottom{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0 0 46px}
+    .es-bottom-card{padding:28px;min-height:286px}
+    .es-bottom-title{margin:0 0 22px;color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:950}
+    .es-compare-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .es-compare-box{border:1px solid var(--es-line);border-radius:22px;overflow:hidden;background:rgba(255,255,255,.64)}
+    .es-compare-head{display:flex;align-items:center;gap:12px;padding:17px 18px;font-size:16px;font-weight:950;letter-spacing:-.025em;border-bottom:1px solid rgba(17,24,39,.055)}
+    .es-bad .es-compare-head{background:var(--es-red-soft)}
+    .es-good .es-compare-head{background:var(--es-green-soft)}
+    .es-bad .es-status-icon{background:#fee2e2;color:var(--es-red)}
+    .es-bad .es-status-icon svg{stroke:var(--es-red)}
+    .es-good .es-status-icon{background:#dcfce7;color:var(--es-green-dark)}
+    .es-compare-list{display:grid;gap:0;padding:10px 18px 15px}
+    .es-compare-list div{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;font-weight:750;color:#344054}
+    .es-compare-list i{font-style:normal;font-weight:950;width:17px;flex:0 0 17px}
+    .es-bad .es-compare-list i{color:var(--es-red)}
+    .es-good .es-compare-list i{color:var(--es-green-dark)}
+    .es-modules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .es-module{border:1px solid var(--es-line);border-radius:22px;background:rgba(255,255,255,.64);padding:23px;min-height:188px}
+    .es-module-icon{width:50px;height:50px;border-radius:17px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--es-soft-shadow);margin-bottom:26px;line-height:1}
+    .es-emoji{font-size:25px;line-height:1;display:block}
+    .es-module h3{margin:0 0 10px;font-size:18px;letter-spacing:-.035em}
+    .es-module p{margin:0;color:var(--es-muted);font-size:13px;line-height:1.5;font-weight:650}
+    .es-cta{margin:0 0 46px;padding:36px 28px;text-align:center;background:var(--es-dark);color:#fff;border-radius:30px;box-shadow:0 28px 78px rgba(15,23,42,.18)}
+    .es-cta h2{margin:0 0 11px;font-size:30px;line-height:1.08;letter-spacing:-.055em}
+    .es-cta p{margin:0 auto 22px;max-width:620px;color:#cbd5e1;font-size:14px;line-height:1.55}
+    .es-cta .es-btn{background:#fff;color:#111827}
+    .es-footer{margin-top:10px;padding:32px 28px 38px;background:rgba(255,255,255,.74);border:1px solid rgba(17,24,39,.07);border-radius:28px 28px 0 0;color:#667085;font-size:13px}.es-footer strong{display:block;color:#111827;margin-bottom:5px}.es-footer-top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:20px}.es-footer-legal{display:flex;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(17,24,39,.07)}
+    @media(max-width:1100px){.es-top,.es-bottom{grid-template-columns:1fr}.es-savings,.es-output{height:auto}.es-lead-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){.es-wrap{width:min(100% - 28px,1440px)}.es-nav-links{display:none}.es-output-head,.es-score{flex-direction:column;align-items:flex-start}.es-mount-grid,.es-modules,.es-compare-row{grid-template-columns:1fr}.es-recommend{grid-template-columns:1fr}}
+  
+    /* Fix prekrývania riadku FVE/plánuje s mini kartami Kondenzát a Chýba */
+    .es-output{
+      height:590px;
+    }
+    .es-panel{
+      min-height:238px;
+      padding:16px 19px;
+      overflow:hidden;
+    }
+    .es-panel-head{
+      margin-bottom:10px;
+    }
+    .es-row{
+      padding:6px 0;
+      font-size:12.5px;
+      line-height:1.25;
+    }
+    .es-mount-grid{
+      margin-top:22px;
+    }
+
+
+    .es-pricing{padding:0 0 46px}
+    .es-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 20px}
+    .es-section-head h2{margin:0;font-size:34px;letter-spacing:-.055em;line-height:1.05}
+    .es-section-head p{margin:0;color:var(--es-muted);max-width:520px;font-weight:650}
+    .es-price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .es-price-card{position:relative;background:rgba(255,255,255,.78);border:1px solid var(--es-line);border-radius:28px;padding:28px;box-shadow:var(--es-soft-shadow)}
+    .es-price-card.featured{background:#fff;border-color:rgba(18,135,67,.25);box-shadow:0 26px 70px rgba(18,135,67,.13)}
+    .es-price-tag{position:absolute;right:22px;top:22px;background:var(--es-green-soft);color:var(--es-green-dark);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:950}
+    .es-price-card h3{margin:0 0 12px;font-size:22px;letter-spacing:-.04em}
+    .es-price{display:flex;align-items:flex-end;gap:6px;margin-bottom:18px}
+    .es-price strong{font-size:36px;line-height:1;letter-spacing:-.06em}
+    .es-price span{color:var(--es-muted);font-weight:800;margin-bottom:4px}
+    .es-price-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;color:#344054;font-weight:750}
+    .es-price-note{background:#f8fafc;border:1px solid var(--es-line);border-radius:18px;padding:14px 16px;margin:0 0 18px;color:#344054;font-weight:800;font-size:13px;line-height:1.55}
+    .es-price-note strong{display:block;margin-bottom:4px;color:#111827}
+    .es-price-card li::before{content:'✓';color:var(--es-green-dark);font-weight:950;margin-right:9px}
+    .es-secondary-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 18px;border:1px solid var(--es-line);font-weight:900;background:#fff;color:#111827}
+    .es-footer-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:0}
+    .es-footer-links a{color:#667085}
+    @media(max-width:900px){.es-price-grid{grid-template-columns:1fr}.es-section-head{display:block}.es-section-head p{margin-top:10px}}
+
+  
+.es-footer-pro{margin-top:56px;padding:0;background:#0f172a;border:0;border-radius:32px 32px 0 0;color:#d8e2ef;box-shadow:0 -20px 70px rgba(15,23,42,.10);overflow:hidden}.es-footer-grid{display:grid;grid-template-columns:1.6fr .8fr 1fr;gap:34px;padding:38px 36px}.es-footer-brand p{max-width:520px;color:#cbd5e1;font-weight:650;margin:14px 0 18px}.es-footer-logo{display:flex;align-items:center;gap:12px;color:#fff}.es-footer-contact{font-size:13px;line-height:1.75;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px}.es-footer-contact strong,.es-footer-col strong{color:#fff;margin-bottom:12px}.es-footer-contact a{color:#fff}.es-footer-col{display:grid;align-content:start;gap:10px}.es-footer-col a{color:#cbd5e1;font-weight:750}.es-footer-col a:hover{color:#fff}.es-footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 36px;border-top:1px solid rgba(255,255,255,.09);color:#94a3b8;font-size:12px;font-weight:700;background:rgba(0,0,0,.12)}@media(max-width:900px){.es-footer-grid{grid-template-columns:1fr;padding:28px 22px}.es-footer-bottom{padding:16px 22px}.es-footer-pro{border-radius:24px 24px 0 0}}
+
+
+/* EcoScout jednotný footer a cookies – finálna verzia */
+.es-site-footer{
+  width:min(1180px, calc(100% - 44px)) !important;
+  margin:56px auto 0 !important;
+  padding:0 !important;
+  background:#0f172a !important;
+  color:#cbd5e1 !important;
+  border:0 !important;
+  border-radius:30px 30px 0 0 !important;
+  box-shadow:0 -18px 60px rgba(15,23,42,.10) !important;
+  overflow:hidden !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  text-align:left !important;
+}
+.es-site-footer__grid{
+  display:grid !important;
+  grid-template-columns:1fr 1fr 1.15fr !important;
+  gap:48px !important;
+  padding:40px 42px 34px !important;
+  align-items:start !important;
+}
+.es-site-footer__col{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  min-width:0 !important;
+  font-size:13px !important;
+  line-height:1.55 !important;
+  color:#cbd5e1 !important;
+}
+.es-site-footer__col strong{
+  display:block !important;
+  color:#ffffff !important;
+  font-size:13px !important;
+  line-height:1.2 !important;
+  margin:0 0 8px !important;
+  letter-spacing:.01em !important;
+  font-weight:900 !important;
+}
+.es-site-footer a{
+  color:#cbd5e1 !important;
+  text-decoration:none !important;
+  font-weight:750 !important;
+}
+.es-site-footer a:hover{color:#ffffff !important;}
+.es-site-footer__contact p{
+  margin:0 0 6px !important;
+  color:#cbd5e1 !important;
+  font-weight:650 !important;
+}
+.es-site-footer__bottom{
+  display:block !important;
+  padding:17px 42px !important;
+  border-top:1px solid rgba(255,255,255,.09) !important;
+  color:#94a3b8 !important;
+  font-size:12px !important;
+  line-height:1.4 !important;
+  font-weight:700 !important;
+  background:rgba(0,0,0,.12) !important;
+}
+.es-cookie-banner{
+  position:fixed !important;
+  left:50% !important;
+  bottom:22px !important;
+  transform:translateX(-50%) !important;
+  width:min(900px, calc(100% - 32px)) !important;
+  z-index:9999 !important;
+  display:none !important;
+  padding:18px !important;
+  background:rgba(255,255,255,.97) !important;
+  color:#111827 !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  border-radius:22px !important;
+  box-shadow:0 24px 70px rgba(15,23,42,.18) !important;
+  backdrop-filter:blur(18px) !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+}
+.es-cookie-banner.is-visible{display:block !important;}
+.es-cookie-content{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+}
+.es-cookie-text h3{
+  margin:0 0 6px !important;
+  font-size:17px !important;
+  line-height:1.2 !important;
+  letter-spacing:-.03em !important;
+  color:#111827 !important;
+}
+.es-cookie-text p{
+  margin:0 !important;
+  max-width:620px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.5 !important;
+  font-weight:650 !important;
+}
+.es-cookie-actions{
+  display:flex !important;
+  gap:10px !important;
+  flex-wrap:wrap !important;
+  justify-content:flex-end !important;
+  min-width:280px !important;
+}
+.es-cookie-btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:40px !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  background:#fff !important;
+  color:#111827 !important;
+  border-radius:999px !important;
+  padding:10px 14px !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  font-weight:900 !important;
+  cursor:pointer !important;
+  white-space:nowrap !important;
+  text-decoration:none !important;
+  font-family:inherit !important;
+}
+.es-cookie-btn.primary{
+  background:#0f172a !important;
+  color:#fff !important;
+  border-color:#0f172a !important;
+}
+.es-cookie-settings{
+  display:none !important;
+  margin-top:14px !important;
+  padding-top:14px !important;
+  border-top:1px solid rgba(17,24,39,.08) !important;
+}
+.es-cookie-settings.is-open{display:grid !important;gap:10px !important;}
+.es-cookie-option{
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:10px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.45 !important;
+  font-weight:650 !important;
+}
+.es-cookie-option input{width:auto !important;margin:2px 0 0 !important;padding:0 !important;}
+.es-cookie-actions.settings-actions{justify-content:flex-start !important;min-width:0 !important;margin-top:4px !important;}
+.es-cookie-fab{
+  position:fixed !important;
+  left:18px !important;
+  bottom:18px !important;
+  z-index:9998 !important;
+  width:44px !important;
+  height:44px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  background:#0f172a !important;
+  color:#fff !important;
+  box-shadow:0 16px 45px rgba(15,23,42,.24) !important;
+  display:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+  cursor:pointer !important;
+  font-size:19px !important;
+}
+.es-cookie-fab.is-visible{display:flex !important;}
+@media(max-width:900px){
+  .es-site-footer{width:min(100% - 28px,1180px) !important;margin-top:40px !important;border-radius:24px 24px 0 0 !important;}
+  .es-site-footer__grid{grid-template-columns:1fr !important;gap:28px !important;padding:30px 24px 26px !important;}
+  .es-site-footer__bottom{padding:16px 24px !important;}
+  .es-cookie-banner{bottom:14px !important;width:calc(100% - 28px) !important;padding:16px !important;border-radius:18px !important;}
+  .es-cookie-content{display:block !important;}
+  .es-cookie-actions{justify-content:flex-start !important;margin-top:14px !important;min-width:0 !important;}
+  .es-cookie-fab{left:14px !important;bottom:14px !important;}
+}
+
+</style>
+
+<style id="ecoscout-footer-cookie-final-css" is:global>
+.ec-final-footer{width:min(1180px,calc(100% - 44px))!important;margin:56px auto 0!important;padding:0!important;background:#0f172a!important;color:#cbd5e1!important;border:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -18px 60px rgba(15,23,42,.10)!important;overflow:hidden!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-align:left!important;display:block!important;clear:both!important}.ec-final-footer *{box-sizing:border-box!important}.ec-final-footer__grid{display:grid!important;grid-template-columns:1fr 1fr 1.15fr!important;gap:48px!important;padding:40px 42px 34px!important;align-items:start!important}.ec-final-footer__col{display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important;font-size:13px!important;line-height:1.55!important;color:#cbd5e1!important;margin:0!important;padding:0!important}.ec-final-footer__col strong{display:block!important;color:#fff!important;font-size:13px!important;line-height:1.2!important;margin:0 0 8px!important;letter-spacing:.01em!important;font-weight:900!important}.ec-final-footer a{color:#cbd5e1!important;text-decoration:none!important;font-weight:750!important}.ec-final-footer a:hover{color:#fff!important}.ec-final-footer__contact p{margin:0 0 6px!important;color:#cbd5e1!important;font-weight:650!important}.ec-final-footer__bottom{display:block!important;padding:17px 42px!important;border-top:1px solid rgba(255,255,255,.09)!important;color:#94a3b8!important;font-size:12px!important;line-height:1.4!important;font-weight:700!important;background:rgba(0,0,0,.12)!important}.ec-cookie-fab{position:fixed!important;left:18px!important;bottom:18px!important;z-index:10000!important;width:42px!important;height:42px!important;border-radius:999px!important;border:1px solid rgba(17,24,39,.10)!important;background:#0f172a!important;color:#fff!important;box-shadow:0 12px 30px rgba(15,23,42,.22)!important;display:none!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;font-size:18px!important}.ec-cookie-fab.is-visible{display:flex!important}.ec-cookie-banner{position:fixed!important;left:50%!important;bottom:22px!important;transform:translateX(-50%)!important;width:min(900px,calc(100% - 32px))!important;z-index:9999!important;display:none!important;padding:18px!important;background:rgba(255,255,255,.97)!important;color:#111827!important;border:1px solid rgba(17,24,39,.10)!important;border-radius:22px!important;box-shadow:0 24px 70px rgba(15,23,42,.18)!important;backdrop-filter:blur(18px)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}.ec-cookie-banner.is-visible{display:block!important}.ec-cookie-content{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:20px!important}.ec-cookie-text h3{margin:0 0 6px!important;font-size:17px!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#111827!important}.ec-cookie-text p{margin:0!important;max-width:620px!important;color:#475467!important;font-size:13px!important;line-height:1.5!important;font-weight:650!important}.ec-cookie-actions{display:flex!important;gap:8px!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;min-width:300px!important}.ec-cookie-btn{appearance:none!important;border:1px solid rgba(17,24,39,.10)!important;background:#fff!important;color:#111827!important;border-radius:999px!important;padding:10px 14px!important;font-size:12px!important;font-weight:900!important;cursor:pointer!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}.ec-cookie-btn.primary{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}.ec-cookie-settings{display:none!important;margin-top:14px!important;padding-top:14px!important;border-top:1px solid rgba(17,24,39,.08)!important}.ec-cookie-settings.is-open{display:grid!important;gap:10px!important}.ec-cookie-option{display:flex!important;align-items:center!important;gap:8px!important;color:#344054!important;font-size:13px!important;font-weight:650!important}.ec-cookie-option input{width:auto!important;margin:0!important}.ec-cookie-actions.settings-actions{justify-content:flex-start!important;min-width:0!important;margin-top:2px!important}@media(max-width:900px){.ec-final-footer{width:min(100% - 28px,1180px)!important;margin-top:40px!important;border-radius:24px 24px 0 0!important}.ec-final-footer__grid{grid-template-columns:1fr!important;gap:28px!important;padding:30px 24px 26px!important}.ec-final-footer__bottom{padding:16px 24px!important}.ec-cookie-banner{bottom:14px!important;width:calc(100% - 28px)!important;padding:16px!important;border-radius:18px!important}.ec-cookie-content{display:block!important}.ec-cookie-actions{justify-content:flex-start!important;margin-top:14px!important;min-width:0!important}.ec-cookie-fab{left:14px!important;bottom:14px!important}}
+</style>
+
+</head>
+<body>
+  <div class="es-wrap">
+    <nav class="es-nav">
+      <a class="es-brand" href="/"><span class="es-brand-mark">E</span><span>EcoScout</span></a>
+      <div class="es-nav-links"><a href="/#vystup">Výstup</a><a href="/cennik">Cenník</a><a href="/formular">Demo formulár</a><a href="/integracia">Vloženie na web</a><a href="/kontakt">Kontakt</a></div>
+      <a class="es-nav-cta" href="/kontakt">Rezervovať ukážku</a>
+    </nav>
+
+    <main>
+      <section class="es-top" id="vystup">
+        <aside class="es-card es-savings" id="uspora">
+          <p class="es-label">Čo vám to ušetrí</p>
+          <div class="es-save-list">
+            <div class="es-save-item"><span class="es-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg></span><div class="es-save-copy"><strong>Menej zisťovania po telefóne</strong><span>Základné údaje má firma vopred.</span></div></div>
+            <div class="es-save-item"><span class="es-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></span><div class="es-save-copy"><strong>Menej dopĺňania podkladov</strong><span>Zákazník vie, aké fotky a údaje má dodať.</span></div></div>
+            <div class="es-save-item"><span class="es-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg></span><div class="es-save-copy"><strong>Menej času na prípravu ponuky</strong><span>Technika, rozpočet a priority sú na jednom mieste.</span></div></div>
+            <div class="es-save-item"><span class="es-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 8l6 .8-4.5 4.3 1.1 6.1L12 16.2 6.4 19.2l1.1-6.1L3 8.8 9 8z"/></svg></span><div class="es-save-copy"><strong>Lepšie pripravené obhliadky</strong><span>Pred výjazdom je jasné, čo treba preveriť.</span></div></div>
+            <div class="es-save-item"><span class="es-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="es-save-copy"><strong>Viac času na reálne zákazky</strong><span>Obchodník sa sústredí na pripravených zákazníkov.</span></div></div>
+          </div>
+        </aside>
+
+        <section class="es-card es-output">
+          <div class="es-output-head">
+            <div><span class="es-kicker">Ukážka výstupu pre firmu</span><h1 class="es-output-title">Tepelné čerpadlo</h1></div>
+            <div class="es-score"><span class="es-score-pill">82 / 100</span><span class="es-priority">Vysoká priorita</span></div>
+          </div>
+
+          <div class="es-lead-grid">
+            <div class="es-panel"><div class="es-panel-head"><span class="es-panel-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span>Zákazník</div>
+              <div class="es-row"><span>Meno</span><strong>Ján Novák</strong></div><div class="es-row"><span>Telefón</span><strong>0912 345 678</strong></div><div class="es-row"><span>Lokalita</span><strong>Žilinský kraj</strong></div><div class="es-row"><span>Termín</span><strong>do 3 mesiacov</strong></div><div class="es-row"><span>Rozpočet</span><strong>15 000 €</strong></div>
+            </div>
+            <div class="es-panel"><div class="es-panel-head"><span class="es-panel-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18v3h3l6.7-6.7a4 4 0 0 0 5-5l-2.9 2.9-3-3z"/></svg></span>Technické údaje</div>
+              <div class="es-row"><span>Vykurovaná plocha</span><strong>150 m²</strong></div><div class="es-row"><span>Tepelná strata</span><strong>9 kW</strong></div><div class="es-row"><span>Vykurovanie</span><strong>veľké radiátory</strong></div><div class="es-row"><span>Elektrika</span><strong>3×25 A</strong></div><div class="es-row"><span>Pôvodný zdroj</span><strong>plyn</strong></div><div class="es-row"><span>FVE</span><strong>plánuje</strong></div>
+            </div>
+            <div class="es-panel"><div class="es-panel-head"><span class="es-panel-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 17V9"/><path d="M12 17V5"/><path d="M18 17v-7"/></svg></span>Ekonomika</div>
+              <div class="es-row"><span>Ročné náklady dnes</span><strong>2 400 €</strong></div><div class="es-row"><span>Odhad úspory</span><strong>1 350 €/rok</strong></div><div class="es-row"><span>Dotácia</span><strong>4 370 €</strong></div><div class="es-row"><span>Návratnosť</span><strong>8 rokov</strong></div>
+            </div>
+          </div>
+
+          <div class="es-mount-grid">
+            <div class="es-mount"><span class="es-mini-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-5.4 7-12A7 7 0 0 0 5 10c0 6.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><span>Miesto pre jednotku</span><strong>áno</strong></div></div>
+            <div class="es-mount"><span class="es-mini-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2s6 6.5 6 12a6 6 0 0 1-12 0c0-5.5 6-12 6-12z"/></svg></span><div><span>Kondenzát</span><strong>pripraviť odvod</strong></div></div>
+            <div class="es-mount"><span class="es-mini-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></span><div><span>Hluk</span><strong>preveriť susedov</strong></div></div>
+            <div class="es-mount"><span class="es-mini-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><div><span>Chýba</span><strong>fotka kotolne</strong></div></div>
+            <div class="es-mount"><span class="es-mini-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M4 22h16"/></svg></span><div><span>Ďalší krok</span><strong>volať dnes</strong></div></div>
+          </div>
+
+          <div class="es-recommend"><div class="es-recommend-label"><span class="es-mini-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-5"/></svg></span>Odporúčanie</div><strong>Kontaktovať dnes. Pred obhliadkou doplniť fotku kotolne a radiátorov.</strong></div>
+        </section>
+      </section>
+
+      <section class="es-bottom">
+        <section class="es-card es-bottom-card" id="uspora">
+          <h2 class="es-bottom-title">Bežný formulár vs. EcoScout</h2>
+          <div class="es-compare-row">
+            <div class="es-compare-box es-bad"><div class="es-compare-head"><span class="es-status-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Bežný formulár</div><div class="es-compare-list"><div><i>×</i> iba meno, telefón a poznámka</div><div><i>×</i> technické údaje sa zisťujú dodatočne</div><div><i>×</i> fotky a podklady chýbajú</div><div><i>×</i> obchodník nevie prioritu</div></div></div>
+            <div class="es-compare-box es-good"><div class="es-compare-head"><span class="es-status-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#128743" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-5"/></svg></span>EcoScout</div><div class="es-compare-list"><div><i>✓</i> technika, rozpočet a termín vopred</div><div><i>✓</i> skóre a odporúčanie pre obchodníka</div><div><i>✓</i> jasné chýbajúce podklady</div><div><i>✓</i> lepšie pripravený prvý kontakt</div></div></div>
+          </div>
+        </section>
+
+        <section class="es-card es-bottom-card" id="moduly">
+          <h2 class="es-bottom-title">Pre ktoré oblasti je EcoScout</h2>
+          <div class="es-modules">
+            <article class="es-module"><div class="es-module-icon"><span class="es-emoji">☀️</span></div><h3>Fotovoltaika</h3><p>Spotreba, strecha, orientácia, tienenie, dotácia, návratnosť a podklady pre návrh.</p></article>
+            <article class="es-module"><div class="es-module-icon"><span class="es-emoji">🌡️</span></div><h3>Tepelné čerpadlá</h3><p>Vykurovanie, plocha, tepelná strata, pôvodný zdroj, elektrika, dotácia a montážne riziká.</p></article>
+            <article class="es-module"><div class="es-module-icon"><span class="es-emoji">❄️</span></div><h3>Klimatizácie</h3><p>Miestnosti, výkon, umiestnenie jednotiek, kondenzát, elektrika a prevádzkové náklady.</p></article>
+          </div>
+        </section>
+      </section>
+
+
+      <section class="es-pricing es-pricing-compact" id="cennik">
+        <div class="es-section-head">
+          <div>
+            <p class="es-label">Cenník</p>
+            <h2>Jednoduchá cena podľa rozsahu používania.</h2>
+          </div>
+          <p>EcoScout si vložíte na svoj web ako formulár. Detailný rozpis počtu formulárov a mesačných vyplnení nájdete v kompletnom cenníku.</p>
+        </div>
+        <div class="es-price-grid es-price-grid-compact">
+          <article class="es-price-card es-price-card-compact">
+            <h3>Starter</h3>
+            <div class="es-price"><strong>49 €</strong><span>/ mes.</span></div>
+          </article>
+          <article class="es-price-card es-price-card-compact featured">
+            <span class="es-price-tag">Odporúčané</span>
+            <h3>Professional</h3>
+            <div class="es-price"><strong>od 99 €</strong><span>/ mes.</span></div>
+          </article>
+          <article class="es-price-card es-price-card-compact">
+            <h3>Enterprise</h3>
+            <div class="es-price"><strong>Individuálne</strong></div>
+          </article>
+        </div>
+        <div class="es-pricing-action">
+          <a class="es-btn" href="/cennik">Zobraziť kompletný cenník</a>
+        </div>
+      </section>
+
+      <section class="es-cta" id="kontakt">
+        <h2>Ukážeme vám, ako môže vyzerať pripravený dopyt.</h2>
+        <p>Krátka online ukážka. Ukážeme, aké údaje dostane firma pred prvým kontaktom.</p>
+        <a class="es-btn" href="/kontakt">Rezervovať online ukážku</a>
+      </section>
+
+
+<footer class="ec-final-footer">
+  <div class="ec-final-footer__grid">
+    <nav class="ec-final-footer__col" aria-label="Zákaznícka podpora">
+      <strong>Zákaznícka podpora</strong>
+      <a href="/o-produkte">O produkte</a>
+      <a href="/#vystup">Ukážka výstupu</a>
+      <a href="/cennik">Cenník</a>
+      <a href="/formular">Demo formulár</a>
+      <a href="/integracia">Vloženie na web</a>
+      <a href="/faq">Najčastejšie otázky</a>
+      <a href="/kontakt">Kontakt</a>
+    </nav>
+    <nav class="ec-final-footer__col" aria-label="Dôležité informácie">
+      <strong>Dôležité informácie</strong>
+      <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>
+      <a href="/gdpr">GDPR</a>
+      <a href="/cookies">Cookies</a>
+      <a href="/obchodne-podmienky">Obchodné podmienky</a>
+      <a href="/reklamacne-podmienky">Reklamačné podmienky</a>
+      <a href="/spracovanie-udajov">Spracovanie údajov</a>
+      <a href="/vylucenie-zodpovednosti">Vylúčenie zodpovednosti</a>
+    </nav>
+    <div class="ec-final-footer__col ec-final-footer__contact">
+      <strong>Prevádzkovateľ</strong>
+      <p>Roman Babčan INkarus<br>Tajov 265, 976 34 Tajov</p>
+      <p>IČO: 37 328 344<br>DIČ: 1020059920<br>IČ DPH: SK1020059920</p>
+      <p><a href="tel:+421917859206">+421 917 859 206</a><br><a href="mailto:info@ecoscout.sk">info@ecoscout.sk</a></p>
+    </div>
+  </div>
+  <div class="ec-final-footer__bottom">© 2026 EcoScout. Všetky práva vyhradené.</div>
+</footer>
+</main>
+  </div>
+
+<button class="ec-cookie-fab" id="ecCookieFab" type="button" aria-label="Upraviť nastavenie cookies">🍪</button>
+<div class="ec-cookie-banner" id="ecCookieBanner" role="dialog" aria-live="polite" aria-label="Nastavenie cookies">
+  <div class="ec-cookie-content">
+    <div class="ec-cookie-text">
+      <h3>Používame cookies</h3>
+      <p>Cookies používame na správne fungovanie webu, základné meranie návštevnosti a zlepšovanie služieb.</p>
+    </div>
+    <div class="ec-cookie-actions">
+      <button class="ec-cookie-btn" type="button" data-cookie-settings>Nastavenia</button>
+      <button class="ec-cookie-btn" type="button" data-cookie-necessary>Len nevyhnutné</button>
+      <button class="ec-cookie-btn primary" type="button" data-cookie-all>Prijať všetko</button>
+    </div>
+  </div>
+  <div class="ec-cookie-settings" id="ecCookieSettings">
+    <label class="ec-cookie-option"><input type="checkbox" checked disabled> Nevyhnutné cookies – potrebné na fungovanie webu.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieAnalytics"> Analytické cookies – pomáhajú nám zlepšovať web.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieMarketing"> Marketingové cookies – pomáhajú vyhodnocovať kampane.</label>
+    <div class="ec-cookie-actions settings-actions">
+      <button class="ec-cookie-btn primary" type="button" data-cookie-save>Uložiť nastavenie</button>
+      <a class="ec-cookie-btn" href="/cookies">Viac informácií</a>
+    </div>
+  </div>
+</div>
+<script is:inline>
+(() => {
+  const key = 'ecoscout_cookie_choice_v3';
+  const banner = document.getElementById('ecCookieBanner');
+  const fab = document.getElementById('ecCookieFab');
+  const settings = document.getElementById('ecCookieSettings');
+  if (!banner || !fab) return;
+  const saved = localStorage.getItem(key);
+  const showFab = () => fab.classList.add('is-visible');
+  const hideBanner = () => banner.classList.remove('is-visible');
+  const showBanner = () => { banner.classList.add('is-visible'); fab.classList.remove('is-visible'); };
+  const save = (value) => { localStorage.setItem(key, JSON.stringify(value)); hideBanner(); showFab(); };
+  if (saved) showFab(); else showBanner();
+  fab.addEventListener('click', showBanner);
+  banner.querySelector('[data-cookie-all]')?.addEventListener('click', () => save({necessary:true, analytics:true, marketing:true}));
+  banner.querySelector('[data-cookie-necessary]')?.addEventListener('click', () => save({necessary:true, analytics:false, marketing:false}));
+  banner.querySelector('[data-cookie-settings]')?.addEventListener('click', () => settings?.classList.toggle('is-open'));
+  banner.querySelector('[data-cookie-save]')?.addEventListener('click', () => save({
+    necessary:true,
+    analytics: Boolean(document.getElementById('ecCookieAnalytics')?.checked),
+    marketing: Boolean(document.getElementById('ecCookieMarketing')?.checked)
+  }));
+})();
+</script>
+
+</body>
+</html>

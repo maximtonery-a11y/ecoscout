@@ -1,0 +1,1615 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoScout - formulár pre fotovoltaiku</title>
+<style is:global>
+
+
+/* EcoScout jednotný footer a cookies – finálna verzia */
+.es-site-footer{
+  width:min(1180px, calc(100% - 44px)) !important;
+  margin:56px auto 0 !important;
+  padding:0 !important;
+  background:#0f172a !important;
+  color:#cbd5e1 !important;
+  border:0 !important;
+  border-radius:30px 30px 0 0 !important;
+  box-shadow:0 -18px 60px rgba(15,23,42,.10) !important;
+  overflow:hidden !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  text-align:left !important;
+}
+.es-site-footer__grid{
+  display:grid !important;
+  grid-template-columns:1fr 1fr 1.15fr !important;
+  gap:48px !important;
+  padding:40px 42px 34px !important;
+  align-items:start !important;
+}
+.es-site-footer__col{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  min-width:0 !important;
+  font-size:13px !important;
+  line-height:1.55 !important;
+  color:#cbd5e1 !important;
+}
+.es-site-footer__col strong{
+  display:block !important;
+  color:#ffffff !important;
+  font-size:13px !important;
+  line-height:1.2 !important;
+  margin:0 0 8px !important;
+  letter-spacing:.01em !important;
+  font-weight:900 !important;
+}
+.es-site-footer a{
+  color:#cbd5e1 !important;
+  text-decoration:none !important;
+  font-weight:750 !important;
+}
+.es-site-footer a:hover{color:#ffffff !important;}
+.es-site-footer__contact p{
+  margin:0 0 6px !important;
+  color:#cbd5e1 !important;
+  font-weight:650 !important;
+}
+.es-site-footer__bottom{
+  display:block !important;
+  padding:17px 42px !important;
+  border-top:1px solid rgba(255,255,255,.09) !important;
+  color:#94a3b8 !important;
+  font-size:12px !important;
+  line-height:1.4 !important;
+  font-weight:700 !important;
+  background:rgba(0,0,0,.12) !important;
+}
+.es-cookie-banner{
+  position:fixed !important;
+  left:50% !important;
+  bottom:22px !important;
+  transform:translateX(-50%) !important;
+  width:min(900px, calc(100% - 32px)) !important;
+  z-index:9999 !important;
+  display:none !important;
+  padding:18px !important;
+  background:rgba(255,255,255,.97) !important;
+  color:#111827 !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  border-radius:22px !important;
+  box-shadow:0 24px 70px rgba(15,23,42,.18) !important;
+  backdrop-filter:blur(18px) !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+}
+.es-cookie-banner.is-visible{display:block !important;}
+.es-cookie-content{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+}
+.es-cookie-text h3{
+  margin:0 0 6px !important;
+  font-size:17px !important;
+  line-height:1.2 !important;
+  letter-spacing:-.03em !important;
+  color:#111827 !important;
+}
+.es-cookie-text p{
+  margin:0 !important;
+  max-width:620px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.5 !important;
+  font-weight:650 !important;
+}
+.es-cookie-actions{
+  display:flex !important;
+  gap:10px !important;
+  flex-wrap:wrap !important;
+  justify-content:flex-end !important;
+  min-width:280px !important;
+}
+.es-cookie-btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:40px !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  background:#fff !important;
+  color:#111827 !important;
+  border-radius:999px !important;
+  padding:10px 14px !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  font-weight:900 !important;
+  cursor:pointer !important;
+  white-space:nowrap !important;
+  text-decoration:none !important;
+  font-family:inherit !important;
+}
+.es-cookie-btn.primary{
+  background:#0f172a !important;
+  color:#fff !important;
+  border-color:#0f172a !important;
+}
+.es-cookie-settings{
+  display:none !important;
+  margin-top:14px !important;
+  padding-top:14px !important;
+  border-top:1px solid rgba(17,24,39,.08) !important;
+}
+.es-cookie-settings.is-open{display:grid !important;gap:10px !important;}
+.es-cookie-option{
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:10px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.45 !important;
+  font-weight:650 !important;
+}
+.es-cookie-option input{width:auto !important;margin:2px 0 0 !important;padding:0 !important;}
+.es-cookie-actions.settings-actions{justify-content:flex-start !important;min-width:0 !important;margin-top:4px !important;}
+.es-cookie-fab{
+  position:fixed !important;
+  left:18px !important;
+  bottom:18px !important;
+  z-index:9998 !important;
+  width:44px !important;
+  height:44px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  background:#0f172a !important;
+  color:#fff !important;
+  box-shadow:0 16px 45px rgba(15,23,42,.24) !important;
+  display:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+  cursor:pointer !important;
+  font-size:19px !important;
+}
+.es-cookie-fab.is-visible{display:flex !important;}
+@media(max-width:900px){
+  .es-site-footer{width:min(100% - 28px,1180px) !important;margin-top:40px !important;border-radius:24px 24px 0 0 !important;}
+  .es-site-footer__grid{grid-template-columns:1fr !important;gap:28px !important;padding:30px 24px 26px !important;}
+  .es-site-footer__bottom{padding:16px 24px !important;}
+  .es-cookie-banner{bottom:14px !important;width:calc(100% - 28px) !important;padding:16px !important;border-radius:18px !important;}
+  .es-cookie-content{display:block !important;}
+  .es-cookie-actions{justify-content:flex-start !important;margin-top:14px !important;min-width:0 !important;}
+  .es-cookie-fab{left:14px !important;bottom:14px !important;}
+}
+
+</style>
+
+<style id="ecoscout-footer-cookie-final-css" is:global>
+.ec-final-footer{width:min(1180px,calc(100% - 44px))!important;margin:56px auto 0!important;padding:0!important;background:#0f172a!important;color:#cbd5e1!important;border:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -18px 60px rgba(15,23,42,.10)!important;overflow:hidden!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-align:left!important;display:block!important;clear:both!important}.ec-final-footer *{box-sizing:border-box!important}.ec-final-footer__grid{display:grid!important;grid-template-columns:1fr 1fr 1.15fr!important;gap:48px!important;padding:40px 42px 34px!important;align-items:start!important}.ec-final-footer__col{display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important;font-size:13px!important;line-height:1.55!important;color:#cbd5e1!important;margin:0!important;padding:0!important}.ec-final-footer__col strong{display:block!important;color:#fff!important;font-size:13px!important;line-height:1.2!important;margin:0 0 8px!important;letter-spacing:.01em!important;font-weight:900!important}.ec-final-footer a{color:#cbd5e1!important;text-decoration:none!important;font-weight:750!important}.ec-final-footer a:hover{color:#fff!important}.ec-final-footer__contact p{margin:0 0 6px!important;color:#cbd5e1!important;font-weight:650!important}.ec-final-footer__bottom{display:block!important;padding:17px 42px!important;border-top:1px solid rgba(255,255,255,.09)!important;color:#94a3b8!important;font-size:12px!important;line-height:1.4!important;font-weight:700!important;background:rgba(0,0,0,.12)!important}.ec-cookie-fab{position:fixed!important;left:18px!important;bottom:18px!important;z-index:10000!important;width:42px!important;height:42px!important;border-radius:999px!important;border:1px solid rgba(17,24,39,.10)!important;background:#0f172a!important;color:#fff!important;box-shadow:0 12px 30px rgba(15,23,42,.22)!important;display:none!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;font-size:18px!important}.ec-cookie-fab.is-visible{display:flex!important}.ec-cookie-banner{position:fixed!important;left:50%!important;bottom:22px!important;transform:translateX(-50%)!important;width:min(900px,calc(100% - 32px))!important;z-index:9999!important;display:none!important;padding:18px!important;background:rgba(255,255,255,.97)!important;color:#111827!important;border:1px solid rgba(17,24,39,.10)!important;border-radius:22px!important;box-shadow:0 24px 70px rgba(15,23,42,.18)!important;backdrop-filter:blur(18px)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}.ec-cookie-banner.is-visible{display:block!important}.ec-cookie-content{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:20px!important}.ec-cookie-text h3{margin:0 0 6px!important;font-size:17px!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#111827!important}.ec-cookie-text p{margin:0!important;max-width:620px!important;color:#475467!important;font-size:13px!important;line-height:1.5!important;font-weight:650!important}.ec-cookie-actions{display:flex!important;gap:8px!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;min-width:300px!important}.ec-cookie-btn{appearance:none!important;border:1px solid rgba(17,24,39,.10)!important;background:#fff!important;color:#111827!important;border-radius:999px!important;padding:10px 14px!important;font-size:12px!important;font-weight:900!important;cursor:pointer!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}.ec-cookie-btn.primary{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}.ec-cookie-settings{display:none!important;margin-top:14px!important;padding-top:14px!important;border-top:1px solid rgba(17,24,39,.08)!important}.ec-cookie-settings.is-open{display:grid!important;gap:10px!important}.ec-cookie-option{display:flex!important;align-items:center!important;gap:8px!important;color:#344054!important;font-size:13px!important;font-weight:650!important}.ec-cookie-option input{width:auto!important;margin:0!important}.ec-cookie-actions.settings-actions{justify-content:flex-start!important;min-width:0!important;margin-top:2px!important}@media(max-width:900px){.ec-final-footer{width:min(100% - 28px,1180px)!important;margin-top:40px!important;border-radius:24px 24px 0 0!important}.ec-final-footer__grid{grid-template-columns:1fr!important;gap:28px!important;padding:30px 24px 26px!important}.ec-final-footer__bottom{padding:16px 24px!important}.ec-cookie-banner{bottom:14px!important;width:calc(100% - 28px)!important;padding:16px!important;border-radius:18px!important}.ec-cookie-content{display:block!important}.ec-cookie-actions{justify-content:flex-start!important;margin-top:14px!important;min-width:0!important}.ec-cookie-fab{left:14px!important;bottom:14px!important}}
+</style>
+
+</head>
+
+<body>
+  <nav class="demo-sticky-nav">
+    <a class="demo-sticky-brand" href="/"><span class="demo-sticky-mark">E</span><span>EcoScout</span></a>
+    <div class="demo-sticky-links"><a href="/">Domov</a><a href="/formular">Demo formuláre</a><a href="/cennik">Cenník</a><a href="/integracia">Vloženie na web</a><a href="/kontakt">Kontakt</a></div>
+    <a class="demo-sticky-btn" href="/">Späť domov</a>
+  </nav>
+
+  <main class="page">
+    <section class="wizard">
+      <div class="badge">EcoScout • Fotovoltaika</div>
+      <h1>Inteligentný formulár fotovoltaiky</h1>
+      <p class="intro">
+        Vetvený formulár s finálnym odporúčaním podľa hlavného cieľa zákazníka, návratnosti, techniky a výrobného potenciálu.
+      </p>
+
+      <div class="progress"><span id="progressBar"></span></div>
+
+      <div id="questionBox">
+        <h2 class="question" id="questionText"></h2>
+        <div class="help" id="helpBox"></div>
+        <div id="inputBox"></div>
+        <div class="actions">
+          <button class="btn btn-secondary" id="backBtn" type="button">Späť</button>
+        </div>
+      </div>
+
+      <div id="resultBox" style="display:none;">
+        <h2 class="question">Výsledok predbežného posúdenia</h2>
+        <p class="intro" id="resultIntro"></p>
+
+        <div class="status-box">
+          <span>Finálny status</span>
+          <strong id="finalStatus"></strong>
+        </div>
+
+        <div class="actions" style="margin-top:14px;margin-bottom:22px;">
+          <button class="btn btn-primary" id="continueLeadTopBtn" type="button">Pre presnejšie vyhodnotenie doplňte informácie tu</button>
+        </div>
+
+        <div class="score-grid">
+          <div class="score-card"><span>Ekonomika <i class="tip" data-tip="Hodnotí spotrebu, mesačnú platbu a návratnosť. Vysoké skóre znamená, že fotovoltaika dáva finančne väčší zmysel.">?</i></span><strong id="economicScore"></strong></div>
+          <div class="score-card"><span>Technika <i class="tip" data-tip="Hodnotí plochu, orientáciu, tienenie, typ umiestnenia, stav konštrukcie, prípojku a technické riziká.">?</i></span><strong id="technicalScore"></strong></div>
+          <div class="score-card"><span>Výrobný potenciál <i class="tip" data-tip="Odhad, ako dobre bude systém vyrábať v porovnaní s ideálnou južnou plochou bez tienenia.">?</i></span><strong id="productionScore"></strong></div>
+          <div class="score-card"><span>Batéria / prebytky <i class="tip" data-tip="Porovnáva, či je výhodnejšie riešenie bez batérie, virtuálna batéria alebo fyzická batéria.">?</i></span><strong id="batteryScore"></strong></div>
+          <div class="score-card"><span>Obchod <i class="tip" data-tip="Hodnotí pripravenosť zákazníka: vlastníctvo, termín realizácie a financovanie.">?</i></span><strong id="businessScore"></strong></div>
+          <div class="score-card"><span>Spoľahlivosť <i class="tip" data-tip="Čím menej odpovedí typu „neviem“, tým je výsledok spoľahlivejší. GPS a fotky ho ešte spresnia.">?</i></span><strong id="confidenceScore"></strong></div>
+        </div>
+
+        <div class="result-grid" id="resultMetrics"></div>
+
+        <div class="scenario">
+          <h3>Porovnanie variantov</h3>
+          <div class="table" id="scenarioTable"></div>
+        </div>
+
+        <div class="life-box">
+          <h3>Životnosť, degradácia a budúce výmeny</h3>
+          <div class="result-grid" id="lifetimeMetrics"></div>
+        </div>
+
+        <div class="life-box">
+          <h3>Vývoj cien energií</h3>
+          <div class="result-grid" id="energyPriceMetrics"></div>
+          <div class="summary">Výpočet pracuje s orientačným rastom cien energií o 4 % ročne.</div>
+        </div>
+
+        <div class="reason-box">
+          <div class="reason"><h3>Silné stránky</h3><ul id="positiveReasons"></ul></div>
+          <div class="reason"><h3>Riziká / čo overiť</h3><ul id="negativeReasons"></ul></div>
+        </div>
+
+        <div class="cta">
+          <h3>Chcete presnejšie vyhodnotenie?</h3>
+          <p>Doplňte adresu alebo GPS, fotky strechy či inej plochy, elektromera a rozvádzača. Firma potom vie lepšie overiť reálnu plochu, tienenie, pripojenie a technické riziká.</p>
+          <div class="actions">
+            <button class="btn btn-primary" id="continueLeadBtn" type="button">Pre presnejšie vyhodnotenie doplňte informácie tu</button>
+          </div>
+        </div>
+
+        <div class="summary" id="resultSummary"></div>
+        <div class="warning" id="resultWarning"></div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" id="restartBtn" type="button">Začať znova</button>
+        </div>
+      </div>
+
+      <div id="leadBox" style="display:none;">
+        <h2 class="question">Doplnenie informácií</h2>
+        <p class="intro">Tieto údaje sa odošlú firme spolu s výsledkom formulára.</p>
+
+        <div class="field-wrap">
+          <input class="text-input" id="leadName" placeholder="Meno a priezvisko" />
+          <input class="text-input" id="leadPhone" placeholder="Telefón" />
+          <input class="text-input" id="leadEmail" placeholder="Email" />
+          <input class="text-input" id="leadAddress" placeholder="Adresa alebo GPS" />
+          <textarea class="textarea-input" id="leadNote" placeholder="Doplňujúce informácie: problémové miesta, alternatívna plocha, požiadavka na zálohu..."></textarea>
+          <label class="file-input"><strong>Fotka strechy / plochy</strong><br><input type="file" id="leadRoofPhoto" accept="image/*" /></label>
+          <label class="file-input"><strong>Fotka elektromera</strong><br><input type="file" id="leadMeterPhoto" accept="image/*" /></label>
+          <label class="file-input"><strong>Fotka rozvádzača</strong><br><input type="file" id="leadSwitchPhoto" accept="image/*" /></label>
+        </div>
+
+        <div class="contact-card">
+          <h3>Súhrn doplnených údajov</h3>
+          <div class="contact-grid" id="leadSummary"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="saveLeadBtn" type="button">Zobraziť súhrn</button>
+          <button class="btn btn-secondary" id="backToResultBtn" type="button">Späť na výsledok</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    
+const ENERGY_INFLATION_FACTOR = 0.04;
+function energyFutureValue(amount, years, rate = ENERGY_INFLATION_FACTOR){
+  return Math.max(0, Number(amount||0)) * Math.pow(1 + rate, years);
+}
+function energyLifetimeValue(amount, years, rate = ENERGY_INFLATION_FACTOR){
+  amount = Math.max(0, Number(amount||0));
+  if(!rate) return amount * years;
+  return amount * ((Math.pow(1 + rate, years) - 1) / rate);
+}
+function energyMetric(label, value, note=""){
+  return `<div class="metric"><span>${label}</span><strong>${value}</strong>${note?`<small>${note}</small>`:""}</div>`;
+}
+function energyScenarioNote(years){
+  return `Výpočet počíta s orientačným rastom cien energií ${(ENERGY_INFLATION_FACTOR*100).toFixed(0)} % ročne počas ${years} rokov. Ide o orientačný scenár, nie garantovanú cenu energie.`;
+}
+
+const answers = {};
+    const historyStack = [];
+    let currentKey = "region";
+
+    const questions = {
+      region: {
+        question: "1. Kde sa objekt nachádza?",
+        helpTitle: "Lokalita ovplyvňuje výrobu",
+        help: "Región vstupuje do orientačného výpočtu výroby. Presnejšie vyhodnotenie môže pracovať s adresou alebo GPS.",
+        type: "choice",
+        options: [
+          { label:"Južné / juhozápadné Slovensko", value:1150, score:100, regionLabel:"Južné / juhozápadné Slovensko", note:"Najlepší potenciál výroby." },
+          { label:"Západné Slovensko", value:1080, score:90, regionLabel:"Západné Slovensko", note:"Veľmi dobré podmienky." },
+          { label:"Stredné Slovensko", value:1020, score:75, regionLabel:"Stredné Slovensko", note:"Priemerné až dobré podmienky." },
+          { label:"Severné / horské oblasti", value:950, score:60, regionLabel:"Severné / horské oblasti", note:"Slabšie podmienky." },
+          { label:"Neviem", value:1000, score:65, regionLabel:"Neviem", unknown:true, note:"Použijeme konzervatívny odhad." }
+        ],
+        next:"object"
+      },
+      object: {
+        question: "2. O aký typ objektu ide?",
+        helpTitle: "Typ objektu mení spotrebný profil",
+        help: "Firma alebo prevádzka často spotrebúva viac elektriny cez deň, čo zlepšuje využitie fotovoltaiky.",
+        type: "choice",
+        options: [
+          { label:"Rodinný dom", value:"dom", score:80, objectLabel:"Rodinný dom", selfUseBonus:0, note:"Najčastejší typ objektu." },
+          { label:"Firma / prevádzka", value:"firma", score:100, objectLabel:"Firma / prevádzka", selfUseBonus:0.12, note:"Často lepšia denná spotreba." },
+          { label:"Novostavba", value:"novostavba", score:70, objectLabel:"Novostavba", selfUseBonus:0, note:"Treba poznať budúcu spotrebu." },
+          { label:"Chata / víkendový dom", value:"chata", score:35, objectLabel:"Chata / víkendový dom", selfUseBonus:-0.08, note:"Pri občasnom využití býva ekonomika slabšia." }
+        ],
+        next:"ownership"
+      },
+      ownership: {
+        question: "3. Ste vlastníkom objektu?",
+        helpTitle: "Vlastníctvo ovplyvňuje realizovateľnosť",
+        help: "Firma potrebuje vedieť, či zákazník môže o realizácii rozhodnúť alebo bude potrebný súhlas ďalších osôb.",
+        type:"choice",
+        options:[
+          { label:"Som vlastník", value:"owner", score:100, note:"Bez zásadnej prekážky." },
+          { label:"Som spoluvlastník", value:"coowner", score:70, note:"Môže byť potrebný súhlas spoluvlastníka." },
+          { label:"Som v nájme", value:"rent", score:25, note:"Nutný súhlas vlastníka." },
+          { label:"Neviem / treba overiť", value:"unknown", score:40, unknown:true, note:"Treba preveriť." }
+        ],
+        next:"consumption"
+      },
+      consumption: {
+        question:"4. Aká je ročná spotreba elektriny?",
+        helpTitle:"Najdôležitejší ekonomický vstup",
+        help:"Zadajte spotrebu v kWh za rok. Pri nízkej spotrebe môže byť návratnosť dlhá aj pri dobrej ploche.",
+        type:"number",
+        placeholder:"napr. 6500",
+        suffix:"kWh / rok",
+        next:"monthly"
+      },
+      monthly: {
+        question:"5. Koľko približne platíte mesačne za elektrinu?",
+        helpTitle:"Mesačná platba slúži ako kontrola výpočtu",
+        help:"Pomáha odhadnúť, či spotreba zodpovedá reálnym nákladom.",
+        type:"number",
+        placeholder:"napr. 160",
+        suffix:"€ / mesiac",
+        next:"usage"
+      },
+      usage: {
+        question:"6. Kedy spotrebujete najviac elektriny?",
+        helpTitle:"Vlastná spotreba rozhoduje o návratnosti",
+        help:"Fotovoltaika vyrába hlavne cez deň. Čím viac vyrobenej elektriny spotrebujete priamo, tým lepšia býva ekonomika.",
+        type:"choice",
+        options:[
+          { label:"Najmä cez deň", value:"day", score:100, selfUseBase:0.52, note:"Veľmi dobré pre fotovoltaiku." },
+          { label:"Rovnomerne počas dňa", value:"balanced", score:75, selfUseBase:0.40, note:"Dobrý profil." },
+          { label:"Najmä večer a v noci", value:"evening", score:40, selfUseBase:0.25, note:"Batéria alebo virtuálna batéria môže pomôcť." },
+          { label:"Neviem", value:"unknown", score:50, selfUseBase:0.32, unknown:true, note:"Použijeme konzervatívny odhad." }
+        ],
+        next:"heatPump"
+      },
+      heatPump: {
+        question:"7. Máte alebo plánujete tepelné čerpadlo?",
+        helpTitle:"TČ je bonus k budúcej spotrebe",
+        help:"Tepelné čerpadlo zvyšuje spotrebu elektriny a môže zlepšiť využitie FV.",
+        type:"choice",
+        options:[
+          { label:"Mám", value:"yes", score:100, growthAdd:0.35, selfUseBonus:0.08, note:"Výrazný pozitívny vplyv." },
+          { label:"Plánujem", value:"planned", score:70, growthAdd:0.25, selfUseBonus:0.05, note:"Dobré započítať do návrhu." },
+          { label:"Nie", value:"no", score:0, growthAdd:0, selfUseBonus:0, note:"Bez bonusu." }
+        ],
+        next:"ev"
+      },
+      ev: {
+        question:"8. Máte alebo plánujete elektromobil?",
+        helpTitle:"EV môže výrazne zvýšiť spotrebu",
+        help:"Domáce alebo firemné nabíjanie môže zlepšiť využitie vyrobenej elektriny.",
+        type:"choice",
+        options:[
+          { label:"Mám", value:"yes", score:100, growthAdd:0.35, selfUseBonus:0.08, note:"Výrazný pozitívny vplyv." },
+          { label:"Plánujem", value:"planned", score:70, growthAdd:0.25, selfUseBonus:0.05, note:"Dobré započítať do návrhu." },
+          { label:"Nie", value:"no", score:0, growthAdd:0, selfUseBonus:0, note:"Bez bonusu." }
+        ],
+        next:"aircon"
+      },
+      aircon: {
+        question:"9. Máte alebo plánujete klimatizáciu?",
+        helpTitle:"Klimatizácia pomáha hlavne v lete",
+        help:"Klimatizácia často spotrebúva elektrinu v čase, keď fotovoltaika dobre vyrába.",
+        type:"choice",
+        options:[
+          { label:"Mám", value:"yes", score:100, growthAdd:0.10, selfUseBonus:0.04, note:"Mierny až dobrý bonus." },
+          { label:"Plánujem", value:"planned", score:70, growthAdd:0.08, selfUseBonus:0.03, note:"Mierny bonus." },
+          { label:"Nie", value:"no", score:0, growthAdd:0, selfUseBonus:0, note:"Bez bonusu." }
+        ],
+        next:"businessUse"
+      },
+      businessUse: {
+        question:"10. Bude elektrina využívaná aj na podnikanie, dielňu alebo výrobu?",
+        helpTitle:"Denná prevádzka je pre FV výhodná",
+        help:"Podnikanie, výroba alebo dielňa môžu výrazne zlepšiť vlastnú spotrebu elektriny.",
+        type:"choice",
+        options:[
+          { label:"Áno", value:"yes", score:100, growthAdd:0.30, selfUseBonus:0.10, note:"Veľmi dobrý bonus." },
+          { label:"Plánujem", value:"planned", score:70, growthAdd:0.20, selfUseBonus:0.07, note:"Dobré započítať." },
+          { label:"Nie", value:"no", score:0, growthAdd:0, selfUseBonus:0, note:"Bez bonusu." }
+        ],
+        next:"placement"
+      },
+      placement: {
+        question:"11. Kde je možné umiestniť panely?",
+        helpTitle:"Každá možnosť má vlastnú vetvu otázok",
+        help:"Strecha, garáž, vedľajšia budova, pozemok aj fasáda sa posudzujú inak, ale výsledok sa prepočíta do rovnakých výstupov.",
+        type:"choice",
+        options:[
+          { label:"Hlavná strecha", value:"roof", score:100, installationType:"Hlavná strecha", extraCost:0, note:"Najbežnejšie riešenie." },
+          { label:"Garáž / prístrešok", value:"garage", score:90, installationType:"Garáž / prístrešok", extraCost:450, note:"Treba overiť nosnosť a prívod." },
+          { label:"Vedľajšia budova", value:"building", score:80, installationType:"Vedľajšia budova", extraCost:650, note:"Môže vyžadovať dlhšie káble." },
+          { label:"Pozemná konštrukcia", value:"ground", score:70, installationType:"Pozemná konštrukcia", extraCost:1200, note:"Drahšia konštrukcia a výkopy." },
+          { label:"Fasáda / bočná stena", value:"facade", score:45, installationType:"Fasáda / bočná stena", extraCost:900, note:"Špecifické riešenie, často nižšia výroba." },
+          { label:"Žiadna vhodná plocha", value:"none", score:0, installationType:"Bez dostupnej plochy", extraCost:0, note:"Treba overiť, či vznikne alternatíva." }
+        ]
+      },
+
+      roofArea: areaQuestion("12A. Aká plocha strechy je približne k dispozícii?", "Plocha strechy určuje maximálny výkon.", "roofOrientation"),
+      garageArea: areaQuestion("12B. Aká plocha garáže alebo prístrešku je k dispozícii?", "Pri garáži treba preveriť aj nosnosť.", "garageOrientation"),
+      buildingArea: areaQuestion("12C. Aká plocha vedľajšej budovy je k dispozícii?", "Pri vedľajšej budove treba riešiť aj vzdialenosť a vlastníctvo.", "buildingOrientation"),
+      groundArea: areaQuestion("12D. Aká plocha pozemku je využiteľná pre konštrukciu?", "Pozemná konštrukcia potrebuje dostatok priestoru a káblovú trasu.", "groundOrientation"),
+      facadeArea: areaQuestion("12E. Aká plocha fasády alebo steny je využiteľná?", "Zvislá montáž má zvyčajne nižší výrobný potenciál.", "facadeOrientation"),
+
+      roofOrientation: orientationQuestion("13A. Aká je orientácia strechy?", "roofShading"),
+      garageOrientation: orientationQuestion("13B. Aká je orientácia garáže/prístrešku?", "garageShading"),
+      buildingOrientation: orientationQuestion("13C. Aká je orientácia vedľajšej budovy?", "buildingShading"),
+      groundOrientation: orientationQuestion("13D. Aká je orientácia plánovanej pozemnej konštrukcie?", "groundShading"),
+      facadeOrientation: orientationQuestion("13E. Aká je orientácia fasády alebo steny?", "facadeShading", 0.78),
+
+      roofShading: shadingQuestion("14A. Je strecha tienená?", "roofSlope"),
+      garageShading: shadingQuestion("14B. Je garáž/prístrešok tienený?", "garageRoofCover"),
+      buildingShading: shadingQuestion("14C. Je vedľajšia budova tienená?", "buildingRoofCondition"),
+      groundShading: shadingQuestion("14D. Je pozemok tienený?", "groundOwnership"),
+      facadeShading: shadingQuestion("14E. Je fasáda/stena tienená?", "facadeType"),
+
+      roofSlope: {
+        question:"15A. Aký je približný sklon strechy?",
+        helpTitle:"Sklon ovplyvňuje výrobu aj montáž",
+        help:"Optimálny sklon býva približne 25–40°. Plochá strecha je použiteľná, ale často vyžaduje konštrukciu.",
+        type:"choice",
+        options:[
+          { label:"Plochá strecha 0–10°", value:0.92, score:70, extraCost:450, note:"Technicky riešiteľné, ale drahšia konštrukcia." },
+          { label:"Mierny sklon 10–25°", value:0.96, score:85, extraCost:0, note:"Dobré podmienky." },
+          { label:"Bežný sklon 25–40°", value:1, score:100, extraCost:0, note:"Najlepší rozsah." },
+          { label:"Strmý sklon 40°+", value:0.92, score:65, extraCost:250, note:"Mierna penalizácia a náročnejšia montáž." },
+          { label:"Neviem", value:0.95, score:50, extraCost:0, unknown:true, note:"Treba preveriť." }
+        ],
+        next:"roofCondition"
+      },
+      roofCondition: roofConditionQuestion("16A. V akom stave je strecha?", "roofCover"),
+      buildingRoofCondition: roofConditionQuestion("15C. V akom stave je strecha vedľajšej budovy?", "buildingRoofCover"),
+      roofCover: roofCoverQuestion("17A. Aká je strešná krytina?", "roofReconstruction"),
+      garageRoofCover: roofCoverQuestion("15B. Aká je krytina garáže/prístrešku?", "garageStrength"),
+      buildingRoofCover: roofCoverQuestion("16C. Aká je krytina vedľajšej budovy?", "buildingOwnership"),
+      roofReconstruction: {
+        question:"18A. Plánujete rekonštrukciu strechy do 5 rokov?",
+        helpTitle:"Rekonštrukcia mení odporúčanie",
+        help:"Ak sa strecha bude čoskoro meniť, fotovoltaiku je často lepšie riešiť až po rekonštrukcii.",
+        type:"choice",
+        options:[
+          { label:"Nie", value:"no", score:100, note:"Bez zásadného rizika." },
+          { label:"Áno", value:"yes", score:15, inspect:true, note:"Skôr nutná obhliadka alebo odloženie." },
+          { label:"Neviem", value:"unknown", score:55, unknown:true, note:"Treba preveriť." }
+        ],
+        next:"phase"
+      },
+      garageStrength: {
+        question:"16B. Viete overiť nosnosť garáže alebo prístrešku?",
+        helpTitle:"Nosnosť je pri garáži/prístrešku kľúčová",
+        help:"Panely, konštrukcia, sneh a vietor zaťažujú konštrukciu. Pri neistote je nutná obhliadka.",
+        type:"choice",
+        options:[
+          { label:"Áno, konštrukcia je pevná", value:"yes", score:90, note:"Dobré." },
+          { label:"Nie som si istý", value:"unknown", score:45, unknown:true, inspect:true, note:"Treba preveriť." },
+          { label:"Skôr slabá konštrukcia", value:"weak", score:20, inspect:true, note:"Riziko, nutná obhliadka." }
+        ],
+        next:"garageDistance"
+      },
+      garageDistance: distanceQuestion("17B. Ako ďaleko je garáž/prístrešok od domu alebo rozvádzača?", "phase"),
+      buildingOwnership: {
+        question:"17C. Je vedľajšia budova vaša alebo k nej máte právo realizácie?",
+        helpTitle:"Vlastnícke riziko",
+        help:"Ak zákazník nemôže rozhodnúť o vedľajšej budove, realizácia môže byť problém.",
+        type:"choice",
+        options:[
+          { label:"Áno, je moja / mám právo", value:"yes", score:100, note:"Bez zásadnej prekážky." },
+          { label:"Spoluvlastníctvo", value:"coowner", score:70, note:"Môže byť potrebný súhlas." },
+          { label:"Nie / neviem", value:"unknown", score:35, unknown:true, inspect:true, note:"Treba preveriť." }
+        ],
+        next:"buildingDistance"
+      },
+      buildingDistance: distanceQuestion("18C. Ako ďaleko je vedľajšia budova od hlavného rozvádzača?", "phase"),
+      groundOwnership: {
+        question:"15D. Je pozemok váš a je možné na ňom umiestniť konštrukciu?",
+        helpTitle:"Pozemná konštrukcia potrebuje právne aj technické overenie",
+        help:"Treba vedieť, či je pozemok dostupný, bez prekážok a či je možné riešiť káblovú trasu.",
+        type:"choice",
+        options:[
+          { label:"Áno, pozemok je môj", value:"yes", score:100, note:"Dobré." },
+          { label:"Spoluvlastníctvo / potrebný súhlas", value:"coowner", score:65, inspect:true, note:"Treba preveriť." },
+          { label:"Nie / neviem", value:"unknown", score:30, unknown:true, inspect:true, note:"Vysoké riziko." }
+        ],
+        next:"groundCable"
+      },
+      groundCable: {
+        question:"16D. Je možné viesť kábel výkopom k domu alebo rozvádzaču?",
+        helpTitle:"Káblová trasa ovplyvňuje cenu",
+        help:"Pozemná konštrukcia často vyžaduje výkop, chráničku a dlhšie káblové vedenie.",
+        type:"choice",
+        options:[
+          { label:"Áno, bez problému", value:"yes", score:90, extraCost:800, note:"Dobré." },
+          { label:"Áno, ale dlhšia trasa", value:"long", score:65, extraCost:1600, inspect:true, note:"Vyššia cena." },
+          { label:"Neviem", value:"unknown", score:50, extraCost:1200, unknown:true, inspect:true, note:"Treba preveriť." },
+          { label:"Pravdepodobne nie", value:"no", score:20, extraCost:2000, inspect:true, note:"Riziko." }
+        ],
+        next:"phase"
+      },
+      facadeType: {
+        question:"15E. Aký je typ fasády alebo steny?",
+        helpTitle:"Fasáda je špecifická montáž",
+        help:"Zvislá montáž môže byť možná, ale má nižšiu výrobu a často vyššiu montážnu náročnosť.",
+        type:"choice",
+        options:[
+          { label:"Pevná murovaná stena", value:"masonry", score:75, extraCost:800, note:"Možné, treba preveriť kotvenie." },
+          { label:"Zateplená fasáda", value:"insulated", score:45, extraCost:1300, inspect:true, note:"Riziko kotvenia a tepelného mosta." },
+          { label:"Plechová / sendvičová fasáda", value:"metal", score:55, extraCost:1100, inspect:true, note:"Nutné technické preverenie." },
+          { label:"Neviem", value:"unknown", score:45, extraCost:1000, unknown:true, inspect:true, note:"Treba preveriť." }
+        ],
+        next:"facadeAccess"
+      },
+      facadeAccess: {
+        question:"16E. Je montáž na fasádu bezpečne prístupná?",
+        helpTitle:"Prístupnosť ovplyvňuje cenu aj riziko",
+        help:"Pri fasáde môže byť potrebná plošina, lešenie alebo špeciálna montáž.",
+        type:"choice",
+        options:[
+          { label:"Áno, dobrý prístup", value:"yes", score:80, extraCost:500, note:"Dobré." },
+          { label:"Potrebná plošina/lešenie", value:"lift", score:55, extraCost:1500, inspect:true, note:"Vyššia cena." },
+          { label:"Neviem", value:"unknown", score:50, extraCost:900, unknown:true, inspect:true, note:"Treba preveriť." }
+        ],
+        next:"phase"
+      },
+      futurePlacement: {
+        question:"12F. Plánujete vyriešiť inú vhodnú plochu pre panely?",
+        helpTitle:"Bez plochy sa projekt nedá korektne navrhnúť",
+        help:"Ak dnes nie je vhodná plocha, formulár môže pokračovať cez plánovanú alternatívu. Ak žiadna nebude, výsledok bude pravdepodobne nevhodný.",
+        type:"choice",
+        options:[
+          { label:"Áno, garáž / prístrešok", value:"garage", score:60, note:"Pokračujeme vetvou garáž." },
+          { label:"Áno, vedľajšia budova", value:"building", score:60, note:"Pokračujeme vetvou vedľajšia budova." },
+          { label:"Áno, pozemok", value:"ground", score:55, note:"Pokračujeme vetvou pozemok." },
+          { label:"Áno, fasáda", value:"facade", score:45, note:"Pokračujeme vetvou fasáda." },
+          { label:"Nie", value:"no", score:0, hardStop:true, note:"Bez plochy projekt pravdepodobne nie je vhodný." },
+          { label:"Neviem", value:"unknown", score:25, unknown:true, inspect:true, note:"Treba doplniť GPS/fotky a preveriť možnosti." }
+        ]
+      },
+
+      phase: {
+        question:"19. Aký typ elektrickej prípojky máte?",
+        helpTitle:"Prípojka ovplyvňuje návrh systému",
+        help:"Trojfázová prípojka je pri väčších systémoch výhodnejšia. Ak neviete, systém to označí na overenie.",
+        type:"choice",
+        options:[
+          { label:"3-fázová", value:"3f", score:100, note:"Najlepšie." },
+          { label:"1-fázová", value:"1f", score:60, note:"Použiteľné, ale treba preveriť výkon." },
+          { label:"Neviem", value:"unknown", score:50, unknown:true, note:"Treba overiť." }
+        ],
+        next:"breaker"
+      },
+      breaker: {
+        question:"20. Aký máte hlavný istič?",
+        helpTitle:"Hlavný istič je dôležitý pre projektanta",
+        help:"Veľa zákazníkov to nevie. Nevadí. Údaj pomáha odhadnúť možnosti pripojenia a výkonu systému.",
+        type:"choice",
+        options:[
+          { label:"1×16 A", value:"1x16", score:35, note:"Slabšie pripojenie." },
+          { label:"1×20 A", value:"1x20", score:45, note:"Skôr menší systém." },
+          { label:"1×25 A", value:"1x25", score:55, note:"Použiteľné, ale treba preveriť." },
+          { label:"3×16 A", value:"3x16", score:65, note:"Použiteľné." },
+          { label:"3×20 A", value:"3x20", score:80, note:"Dobré." },
+          { label:"3×25 A", value:"3x25", score:100, note:"Veľmi dobré." },
+          { label:"3×32 A alebo viac", value:"3x32plus", score:100, note:"Veľmi dobré." },
+          { label:"Neviem", value:"unknown", score:50, unknown:true, note:"Treba overiť." }
+        ],
+        next:"existingPv"
+      },
+      existingPv: {
+        question:"21. Máte už existujúcu fotovoltaiku?",
+        helpTitle:"Rozšírenie systému je iný typ návrhu",
+        help:"Ak už FVE existuje, projektant musí riešiť kompatibilitu meniča, výkon, distribučné limity a zapojenie.",
+        type:"choice",
+        options:[
+          { label:"Nie", value:"none", score:100, note:"Štandardný nový návrh." },
+          { label:"Áno, do 5 kWp", value:"under5", score:70, inspect:true, note:"Režim rozšírenia systému." },
+          { label:"Áno, 5–10 kWp", value:"5to10", score:60, inspect:true, note:"Nutné technické preverenie." },
+          { label:"Áno, nad 10 kWp", value:"over10", score:50, inspect:true, note:"Komplexnejší návrh." },
+          { label:"Neviem", value:"unknown", score:60, unknown:true, note:"Treba preveriť." }
+        ],
+        next:"storage"
+      },
+      storage: {
+        question:"22. Ako chcete riešiť batériu alebo prebytky?",
+        helpTitle:"Bez batérie, fyzická batéria a virtuálna batéria fungujú rozdielne",
+        help:"Bez batérie má najnižšiu investíciu. Fyzická batéria ukladá elektrinu doma. Virtuálna batéria je služba dodávateľa a vyžaduje povolené pretoky do siete.",
+        type:"choice",
+        options:[
+          { label:"Bez batérie", value:"none", score:100, note:"Najnižšia investícia, často najlepšia návratnosť." },
+          { label:"Virtuálna batéria", value:"virtual", score:90, note:"Služba dodávateľa, vyžaduje pretoky." },
+          { label:"Fyzická batéria 5 kWh", value:"battery5", score:70, note:"Vyššia sebestačnosť, vyššia cena." },
+          { label:"Fyzická batéria 10 kWh", value:"battery10", score:55, note:"Najvyššia sebestačnosť, najvyššia cena." },
+          { label:"Neviem, chcem porovnať všetko", value:"unknown", score:80, unknown:true, note:"Systém zobrazí všetky možnosti." }
+        ],
+        next:"supplier"
+      },
+      supplier: {
+        question:"23. Akého dodávateľa elektriny máte?",
+        helpTitle:"Virtuálna batéria závisí od dodávateľa",
+        help:"Podmienky virtuálnej batérie sa líšia podľa dodávateľa a balíka. Ak neviete, použijeme konzervatívny model.",
+        type:"choice",
+        options:[
+          { label:"ZSE", value:"ZSE", score:90, virtualFee:36, virtualCap:999999, note:"Modelovo nízky fixný poplatok." },
+          { label:"SSE Ideal", value:"SSE Ideal", score:75, virtualFee:66, virtualCap:2000, note:"Modelovo limit 2 000 kWh." },
+          { label:"SSE Extra", value:"SSE Extra", score:85, virtualFee:161, virtualCap:6000, note:"Modelovo limit 6 000 kWh." },
+          { label:"VSE / iný balík", value:"VSE", score:75, virtualFee:120, virtualCap:4000, note:"Modelovo stredný balík." },
+          { label:"Iný / neviem", value:"unknown", score:55, virtualFee:120, virtualCap:3000, unknown:true, note:"Použijeme opatrný odhad." }
+        ],
+        next:"backup"
+      },
+      backup: {
+        question:"24. Chcete zálohu pri výpadku elektriny?",
+        helpTitle:"Nie každá FVE funguje pri výpadku",
+        help:"Ak chcete zálohovať dom alebo prevádzku pri výpadku, návrh musí počítať s hybridným riešením a zálohovanými okruhmi.",
+        type:"choice",
+        options:[
+          { label:"Áno", value:"yes", score:60, backupNeed:true, inspect:true, note:"Mení návrh meniča a batérie." },
+          { label:"Nie", value:"no", score:100, backupNeed:false, note:"Stačí štandardné riešenie." },
+          { label:"Neviem", value:"unknown", score:75, backupNeed:false, unknown:true, note:"Treba vysvetliť obchodníkom." }
+        ],
+        next:"subsidy"
+      },
+      subsidy: {
+        question:"25. Chcete využiť dotáciu?",
+        helpTitle:"Dotácia nemení technickú vhodnosť",
+        help:"Dotácia môže zlepšiť ekonomiku, ale nemala by byť jediným dôvodom realizácie. Podmienky sa menia.",
+        type:"choice",
+        options:[
+          { label:"Áno", value:"yes", score:80, subsidy:true, note:"Vo výsledku ukážeme aj potrebu overiť podmienky." },
+          { label:"Nie", value:"no", score:60, subsidy:false, note:"Bez vplyvu na technickú vhodnosť." },
+          { label:"Neviem", value:"unknown", score:70, subsidy:false, unknown:true, note:"Dobrá téma na obchodný rozhovor." }
+        ],
+        next:"goal"
+      },
+      goal: {
+        question:"26. Čo je pre vás najdôležitejšie?",
+        helpTitle:"Rovnaký dom môže mať iné odporúčanie",
+        help:"Ak je cieľ návratnosť, často vyjde bez batérie. Ak je cieľ sebestačnosť alebo záloha, fyzická batéria môže mať väčší význam.",
+        type:"choice",
+        options:[
+          { label:"Najnižšia investícia", value:"lowestCost", score:95, note:"Preferuje lacnejšie riešenie." },
+          { label:"Najrýchlejšia návratnosť", value:"payback", score:100, note:"Preferuje ekonomicky najvýhodnejší variant." },
+          { label:"Najvyššia sebestačnosť", value:"independence", score:60, note:"Zvýhodňuje fyzickú batériu." },
+          { label:"Záloha pri výpadku", value:"backup", score:50, inspect:true, note:"Zvýhodňuje hybridné riešenie." },
+          { label:"Vyvážený kompromis", value:"balanced", score:80, note:"Porovnať všetky varianty." }
+        ],
+        next:"term"
+      },
+      term: {
+        question:"27. Kedy chcete realizáciu?",
+        helpTitle:"Termín určuje obchodnú pripravenosť",
+        help:"Firma potrebuje vedieť, či ide o horúci dopyt alebo len zisťovanie možností.",
+        type:"choice",
+        options:[
+          { label:"Do 1 mesiaca", value:"1m", score:100, note:"Horúci lead." },
+          { label:"Do 3 mesiacov", value:"3m", score:80, note:"Veľmi dobrý lead." },
+          { label:"Do 6 mesiacov", value:"6m", score:50, note:"Stredný horizont." },
+          { label:"Len zisťujem", value:"info", score:20, note:"Studený lead." }
+        ],
+        next:"financing"
+      },
+      financing: {
+        question:"28. Ako chcete riešiť financovanie?",
+        helpTitle:"Financovanie ovplyvňuje pripravenosť",
+        help:"Ak zákazník vie, ako chce investíciu financovať, firma vie dopyt riešiť rýchlejšie.",
+        type:"choice",
+        options:[
+          { label:"Vlastné zdroje / hotovosť", value:"cash", score:100, note:"Najlepšie." },
+          { label:"Úver pripravený", value:"loan", score:80, note:"Dobré." },
+          { label:"Budem riešiť", value:"later", score:50, note:"Treba obchodnú komunikáciu." },
+          { label:"Neviem", value:"unknown", score:20, unknown:true, note:"Nízka pripravenosť." }
+        ],
+        next:"RESULT"
+      }
+    };
+
+    function areaQuestion(question, help, next){
+      return {
+        question,
+        helpTitle:"Plocha určuje maximálny výkon",
+        help,
+        type:"choice",
+        options:[
+          { label:"Pod 20 m²", value:18, score:0, note:"Veľmi malá plocha." },
+          { label:"20 – 35 m²", value:35, score:50, note:"Menší systém." },
+          { label:"35 – 50 m²", value:50, score:80, note:"Použiteľné pre rodinný dom." },
+          { label:"50 – 80 m²", value:80, score:95, note:"Dobrá plocha." },
+          { label:"Nad 80 m²", value:140, score:100, note:"Veľmi dobré." }
+        ],
+        next
+      };
+    }
+
+    function orientationQuestion(question, next, facadePenalty){
+      return {
+        question,
+        helpTitle:"Orientácia vstupuje priamo do výroby",
+        help:"Juh je najlepší, JV/JZ veľmi dobré, východ/západ použiteľné. Sever je rizikový.",
+        type:"choice",
+        options:[
+          { label:"Juh", value:1 * (facadePenalty || 1), score:100, note:"Najlepší potenciál." },
+          { label:"Juhovýchod / juhozápad", value:0.95 * (facadePenalty || 1), score:90, note:"Veľmi dobré." },
+          { label:"Východ / západ", value:0.88 * (facadePenalty || 1), score:75, note:"Použiteľné." },
+          { label:"Severovýchod / severozápad", value:0.70 * (facadePenalty || 1), score:30, note:"Slabšie." },
+          { label:"Sever", value:0.50 * (facadePenalty || 1), score:0, note:"Veľmi slabé." }
+        ],
+        next
+      };
+    }
+
+    function shadingQuestion(question, next){
+      return {
+        question,
+        helpTitle:"Tienenie môže výrazne znížiť výrobu",
+        help:"Silné tienenie výrazne zhoršuje návratnosť a môže viesť k neodporúčaniu alebo nutnej obhliadke.",
+        type:"choice",
+        options:[
+          { label:"Žiadne tienenie", value:1, score:100, note:"Výborné." },
+          { label:"Mierne tienenie", value:0.9, score:75, note:"Väčšinou riešiteľné." },
+          { label:"Stredné tienenie", value:0.75, score:40, inspect:true, note:"Nutné preveriť." },
+          { label:"Silné tienenie", value:0.55, score:0, note:"Veľmi rizikové." }
+        ],
+        next
+      };
+    }
+
+    function roofConditionQuestion(question, next){
+      return {
+        question,
+        helpTitle:"Stav plochy môže projekt zastaviť",
+        help:"Panely majú dlhú životnosť. Ak je krycia konštrukcia v zlom stave, môže byť lepšie najprv riešiť opravu.",
+        type:"choice",
+        options:[
+          { label:"Nová / veľmi dobrá", value:"new", score:100, note:"Bez zásadného rizika." },
+          { label:"Dobrá", value:"good", score:80, note:"Väčšinou vhodné." },
+          { label:"Staršia", value:"old", score:45, inspect:true, note:"Treba preveriť životnosť." },
+          { label:"Potrebuje rekonštrukciu", value:"bad", score:10, inspect:true, note:"Najprv môže byť nutná oprava." },
+          { label:"Neviem", value:"unknown", score:45, unknown:true, inspect:true, note:"Treba preveriť pri obhliadke." }
+        ],
+        next
+      };
+    }
+
+    function roofCoverQuestion(question, next){
+      return {
+        question,
+        helpTitle:"Krytina ovplyvňuje montáž",
+        help:"Rôzne krytiny vyžadujú rozdielny montážny systém. Niektoré materiály môžu znamenať vyššie riziko.",
+        type:"choice",
+        options:[
+          { label:"Škridla", value:"tile", score:85, extraCost:0, note:"Bežná montáž." },
+          { label:"Plech", value:"metal", score:90, extraCost:0, note:"Bežná montáž." },
+          { label:"Trapézový plech", value:"trapezoid", score:85, extraCost:0, note:"Časté pri firmách." },
+          { label:"Falcovaný plech", value:"seam", score:75, extraCost:250, note:"Špecifický montážny systém." },
+          { label:"Asfaltový šindeľ", value:"shingle", score:60, extraCost:350, inspect:true, note:"Treba preveriť stav a montáž." },
+          { label:"Eternit / azbest", value:"eternit", score:20, extraCost:700, inspect:true, note:"Rizikové, nutná obhliadka." },
+          { label:"Neviem", value:"unknown", score:45, extraCost:0, unknown:true, inspect:true, note:"Treba preveriť." }
+        ],
+        next
+      };
+    }
+
+    function distanceQuestion(question, next){
+      return {
+        question,
+        helpTitle:"Vzdialenosť ovplyvňuje cenu aj technickú náročnosť",
+        help:"Čím ďalej je plocha od rozvádzača, tým viac treba riešiť káble, trasu a prácu.",
+        type:"choice",
+        options:[
+          { label:"Do 10 m", value:"short", score:90, extraCost:250, note:"Dobré." },
+          { label:"10 – 30 m", value:"medium", score:75, extraCost:700, note:"Stredná náročnosť." },
+          { label:"Viac ako 30 m", value:"long", score:55, extraCost:1400, inspect:true, note:"Vyššia cena, treba preveriť." },
+          { label:"Neviem", value:"unknown", score:50, extraCost:800, unknown:true, inspect:true, note:"Treba preveriť." }
+        ],
+        next
+      };
+    }
+
+    function getNextKey(key, answer){
+      if(key === "placement"){
+        if(answer.value === "roof") return "roofArea";
+        if(answer.value === "garage") return "garageArea";
+        if(answer.value === "building") return "buildingArea";
+        if(answer.value === "ground") return "groundArea";
+        if(answer.value === "facade") return "facadeArea";
+        if(answer.value === "none") return "futurePlacement";
+      }
+
+      if(key === "futurePlacement"){
+        if(answer.value === "garage"){
+          answers.placement = { label:"Plánovaná garáž / prístrešok", value:"garage", score:65, installationType:"Plánovaná garáž / prístrešok", extraCost:650, inspect:true };
+          return "garageArea";
+        }
+        if(answer.value === "building"){
+          answers.placement = { label:"Plánovaná vedľajšia budova", value:"building", score:60, installationType:"Plánovaná vedľajšia budova", extraCost:850, inspect:true };
+          return "buildingArea";
+        }
+        if(answer.value === "ground"){
+          answers.placement = { label:"Plánovaná pozemná konštrukcia", value:"ground", score:55, installationType:"Plánovaná pozemná konštrukcia", extraCost:1400, inspect:true };
+          return "groundArea";
+        }
+        if(answer.value === "facade"){
+          answers.placement = { label:"Plánovaná fasáda / stena", value:"facade", score:45, installationType:"Plánovaná fasáda / stena", extraCost:1100, inspect:true };
+          return "facadeArea";
+        }
+        if(answer.value === "no" || answer.value === "unknown") return "phase";
+      }
+
+      return questions[key].next || "RESULT";
+    }
+
+    function renderStep(){
+      document.getElementById("questionBox").style.display = "block";
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("leadBox").style.display = "none";
+
+      const current = questions[currentKey];
+      const progress = Math.min(96, 5 + historyStack.length * 4);
+      document.getElementById("progressBar").style.width = progress + "%";
+      document.getElementById("questionText").textContent = current.question;
+      document.getElementById("helpBox").innerHTML = "<strong>" + current.helpTitle + "</strong><span>" + current.help + "</span>";
+
+      const inputBox = document.getElementById("inputBox");
+      inputBox.innerHTML = "";
+
+      if(current.type === "choice"){
+        const optionsBox = document.createElement("div");
+        optionsBox.className = "options";
+
+        current.options.forEach(function(option){
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "option";
+          button.innerHTML = "<span>" + option.label + "</span><small>" + option.note + "</small>";
+          button.addEventListener("click", function(){
+            answers[currentKey] = option;
+            historyStack.push(currentKey);
+            const next = getNextKey(currentKey, option);
+            if(next === "RESULT") renderResult();
+            else {
+              currentKey = next;
+              renderStep();
+            }
+          });
+          optionsBox.appendChild(button);
+        });
+
+        inputBox.appendChild(optionsBox);
+      }
+
+      if(current.type === "number"){
+        const wrap = document.createElement("div");
+        wrap.className = "field-wrap";
+        const input = document.createElement("input");
+        input.type = "number";
+        input.className = "number-input";
+        input.placeholder = current.placeholder || "";
+        input.min = "0";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-primary";
+        button.textContent = "Pokračovať";
+        button.addEventListener("click", function(){
+          const v = Number(input.value);
+          if(!v || v <= 0){
+            alert("Zadajte prosím platnú hodnotu.");
+            return;
+          }
+          answers[currentKey] = { value:v, label:v + " " + current.suffix };
+          historyStack.push(currentKey);
+          const next = getNextKey(currentKey, answers[currentKey]);
+          if(next === "RESULT") renderResult();
+          else {
+            currentKey = next;
+            renderStep();
+          }
+        });
+
+        wrap.appendChild(input);
+        wrap.appendChild(button);
+        inputBox.appendChild(wrap);
+        setTimeout(function(){ input.focus(); }, 50);
+      }
+
+      document.getElementById("backBtn").style.display = historyStack.length ? "inline-block" : "none";
+    }
+
+    function value(key){ return answers[key] ? answers[key].value : null; }
+    function score(key){ return Number(answers[key] && typeof answers[key].score !== "undefined" ? answers[key].score : 50); }
+    function opt(key, prop, fallback){ return answers[key] && typeof answers[key][prop] !== "undefined" ? answers[key][prop] : fallback; }
+    function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+    function euro(n){ return Math.round(n).toLocaleString("sk-SK") + " €"; }
+
+    function findBySuffix(suffix){
+      const keys = Object.keys(answers);
+      return keys.find(k => k.endsWith(suffix));
+    }
+
+    function getArea(){ return Number(value(findBySuffix("Area")) || 0); }
+    function getOrientation(){ return Number(value(findBySuffix("Orientation")) || 0.85); }
+    function getShading(){ return Number(value(findBySuffix("Shading")) || 0.9); }
+    function getSlope(){ return value("roofSlope") || 1; }
+
+    function placementCost(){
+      let sum = Number(opt("placement","extraCost",0));
+      Object.keys(answers).forEach(function(key){
+        if(answers[key] && answers[key].extraCost) sum += Number(answers[key].extraCost);
+      });
+      return sum;
+    }
+
+    function averageScores(keys){
+      let vals = keys.filter(k => answers[k]).map(k => score(k));
+      if(!vals.length) return 50;
+      return vals.reduce((a,b)=>a+b,0) / vals.length;
+    }
+
+    function scoreConsumption(kwh){
+      if(kwh < 2000) return 0;
+      if(kwh < 3000) return 15;
+      if(kwh < 4000) return 35;
+      if(kwh < 6000) return 60;
+      if(kwh < 8000) return 85;
+      return 100;
+    }
+
+    function scoreMonthly(m){
+      if(m < 20) return 0;
+      if(m < 40) return 25;
+      if(m < 80) return 60;
+      if(m < 150) return 85;
+      return 100;
+    }
+
+    function scorePayback(y){
+      if(y > 25) return 0;
+      if(y > 20) return 20;
+      if(y > 15) return 40;
+      if(y > 12) return 60;
+      if(y > 10) return 80;
+      return 100;
+    }
+
+    function priceBreakdown(kwp, panels, mode){
+      const physical = mode === "battery5" || mode === "battery10";
+      const virtual = mode === "virtual";
+      const backupNeed = value("backup") === "yes";
+
+      const panelsPrice = panels * 125;
+      const inverterPrice = physical || backupNeed ? Math.round(1050 + kwp * 190) : Math.round(650 + kwp * 150);
+      const constructionPrice = Math.round(380 + kwp * 110);
+      const electroPrice = physical || backupNeed ? Math.round(480 + kwp * 130) : Math.round(250 + kwp * 90);
+      const projectRevisionPrice = physical || backupNeed ? 380 : 250;
+      const mountingPrice = physical ? Math.round(950 + kwp * 260) : Math.round(650 + kwp * 220);
+      const virtualAdminCost = virtual ? 500 : 0;
+      const backupCost = backupNeed ? 950 : 0;
+      let batteryPrice = 0;
+      let batteryWork = 0;
+
+      if(mode === "battery5"){ batteryPrice = 3600; batteryWork = 700; }
+      if(mode === "battery10"){ batteryPrice = 5600; batteryWork = 950; }
+
+      const subtotal = panelsPrice + inverterPrice + constructionPrice + electroPrice + projectRevisionPrice + mountingPrice + placementCost() + virtualAdminCost + backupCost + batteryPrice + batteryWork;
+      const reserve = Math.round(subtotal * (physical || backupNeed ? 0.10 : 0.07));
+      return { total: subtotal + reserve };
+    }
+
+    function scenario(mode, base){
+      const selfUseBonus = mode === "battery5" ? 0.18 : mode === "battery10" ? 0.25 : 0;
+      const selfUse = clamp(base.selfUse + selfUseBonus, 0.20, mode === "battery10" ? 0.88 : 0.82);
+      const used = Math.min(base.production * selfUse, base.consumption);
+      const exported = Math.max(0, base.production - used);
+      const cost = priceBreakdown(base.kwp, base.panels, mode);
+      let annualFee = 0;
+      let exportValue = exported * 0.05;
+
+      if(mode === "virtual"){
+        annualFee = Number(opt("supplier", "virtualFee", 120));
+        const cap = Number(opt("supplier", "virtualCap", 3000));
+        const virtualUsed = Math.min(exported, cap, Math.max(0, base.consumption - used));
+        exportValue = virtualUsed * 0.18 + Math.max(0, exported - virtualUsed) * 0.05;
+      }
+
+      const gross = used * base.electricityPrice + exportValue;
+      const maintenance = Math.max(90, cost.total * 0.009);
+      const saving = Math.max(1, gross - maintenance - annualFee);
+      const payback = cost.total / saving;
+      return { investment: cost.total, saving, fee: annualFee, payback, selfUse };
+    }
+
+    function calculateConfidence(){
+      let unknowns = 0;
+      Object.keys(answers).forEach(function(key){ if(answers[key] && answers[key].unknown) unknowns++; });
+      return clamp(Math.round(100 - unknowns * 6), 20, 100);
+    }
+
+    function renderList(id, items){
+      const ul = document.getElementById(id);
+      ul.innerHTML = "";
+      if(!items.length) items = ["Bez výrazných položiek."];
+      items.forEach(function(item){
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+    }
+
+    function renderResult(){
+      document.getElementById("questionBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("leadBox").style.display = "none";
+      document.getElementById("progressBar").style.width = "100%";
+
+      const consumption = Number(value("consumption"));
+      const monthly = Number(value("monthly"));
+      const area = getArea();
+      const orientation = getOrientation();
+      const shading = getShading();
+      const slopeFactor = Number(getSlope());
+      const regionYield = Number(value("region"));
+      const growthAdd = Number(opt("heatPump","growthAdd",0)) + Number(opt("ev","growthAdd",0)) + Number(opt("aircon","growthAdd",0)) + Number(opt("businessUse","growthAdd",0));
+      const futureConsumption = Math.round(consumption * (1 + growthAdd));
+
+      const selfUse = clamp(
+        Number(opt("usage","selfUseBase",0.32)) +
+        Number(opt("object","selfUseBonus",0)) +
+        Number(opt("heatPump","selfUseBonus",0)) +
+        Number(opt("ev","selfUseBonus",0)) +
+        Number(opt("aircon","selfUseBonus",0)) +
+        Number(opt("businessUse","selfUseBonus",0)),
+        0.20, 0.82
+      );
+
+      const maxKwpByArea = Math.max(1.2, area / 5);
+      const kwp = Math.min(Math.max(1.2, futureConsumption / 1150), maxKwpByArea);
+      const panels = Math.ceil(kwp / 0.43);
+      const production = kwp * regionYield * orientation * shading * slopeFactor;
+      const idealProduction = kwp * 1150;
+      const productionRatio = clamp(production / idealProduction, 0, 1.1);
+      const productionLoss = Math.max(0, Math.round((1 - productionRatio) * 100));
+      const electricityPrice = value("object") === "firma" ? 0.22 : 0.25;
+
+      const base = { kwp, panels, production, consumption: futureConsumption, selfUse, electricityPrice };
+
+      const variants = [
+        { key:"none", label:"Bez batérie", data:scenario("none", base) },
+        { key:"virtual", label:"Virtuálna batéria", data:scenario("virtual", base) },
+        { key:"battery5", label:"Fyzická batéria 5 kWh", data:scenario("battery5", base) },
+        { key:"battery10", label:"Fyzická batéria 10 kWh", data:scenario("battery10", base) }
+      ];
+
+      const bestPayback = variants.reduce((best, cur) => cur.data.payback < best.data.payback ? cur : best, variants[0]);
+      const highestIndependence = variants.reduce((best, cur) => cur.data.selfUse > best.data.selfUse ? cur : best, variants[0]);
+
+      const areaKey = findBySuffix("Area");
+      const orientationKey = findBySuffix("Orientation");
+      const shadingKey = findBySuffix("Shading");
+
+      const productionPotential = clamp(Math.round(
+        score(orientationKey) * 0.40 +
+        score(shadingKey) * 0.35 +
+        score("region") * 0.15 +
+        (answers.roofSlope ? score("roofSlope") : value("placement") === "facade" ? 55 : value("placement") === "ground" ? 85 : 70) * 0.10
+      ),0,100);
+
+      const technical = clamp(Math.round(
+        score("placement") * 0.12 +
+        score(areaKey) * 0.18 +
+        score(orientationKey) * 0.18 +
+        score(shadingKey) * 0.20 +
+        averageScores(["roofSlope","roofCondition","roofCover","roofReconstruction","garageStrength","groundOwnership","groundCable","facadeType","facadeAccess","buildingOwnership"]) * 0.20 +
+        score("phase") * 0.07 +
+        score("breaker") * 0.05
+      ),0,100);
+
+      const economy = clamp(Math.round(
+        scorePayback(bestPayback.data.payback) * 0.55 +
+        scoreConsumption(consumption) * 0.30 +
+        scoreMonthly(monthly) * 0.15
+      ),0,100);
+
+      const growthScore = clamp(Math.round(
+        score("heatPump") * 0.30 +
+        score("ev") * 0.30 +
+        score("aircon") * 0.15 +
+        score("businessUse") * 0.25
+      ),0,100);
+
+      const battery = clamp(Math.round(
+        score("storage") * 0.35 +
+        score("supplier") * 0.12 +
+        score("backup") * 0.13 +
+        score("goal") * 0.20 +
+        scorePayback(bestPayback.data.payback) * 0.20
+      ),0,100);
+
+      const business = clamp(Math.round(
+        score("ownership") * 0.25 +
+        score("term") * 0.40 +
+        score("financing") * 0.35
+      ),0,100);
+
+      const confidence = calculateConfidence();
+
+      const weighted = Math.round(
+        economy * 0.35 +
+        technical * 0.25 +
+        productionPotential * 0.15 +
+        battery * 0.10 +
+        business * 0.10 +
+        confidence * 0.05
+      );
+
+      const hardStops = [];
+      const inspectReasons = [];
+
+      if(value("futurePlacement") === "no") hardStops.push("Nie je dostupná ani plánovaná vhodná plocha pre panely.");
+      if(area < 20 && value("futurePlacement") !== "unknown") hardStops.push("Dostupná plocha je veľmi malá.");
+      if(score(orientationKey) === 0 && score(shadingKey) === 0) hardStops.push("Severná orientácia v kombinácii so silným tienením.");
+      if(consumption < 2000 && growthScore < 30) hardStops.push("Veľmi nízka spotreba bez očakávaného rastu.");
+      if(bestPayback.data.payback > 25) inspectReasons.push("Návratnosť najlepšieho variantu je dlhšia ako 25 rokov.");
+
+      Object.keys(answers).forEach(function(key){
+        if(answers[key] && answers[key].inspect) inspectReasons.push(answers[key].note || "Vyžaduje odborné overenie.");
+      });
+
+      function getFinalRecommendation(){
+        const goal = value("goal");
+        const payback = bestPayback.data.payback;
+        const battery10 = variants.find(v => v.key === "battery10");
+        const battery10SelfUse = battery10 ? battery10.data.selfUse : highestIndependence.data.selfUse;
+
+        if(hardStops.length){
+          if(payback > 30){
+            return {
+              title: "NÁVRATNOSŤ JE PRÍLIŠ DLHÁ",
+              detail: "Najlepší vypočítaný variant má návratnosť približne " + payback.toFixed(1) + " roka. Podľa aktuálnych údajov fotovoltaiku zatiaľ neodporúčame. Ak chcete výsledok overiť, doplňte GPS, fotky a prípadnú alternatívnu plochu.",
+              action: "Doplniť GPS, fotky alebo inú možnú plochu."
+            };
+          }
+
+          return {
+            title: "FOTOVOLTAIKU ZATIAĽ NEODPORÚČAME",
+            detail: "Zadané údaje ukazujú zásadnú prekážku: " + hardStops[0] + " Pred definitívnym zamietnutím môžete doplniť GPS, fotky a preveriť inú vhodnú plochu.",
+            action: "Overiť inú plochu alebo doplniť fotky."
+          };
+        }
+
+        if(goal === "payback"){
+          if(payback > 25){
+            return {
+              title: "NÁVRATNOSŤ JE PRÍLIŠ DLHÁ",
+              detail: "Zvolili ste cieľ „najrýchlejšia návratnosť“. Najlepší vypočítaný variant má návratnosť približne " + payback.toFixed(1) + " roka, preto podľa aktuálnych údajov fotovoltaiku ekonomicky neodporúčame.",
+              action: "Doplňte GPS a fotky, ak chcete overiť, či presná plocha alebo menší systém zlepší návratnosť."
+            };
+          }
+
+          if(payback > 15){
+            return {
+              title: "NÁVRATNOSŤ JE HRANIČNÁ",
+              detail: "Zvolili ste cieľ „najrýchlejšia návratnosť“. Najlepší variant má návratnosť približne " + payback.toFixed(1) + " roka. Projekt môže dávať zmysel iba po presnejšom technickom a cenovom overení.",
+              action: "Doplňte GPS, fotky a technické údaje."
+            };
+          }
+
+          if(payback > 10){
+            return {
+              title: "NÁVRATNOSŤ JE PRIJATEĽNÁ",
+              detail: "Zvolili ste cieľ „najrýchlejšia návratnosť“. Najlepší variant má návratnosť približne " + payback.toFixed(1) + " roka. Projekt môže dávať zmysel, ak sa potvrdí reálna výroba a cena.",
+              action: "Pre presnejší návrh doplňte GPS a fotky."
+            };
+          }
+
+          return {
+            title: "VEĽMI DOBRÁ NÁVRATNOSŤ",
+            detail: "Zvolili ste cieľ „najrýchlejšia návratnosť“. Najlepší variant má návratnosť približne " + payback.toFixed(1) + " roka, čo je podľa orientačného výpočtu veľmi dobré.",
+            action: "Odporúčame pokračovať v presnom návrhu."
+          };
+        }
+
+        if(goal === "lowestCost"){
+          if(payback > 25){
+            return {
+              title: "ANI NAJLACNEJŠIE RIEŠENIE ZATIAĽ NEVYCHÁDZA DOBRE",
+              detail: "Zvolili ste cieľ „najnižšia investícia“. Aj najlacnejší použiteľný variant má návratnosť približne " + payback.toFixed(1) + " roka, preto ekonomika zatiaľ nevychádza presvedčivo.",
+              action: "Odporúčame overiť menší systém, inú plochu alebo presnejšiu cenu."
+            };
+          }
+
+          if(bestPayback.key === "none"){
+            return {
+              title: "NAJROZUMNEJŠIE JE JEDNODUCHÉ RIEŠENIE BEZ BATÉRIE",
+              detail: "Zvolili ste cieľ „najnižšia investícia“. Podľa výpočtu dáva najväčší zmysel riešenie bez fyzickej batérie, pretože má nižšiu cenu a lepšiu návratnosť.",
+              action: "Doplňte GPS a fotky pre presnejšiu cenovú ponuku."
+            };
+          }
+
+          return {
+            title: "NÍZKA INVESTÍCIA JE MOŽNÁ, ALE TREBA OVERIŤ VARIANT",
+            detail: "Zvolili ste cieľ „najnižšia investícia“. Výsledok treba porovnať s presnou ponukou, aby sa nezvolilo zbytočne drahé riešenie.",
+            action: "Doplňte informácie pre presnejšie porovnanie variantov."
+          };
+        }
+
+        if(goal === "independence"){
+          if(battery10SelfUse >= 0.75 && payback <= 20){
+            return {
+              title: "VYSOKÁ SEBESTAČNOSŤ S ROZUMNOU NÁVRATNOSŤOU",
+              detail: "Zvolili ste cieľ „najvyššia sebestačnosť“. Väčšia fyzická batéria môže výrazne zvýšiť využitie vlastnej elektriny a návratnosť ešte nevychádza extrémne dlhá.",
+              action: "Treba preveriť cenu batérie, miesto montáže a zálohovanie."
+            };
+          }
+
+          if(battery10SelfUse >= 0.70){
+            return {
+              title: "VYSOKÁ SEBESTAČNOSŤ, ALE SLABŠIA NÁVRATNOSŤ",
+              detail: "Zvolili ste cieľ „najvyššia sebestačnosť“. Fyzická batéria zvýši využitie vlastnej elektriny, ale pravdepodobne predĺži návratnosť oproti jednoduchšiemu riešeniu.",
+              action: "Odporúčame doplniť údaje a porovnať cenu 5 kWh a 10 kWh batérie."
+            };
+          }
+
+          return {
+            title: "SEBESTAČNOSŤ BUDE OBMEDZENÁ",
+            detail: "Zvolili ste cieľ „najvyššia sebestačnosť“, ale podľa zadaných údajov nebude využitie vlastnej elektriny také vysoké. Dôvodom môže byť profil spotreby, plocha alebo výrobný potenciál.",
+            action: "Doplňte GPS, fotky a denný režim spotreby pre presnejšie posúdenie."
+          };
+        }
+
+        if(goal === "backup"){
+          return {
+            title: "POTREBNÝ ŠPECIÁLNY NÁVRH SO ZÁLOHOVANÍM",
+            detail: "Zvolili ste cieľ „záloha pri výpadku“. Bežná fotovoltaika automaticky nefunguje počas výpadku siete. Treba hybridný menič, batériu a určiť zálohované okruhy.",
+            action: "Doplňte fotky rozvádzača a napíšte, čo má fungovať pri výpadku."
+          };
+        }
+
+        if(weighted >= 80 && economy >= 70 && technical >= 70 && productionPotential >= 70){
+          return {
+            title: "VYVÁŽENÝ PROJEKT S VEĽMI DOBRÝM POTENCIÁLOM",
+            detail: "Zvolili ste vyvážený kompromis. Ekonomika, technika aj výrobný potenciál vychádzajú dobre. Výsledok je vhodný na prípravu presnej ponuky.",
+            action: "Odporúčame pokračovať v presnom návrhu."
+          };
+        }
+
+        if(weighted >= 65){
+          return {
+            title: "VYVÁŽENÝ PROJEKT S DOBRÝM POTENCIÁLOM",
+            detail: "Zvolili ste vyvážený kompromis. Projekt môže dávať zmysel, ale niektoré údaje treba ešte spresniť.",
+            action: "Doplňte GPS, fotky a technické detaily."
+          };
+        }
+
+        return {
+          title: "HRANIČNÝ PROJEKT",
+          detail: "Výsledok zatiaľ nie je presvedčivý. Dôvodom môže byť slabšia návratnosť, technické riziko, nižšia výroba alebo neisté údaje.",
+          action: "Doplňte informácie alebo zvážte inú plochu."
+        };
+      }
+
+      const recommendation = getFinalRecommendation();
+      const status = recommendation.title;
+      const statusDetail = recommendation.detail;
+
+      
+      if(bestPayback.data.payback > 30){
+        finalStatusText = "Nevhodné riešenie pri súčasných vstupoch";
+      }else if(bestPayback.data.payback > 20 && finalStatusText === "Veľmi vhodné riešenie"){
+        finalStatusText = "Hraničné, odporúčame obhliadku";
+      }
+
+document.getElementById("finalStatus").textContent = status;
+
+      document.getElementById("economicScore").textContent = economy + " / 100";
+      document.getElementById("technicalScore").textContent = technical + " / 100";
+      document.getElementById("productionScore").textContent = productionPotential + " / 100";
+      document.getElementById("batteryScore").textContent = battery + " / 100";
+      document.getElementById("businessScore").textContent = business + " / 100";
+      document.getElementById("confidenceScore").textContent = confidence + " / 100";
+
+      document.getElementById("resultIntro").textContent = statusDetail;
+
+      const metricTips = {
+        "Lokalita": "Región ovplyvňuje množstvo slnečnej energie a orientačnú výrobu.",
+        "Typ objektu": "Dom, firma, novostavba alebo chata majú rozdielny spôsob spotreby elektriny.",
+        "Typ umiestnenia": "Miesto montáže panelov: strecha, garáž, vedľajšia budova, pozemok alebo fasáda.",
+        "Odporúčaný výkon": "Orientačný výkon systému v kWp podľa spotreby a dostupnej plochy.",
+        "Počet panelov": "Približný počet panelov potrebných pre odporúčaný výkon.",
+        "Odhad výroby": "Koľko elektriny môže systém orientačne vyrobiť za rok.",
+        "Potenciál výroby": "Skóre 0–100 podľa lokality, orientácie, tienenia a sklonu/plochy.",
+        "Strata oproti ideálu": "Ideál je južná plocha bez tienenia v dobrej lokalite. Toto číslo ukazuje, o koľko môže byť výroba nižšia.",
+        "Spotreba dnes": "Ročná spotreba elektriny, ktorú ste zadali.",
+        "Budúca spotreba": "Odhad spotreby po započítaní tepelného čerpadla, elektromobilu, klimatizácie alebo podnikania.",
+        "Najlepšia návratnosť": "Variant, ktorý sa podľa orientačného výpočtu zaplatí najrýchlejšie.",
+        "Najvyššia sebestačnosť": "Variant, pri ktorom využijete najväčšiu časť vyrobenej elektriny sami namiesto nákupu zo siete.",
+        "Hlavný cieľ": "Vaša priorita: návratnosť, nízka investícia, sebestačnosť, záloha alebo kompromis.",
+        "Celkové vážené skóre": "Súhrnné skóre z ekonomiky, techniky, výrobného potenciálu, batérie, obchodu a spoľahlivosti."
+      };
+
+      const metrics = [
+        ["Lokalita", answers.region.regionLabel || "Neuvedené"],
+        ["Typ objektu", answers.object.objectLabel || "Neuvedené"],
+        ["Typ umiestnenia", opt("placement","installationType","Neuvedené")],
+        ["Odporúčaný výkon", kwp.toFixed(1) + " kWp"],
+        ["Počet panelov", panels + " ks"],
+        ["Odhad výroby", Math.round(production).toLocaleString("sk-SK") + " kWh / rok"],
+        ["Potenciál výroby", productionPotential + " / 100"],
+        ["Strata oproti ideálu", productionLoss + " %"],
+        ["Spotreba dnes", consumption.toLocaleString("sk-SK") + " kWh / rok"],
+        ["Budúca spotreba", futureConsumption.toLocaleString("sk-SK") + " kWh / rok"],
+        ["Najlepšia návratnosť", bestPayback.label + " • " + bestPayback.data.payback.toFixed(1) + " roka"],
+        ["Najvyššia sebestačnosť", highestIndependence.label + " • " + Math.round(highestIndependence.data.selfUse * 100) + " %"],
+        ["Hlavný cieľ", answers.goal ? answers.goal.label : "Neuvedené"],
+        ["Celkové vážené skóre", weighted + " / 100"]
+      ];
+
+      const resultMetrics = document.getElementById("resultMetrics");
+      resultMetrics.innerHTML = "";
+      metrics.forEach(function(item){
+        const div = document.createElement("div");
+        div.className = "metric";
+        const tip = metricTips[item[0]] ? ' <i class="tip" data-tip="' + metricTips[item[0]] + '">?</i>' : "";
+        div.innerHTML = "<span>" + item[0] + tip + "</span><strong>" + item[1] + "</strong>";
+        resultMetrics.appendChild(div);
+      });
+
+      const table = document.getElementById("scenarioTable");
+      table.innerHTML = "";
+      const head = document.createElement("div");
+      head.className = "row head";
+      head.innerHTML = "<div>Variant</div><div>Investícia</div><div>Čistá úspora</div><div>Poplatok</div><div>Návratnosť</div><div>Sebestačnosť</div>";
+      table.appendChild(head);
+
+      variants.forEach(function(v){
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML =
+          "<div><strong>" + v.label + "</strong></div>" +
+          "<div>" + euro(v.data.investment) + "</div>" +
+          "<div>" + euro(v.data.saving) + " / rok</div>" +
+          "<div>" + (v.data.fee ? euro(v.data.fee) + " / rok" : "0 €") + "</div>" +
+          "<div><strong>" + v.data.payback.toFixed(1) + " roka</strong></div>" +
+          "<div>" + Math.round(v.data.selfUse * 100) + " %</div>";
+        table.appendChild(row);
+      });
+
+      const lifetimeMetrics = document.getElementById("lifetimeMetrics");
+      lifetimeMetrics.innerHTML = "";
+      lifetimeMetrics.className = "life-list";
+
+      [
+        ["Panely", "Bežne vydržia približne 30–40 rokov. Po rokoch stále vyrábajú, len postupne o niečo slabšie."],
+        ["Postupné slabnutie výkonu panelov", "Panely časom prirodzene strácajú časť výkonu. Orientačne môžu mať po 25 rokoch ešte približne 85–90 % pôvodného výkonu."],
+        ["Menič", "Menič premieňa elektrinu z panelov na použiteľnú elektrinu pre dom alebo firmu. Často sa mení približne po 10–15 rokoch."],
+        ["Konštrukcia a káble", "Nosná konštrukcia a kabeláž majú zvyčajne dlhú životnosť, často 25–30+ rokov, ak je montáž urobená správne."],
+        ["Fyzická batéria", "Ak si vyberiete fyzickú batériu, treba počítať s tým, že aj ona má svoju životnosť. Pri LFP batériách sa často počíta približne 15–20 rokov podľa používania."],
+        ["Budúce náklady bez batérie", "Pri riešení bez fyzickej batérie treba v budúcnosti rátať najmä s možnou výmenou meniča. Orientačne 1 500 – 3 000 € podľa typu systému."],
+        ["Budúce náklady s batériou", "Pri riešení s fyzickou batériou môžu byť budúce výmeny drahšie, pretože sa môže riešiť menič aj batéria. Pri väčšej batérii orientačne 7 000 – 10 000 €."]
+      ].forEach(function(item){
+        const div = document.createElement("div");
+        div.className = "life-item";
+        div.innerHTML = "<strong>" + item[0] + "</strong><p>" + item[1] + "</p>";
+        lifetimeMetrics.appendChild(div);
+      });
+
+      
+      const fveLifeYears = 25;
+      const savingToday = bestPayback.data.saving;
+      const lifetimeWithoutGrowth = savingToday * fveLifeYears;
+      const lifetimeWithGrowth = energyLifetimeValue(savingToday, fveLifeYears);
+      energyPriceMetrics.innerHTML =
+        energyMetric("Predpoklad rastu cien energií", (ENERGY_INFLATION_FACTOR*100).toFixed(0)+" % ročne", "Použitý pri orientačnom výpočte.") +
+        energyMetric("Úspora dnes", euro(savingToday)+" / rok", "Orientačná ročná úspora pri dnešnej cene elektriny.") +
+        energyMetric("Úspora za 25 rokov bez rastu cien", euro(lifetimeWithoutGrowth), "Jednoduchý súčet dnešnej ročnej úspory.") +
+        energyMetric("Úspora za 25 rokov s rastom cien", euro(lifetimeWithGrowth), energyScenarioNote(fveLifeYears)) +
+        energyMetric("Odhad ceny elektriny o 25 rokov", (base.electricityPrice*Math.pow(1+ENERGY_INFLATION_FACTOR, fveLifeYears)).toFixed(2).replace(".",",")+" €/kWh", "Dnešná cena navýšená o 4 % ročne.");
+
+      const positives = [];
+      const negatives = [];
+
+      if(economy >= 75) positives.push("Podľa zadanej spotreby a odhadovanej návratnosti môže projekt finančne dávať zmysel.");
+      if(technical >= 75) positives.push("Zadaná plocha, orientácia a technické údaje neukazujú zásadný problém.");
+      if(productionPotential >= 80) positives.push("Plocha má podľa zadaných údajov dobrý potenciál na výrobu elektriny.");
+      if(growthScore >= 70) positives.push("Plánovaný rast spotreby môže zlepšiť využitie vyrobenej elektriny.");
+      if(bestPayback.key === "none") positives.push("Najrýchlejšie sa podľa výpočtu môže vrátiť jednoduchšie riešenie bez fyzickej batérie.");
+      if(bestPayback.key === "virtual") positives.push("Virtuálna batéria môže pomôcť využiť prebytky bez kúpy fyzickej batérie, ak to umožní dodávateľ a distribúcia.");
+      if(highestIndependence.key === "battery10") positives.push("Najviac vlastnej vyrobenej elektriny by ste využili s väčšou fyzickou batériou.");
+
+      if(economy < 50) negatives.push("Finančná návratnosť môže byť dlhšia, preto je dôležité overiť presnú cenu a reálnu výrobu.");
+      if(technical < 60) negatives.push("Niektoré technické podmienky treba overiť na mieste alebo podľa fotiek.");
+      if(productionLoss > 20) negatives.push("Poloha, orientácia alebo tienenie môžu citeľne znížiť výrobu oproti ideálnym podmienkam.");
+      if(value("storage") === "virtual") negatives.push("Pri virtuálnej batérii treba overiť, či máte povolené pretoky do siete a aké podmienky má váš dodávateľ.");
+      if(confidence < 75) negatives.push("Pri viacerých odpovediach bolo zadané „neviem“, preto odporúčame doplniť GPS, fotky alebo presnejšie údaje.");
+      hardStops.forEach(r => negatives.push(r));
+      inspectReasons.forEach(r => negatives.push(r));
+
+      renderList("positiveReasons", positives);
+      renderList("negativeReasons", negatives);
+
+      document.getElementById("resultSummary").textContent =
+        "Výsledok zohľadňuje cieľ zákazníka, návratnosť, technické možnosti, výrobný potenciál a spoľahlivosť zadaných údajov.";
+
+      document.getElementById("resultWarning").textContent =
+        recommendation.action + " Výpočet je orientačný. Presný návrh musí overiť montážna firma podľa adresy/GPS, distribučných podmienok, fotiek, obhliadky a aktuálneho cenníka.";
+    }
+
+    document.getElementById("backBtn").addEventListener("click", function(){
+      if(historyStack.length){
+        const previous = historyStack.pop();
+        delete answers[previous];
+        currentKey = previous;
+        renderStep();
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", function(){
+      Object.keys(answers).forEach(k => delete answers[k]);
+      historyStack.length = 0;
+      currentKey = "region";
+      renderStep();
+    });
+
+    function openLeadBox(){
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("leadBox").style.display = "block";
+      document.getElementById("questionBox").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("continueLeadBtn").addEventListener("click", openLeadBox);
+    document.getElementById("continueLeadTopBtn").addEventListener("click", openLeadBox);
+
+    document.getElementById("backToResultBtn").addEventListener("click", function(){
+      document.getElementById("leadBox").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("saveLeadBtn").addEventListener("click", function(){
+      const items = [
+        ["Meno", document.getElementById("leadName").value || "Neuvedené"],
+        ["Telefón", document.getElementById("leadPhone").value || "Neuvedené"],
+        ["Email", document.getElementById("leadEmail").value || "Neuvedené"],
+        ["Adresa / GPS", document.getElementById("leadAddress").value || "Neuvedené"],
+        ["Poznámka", document.getElementById("leadNote").value || "Neuvedené"],
+        ["Fotka strechy/plochy", document.getElementById("leadRoofPhoto").files[0]?.name || "Nenahraté"],
+        ["Fotka elektromera", document.getElementById("leadMeterPhoto").files[0]?.name || "Nenahraté"],
+        ["Fotka rozvádzača", document.getElementById("leadSwitchPhoto").files[0]?.name || "Nenahraté"]
+      ];
+
+      const box = document.getElementById("leadSummary");
+      box.innerHTML = "";
+      items.forEach(function(item){
+        const div = document.createElement("div");
+        div.className = "contact-item";
+        div.innerHTML = "<span>" + item[0] + "</span><strong>" + item[1] + "</strong>";
+        box.appendChild(div);
+      });
+    });
+
+    renderStep();
+  </script>
+
+<footer class="ec-final-footer">
+  <div class="ec-final-footer__grid">
+    <nav class="ec-final-footer__col" aria-label="Zákaznícka podpora">
+      <strong>Zákaznícka podpora</strong>
+      <a href="/o-produkte">O produkte</a>
+      <a href="/#vystup">Ukážka výstupu</a>
+      <a href="/cennik">Cenník</a>
+      <a href="/formular">Demo formulár</a>
+      <a href="/integracia">Vloženie na web</a>
+      <a href="/faq">Najčastejšie otázky</a>
+      <a href="/kontakt">Kontakt</a>
+    </nav>
+    <nav class="ec-final-footer__col" aria-label="Dôležité informácie">
+      <strong>Dôležité informácie</strong>
+      <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>
+      <a href="/gdpr">GDPR</a>
+      <a href="/cookies">Cookies</a>
+      <a href="/obchodne-podmienky">Obchodné podmienky</a>
+      <a href="/reklamacne-podmienky">Reklamačné podmienky</a>
+      <a href="/spracovanie-udajov">Spracovanie údajov</a>
+      <a href="/vylucenie-zodpovednosti">Vylúčenie zodpovednosti</a>
+    </nav>
+    <div class="ec-final-footer__col ec-final-footer__contact">
+      <strong>Prevádzkovateľ</strong>
+      <p>Roman Babčan INkarus<br>Tajov 265, 976 34 Tajov</p>
+      <p>IČO: 37 328 344<br>DIČ: 1020059920<br>IČ DPH: SK1020059920</p>
+      <p><a href="tel:+421917859206">+421 917 859 206</a><br><a href="mailto:info@ecoscout.sk">info@ecoscout.sk</a></p>
+    </div>
+  </div>
+  <div class="ec-final-footer__bottom">© 2026 EcoScout. Všetky práva vyhradené.</div>
+</footer>
+
+
+<button class="ec-cookie-fab" id="ecCookieFab" type="button" aria-label="Upraviť nastavenie cookies">🍪</button>
+<div class="ec-cookie-banner" id="ecCookieBanner" role="dialog" aria-live="polite" aria-label="Nastavenie cookies">
+  <div class="ec-cookie-content">
+    <div class="ec-cookie-text">
+      <h3>Používame cookies</h3>
+      <p>Cookies používame na správne fungovanie webu, základné meranie návštevnosti a zlepšovanie služieb.</p>
+    </div>
+    <div class="ec-cookie-actions">
+      <button class="ec-cookie-btn" type="button" data-cookie-settings>Nastavenia</button>
+      <button class="ec-cookie-btn" type="button" data-cookie-necessary>Len nevyhnutné</button>
+      <button class="ec-cookie-btn primary" type="button" data-cookie-all>Prijať všetko</button>
+    </div>
+  </div>
+  <div class="ec-cookie-settings" id="ecCookieSettings">
+    <label class="ec-cookie-option"><input type="checkbox" checked disabled> Nevyhnutné cookies – potrebné na fungovanie webu.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieAnalytics"> Analytické cookies – pomáhajú nám zlepšovať web.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieMarketing"> Marketingové cookies – pomáhajú vyhodnocovať kampane.</label>
+    <div class="ec-cookie-actions settings-actions">
+      <button class="ec-cookie-btn primary" type="button" data-cookie-save>Uložiť nastavenie</button>
+      <a class="ec-cookie-btn" href="/cookies">Viac informácií</a>
+    </div>
+  </div>
+</div>
+<script is:inline>
+(() => {
+  const key = 'ecoscout_cookie_choice_v3';
+  const banner = document.getElementById('ecCookieBanner');
+  const fab = document.getElementById('ecCookieFab');
+  const settings = document.getElementById('ecCookieSettings');
+  if (!banner || !fab) return;
+  const saved = localStorage.getItem(key);
+  const showFab = () => fab.classList.add('is-visible');
+  const hideBanner = () => banner.classList.remove('is-visible');
+  const showBanner = () => { banner.classList.add('is-visible'); fab.classList.remove('is-visible'); };
+  const save = (value) => { localStorage.setItem(key, JSON.stringify(value)); hideBanner(); showFab(); };
+  if (saved) showFab(); else showBanner();
+  fab.addEventListener('click', showBanner);
+  banner.querySelector('[data-cookie-all]')?.addEventListener('click', () => save({necessary:true, analytics:true, marketing:true}));
+  banner.querySelector('[data-cookie-necessary]')?.addEventListener('click', () => save({necessary:true, analytics:false, marketing:false}));
+  banner.querySelector('[data-cookie-settings]')?.addEventListener('click', () => settings?.classList.toggle('is-open'));
+  banner.querySelector('[data-cookie-save]')?.addEventListener('click', () => save({
+    necessary:true,
+    analytics: Boolean(document.getElementById('ecCookieAnalytics')?.checked),
+    marketing: Boolean(document.getElementById('ecCookieMarketing')?.checked)
+  }));
+})();
+</script>
+
+</body>
+</html>

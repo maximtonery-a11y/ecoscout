@@ -1,0 +1,618 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoScout - formulár pre tepelné čerpadlá</title>
+<style is:global>
+
+
+/* EcoScout jednotný footer a cookies – finálna verzia */
+.es-site-footer{
+  width:min(1180px, calc(100% - 44px)) !important;
+  margin:56px auto 0 !important;
+  padding:0 !important;
+  background:#0f172a !important;
+  color:#cbd5e1 !important;
+  border:0 !important;
+  border-radius:30px 30px 0 0 !important;
+  box-shadow:0 -18px 60px rgba(15,23,42,.10) !important;
+  overflow:hidden !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  text-align:left !important;
+}
+.es-site-footer__grid{
+  display:grid !important;
+  grid-template-columns:1fr 1fr 1.15fr !important;
+  gap:48px !important;
+  padding:40px 42px 34px !important;
+  align-items:start !important;
+}
+.es-site-footer__col{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  min-width:0 !important;
+  font-size:13px !important;
+  line-height:1.55 !important;
+  color:#cbd5e1 !important;
+}
+.es-site-footer__col strong{
+  display:block !important;
+  color:#ffffff !important;
+  font-size:13px !important;
+  line-height:1.2 !important;
+  margin:0 0 8px !important;
+  letter-spacing:.01em !important;
+  font-weight:900 !important;
+}
+.es-site-footer a{
+  color:#cbd5e1 !important;
+  text-decoration:none !important;
+  font-weight:750 !important;
+}
+.es-site-footer a:hover{color:#ffffff !important;}
+.es-site-footer__contact p{
+  margin:0 0 6px !important;
+  color:#cbd5e1 !important;
+  font-weight:650 !important;
+}
+.es-site-footer__bottom{
+  display:block !important;
+  padding:17px 42px !important;
+  border-top:1px solid rgba(255,255,255,.09) !important;
+  color:#94a3b8 !important;
+  font-size:12px !important;
+  line-height:1.4 !important;
+  font-weight:700 !important;
+  background:rgba(0,0,0,.12) !important;
+}
+.es-cookie-banner{
+  position:fixed !important;
+  left:50% !important;
+  bottom:22px !important;
+  transform:translateX(-50%) !important;
+  width:min(900px, calc(100% - 32px)) !important;
+  z-index:9999 !important;
+  display:none !important;
+  padding:18px !important;
+  background:rgba(255,255,255,.97) !important;
+  color:#111827 !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  border-radius:22px !important;
+  box-shadow:0 24px 70px rgba(15,23,42,.18) !important;
+  backdrop-filter:blur(18px) !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+}
+.es-cookie-banner.is-visible{display:block !important;}
+.es-cookie-content{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+}
+.es-cookie-text h3{
+  margin:0 0 6px !important;
+  font-size:17px !important;
+  line-height:1.2 !important;
+  letter-spacing:-.03em !important;
+  color:#111827 !important;
+}
+.es-cookie-text p{
+  margin:0 !important;
+  max-width:620px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.5 !important;
+  font-weight:650 !important;
+}
+.es-cookie-actions{
+  display:flex !important;
+  gap:10px !important;
+  flex-wrap:wrap !important;
+  justify-content:flex-end !important;
+  min-width:280px !important;
+}
+.es-cookie-btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:40px !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  background:#fff !important;
+  color:#111827 !important;
+  border-radius:999px !important;
+  padding:10px 14px !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  font-weight:900 !important;
+  cursor:pointer !important;
+  white-space:nowrap !important;
+  text-decoration:none !important;
+  font-family:inherit !important;
+}
+.es-cookie-btn.primary{
+  background:#0f172a !important;
+  color:#fff !important;
+  border-color:#0f172a !important;
+}
+.es-cookie-settings{
+  display:none !important;
+  margin-top:14px !important;
+  padding-top:14px !important;
+  border-top:1px solid rgba(17,24,39,.08) !important;
+}
+.es-cookie-settings.is-open{display:grid !important;gap:10px !important;}
+.es-cookie-option{
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:10px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.45 !important;
+  font-weight:650 !important;
+}
+.es-cookie-option input{width:auto !important;margin:2px 0 0 !important;padding:0 !important;}
+.es-cookie-actions.settings-actions{justify-content:flex-start !important;min-width:0 !important;margin-top:4px !important;}
+.es-cookie-fab{
+  position:fixed !important;
+  left:18px !important;
+  bottom:18px !important;
+  z-index:9998 !important;
+  width:44px !important;
+  height:44px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  background:#0f172a !important;
+  color:#fff !important;
+  box-shadow:0 16px 45px rgba(15,23,42,.24) !important;
+  display:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+  cursor:pointer !important;
+  font-size:19px !important;
+}
+.es-cookie-fab.is-visible{display:flex !important;}
+@media(max-width:900px){
+  .es-site-footer{width:min(100% - 28px,1180px) !important;margin-top:40px !important;border-radius:24px 24px 0 0 !important;}
+  .es-site-footer__grid{grid-template-columns:1fr !important;gap:28px !important;padding:30px 24px 26px !important;}
+  .es-site-footer__bottom{padding:16px 24px !important;}
+  .es-cookie-banner{bottom:14px !important;width:calc(100% - 28px) !important;padding:16px !important;border-radius:18px !important;}
+  .es-cookie-content{display:block !important;}
+  .es-cookie-actions{justify-content:flex-start !important;margin-top:14px !important;min-width:0 !important;}
+  .es-cookie-fab{left:14px !important;bottom:14px !important;}
+}
+
+</style>
+
+<style id="ecoscout-footer-cookie-final-css" is:global>
+.ec-final-footer{width:min(1180px,calc(100% - 44px))!important;margin:56px auto 0!important;padding:0!important;background:#0f172a!important;color:#cbd5e1!important;border:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -18px 60px rgba(15,23,42,.10)!important;overflow:hidden!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-align:left!important;display:block!important;clear:both!important}.ec-final-footer *{box-sizing:border-box!important}.ec-final-footer__grid{display:grid!important;grid-template-columns:1fr 1fr 1.15fr!important;gap:48px!important;padding:40px 42px 34px!important;align-items:start!important}.ec-final-footer__col{display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important;font-size:13px!important;line-height:1.55!important;color:#cbd5e1!important;margin:0!important;padding:0!important}.ec-final-footer__col strong{display:block!important;color:#fff!important;font-size:13px!important;line-height:1.2!important;margin:0 0 8px!important;letter-spacing:.01em!important;font-weight:900!important}.ec-final-footer a{color:#cbd5e1!important;text-decoration:none!important;font-weight:750!important}.ec-final-footer a:hover{color:#fff!important}.ec-final-footer__contact p{margin:0 0 6px!important;color:#cbd5e1!important;font-weight:650!important}.ec-final-footer__bottom{display:block!important;padding:17px 42px!important;border-top:1px solid rgba(255,255,255,.09)!important;color:#94a3b8!important;font-size:12px!important;line-height:1.4!important;font-weight:700!important;background:rgba(0,0,0,.12)!important}.ec-cookie-fab{position:fixed!important;left:18px!important;bottom:18px!important;z-index:10000!important;width:42px!important;height:42px!important;border-radius:999px!important;border:1px solid rgba(17,24,39,.10)!important;background:#0f172a!important;color:#fff!important;box-shadow:0 12px 30px rgba(15,23,42,.22)!important;display:none!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;font-size:18px!important}.ec-cookie-fab.is-visible{display:flex!important}.ec-cookie-banner{position:fixed!important;left:50%!important;bottom:22px!important;transform:translateX(-50%)!important;width:min(900px,calc(100% - 32px))!important;z-index:9999!important;display:none!important;padding:18px!important;background:rgba(255,255,255,.97)!important;color:#111827!important;border:1px solid rgba(17,24,39,.10)!important;border-radius:22px!important;box-shadow:0 24px 70px rgba(15,23,42,.18)!important;backdrop-filter:blur(18px)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}.ec-cookie-banner.is-visible{display:block!important}.ec-cookie-content{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:20px!important}.ec-cookie-text h3{margin:0 0 6px!important;font-size:17px!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#111827!important}.ec-cookie-text p{margin:0!important;max-width:620px!important;color:#475467!important;font-size:13px!important;line-height:1.5!important;font-weight:650!important}.ec-cookie-actions{display:flex!important;gap:8px!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;min-width:300px!important}.ec-cookie-btn{appearance:none!important;border:1px solid rgba(17,24,39,.10)!important;background:#fff!important;color:#111827!important;border-radius:999px!important;padding:10px 14px!important;font-size:12px!important;font-weight:900!important;cursor:pointer!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}.ec-cookie-btn.primary{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}.ec-cookie-settings{display:none!important;margin-top:14px!important;padding-top:14px!important;border-top:1px solid rgba(17,24,39,.08)!important}.ec-cookie-settings.is-open{display:grid!important;gap:10px!important}.ec-cookie-option{display:flex!important;align-items:center!important;gap:8px!important;color:#344054!important;font-size:13px!important;font-weight:650!important}.ec-cookie-option input{width:auto!important;margin:0!important}.ec-cookie-actions.settings-actions{justify-content:flex-start!important;min-width:0!important;margin-top:2px!important}@media(max-width:900px){.ec-final-footer{width:min(100% - 28px,1180px)!important;margin-top:40px!important;border-radius:24px 24px 0 0!important}.ec-final-footer__grid{grid-template-columns:1fr!important;gap:28px!important;padding:30px 24px 26px!important}.ec-final-footer__bottom{padding:16px 24px!important}.ec-cookie-banner{bottom:14px!important;width:calc(100% - 28px)!important;padding:16px!important;border-radius:18px!important}.ec-cookie-content{display:block!important}.ec-cookie-actions{justify-content:flex-start!important;margin-top:14px!important;min-width:0!important}.ec-cookie-fab{left:14px!important;bottom:14px!important}}
+</style>
+
+</head>
+<body>
+  <nav class="demo-sticky-nav">
+    <a class="demo-sticky-brand" href="/"><span class="demo-sticky-mark">E</span><span>EcoScout</span></a>
+    <div class="demo-sticky-links"><a href="/">Domov</a><a href="/formular">Demo formuláre</a><a href="/cennik">Cenník</a><a href="/integracia">Vloženie na web</a><a href="/kontakt">Kontakt</a></div>
+    <a class="demo-sticky-btn" href="/">Späť domov</a>
+  </nav>
+
+<main class="page"><section class="wizard">
+<div class="badge">EcoScout • Tepelné čerpadlá</div>
+<h1>Inteligentný formulár pre tepelné čerpadlo</h1>
+<p class="intro">Formulár predbežne vyhodnotí vhodnosť tepelného čerpadla, rizikové body a podklady potrebné pred presnou ponukou.</p>
+<div class="progress"><span id="progressBar"></span></div>
+<div id="questionBox"><h2 class="question" id="questionText"></h2><div class="help" id="helpBox"></div><div id="inputBox"></div><div class="actions"><button class="btn btn-secondary" id="backBtn" type="button">Späť</button></div></div>
+<div id="resultBox" style="display:none;"><h2 class="question">Výsledok predbežného posúdenia</h2><p class="intro" id="resultIntro"></p><div style="display:none"><strong id="finalStatus"></strong></div><div class="actions" style="margin-top:14px;margin-bottom:22px;"><button class="btn btn-primary" id="continueLeadTopBtn" type="button">Pre presnejšie vyhodnotenie doplňte informácie tu</button></div><div class="kpi-grid">
+  <div class="kpi-card"><span>Odhad investície</span><strong id="kpiInvestment"></strong><small id="kpiInvestmentNote"></small></div>
+  <div class="kpi-card"><span>Ročná úspora</span><strong id="kpiSaving"></strong><small>oproti dnešnému kúreniu</small></div>
+  <div class="kpi-card"><span>Návratnosť</span><strong id="kpiPayback"></strong><small>orientačný výpočet</small></div>
+  <div class="kpi-card"><span>Pravdepodobnosť realizácie</span><strong id="kpiFit"></strong><small>technika + budova</small></div>
+</div>
+<div class="internal-scores">
+  <strong id="economicScore"></strong><strong id="technicalScore"></strong><strong id="buildingScore"></strong><strong id="comfortScore"></strong><strong id="businessScore"></strong><strong id="confidenceScore"></strong>
+</div>
+<div class="solution-box">
+  <h3>Odporúčané riešenie</h3>
+  <div class="solution-main" id="recommendedSolution"></div>
+  <p class="solution-text" id="recommendedText"></p>
+</div>
+<div class="grant-box">
+  <h3>Odhad štátnej podpory</h3>
+  <p class="grant-note" id="grantIntro"></p>
+  <div class="grant-grid">
+    <div class="grant-card"><span>Investícia bez podpory</span><strong id="investmentNoGrant"></strong></div>
+    <div class="grant-card"><span>Predpokladaná podpora</span><strong id="grantAmount"></strong></div>
+    <div class="grant-card"><span>Investícia po podpore</span><strong id="investmentWithGrant"></strong></div>
+    <div class="grant-card"><span>Návratnosť bez podpory</span><strong id="paybackNoGrant"></strong></div>
+    <div class="grant-card"><span>Návratnosť po podpore</span><strong id="paybackWithGrant"></strong></div>
+  </div>
+  <div class="grant-list" id="grantConditions"></div>
+  <p class="grant-note">Výška podpory je orientačný odhad podľa lokality, typu zariadenia a aktuálnych pravidiel programu. Nárok na podporu treba vždy individuálne overiť.</p>
+</div>
+<div class="eco-comfort">
+  <div class="mini-panel">
+    <h3>Ekologický prínos</h3>
+    <div class="result-grid" id="co2Metrics" style="grid-template-columns:1fr; margin:0;"></div>
+  </div>
+  <div class="mini-panel">
+    <h3>Komfort po výmene kúrenia</h3>
+    <ul id="comfortList"></ul>
+  </div>
+</div>
+<div class="human-panel" id="summerComfortBox" style="display:none">
+  <h3>Letný komfort</h3>
+  <div class="human-list" id="summerComfortList"></div>
+</div>
+<div class="human-panel">
+  <h3>Čo hovorí vo váš prospech</h3>
+  <div class="human-list" id="humanPositives"></div>
+</div>
+<div class="human-panel">
+  <h3>Čo odporúčame ešte preveriť</h3>
+  <div class="human-list" id="humanChecks"></div>
+</div>
+<div class="life-box simple-life">
+  <h3>Životnosť a údržba</h3>
+  <div class="result-grid" id="lifetimeMetrics"></div>
+</div>
+<div class="accuracy-box">
+  <div class="accuracy-top">
+    <div>
+      <h3>Presnosť odhadu</h3>
+      <p class="subtext">Výsledok je predbežný a závisí od kvality zadaných údajov.</p>
+    </div>
+    <div class="accuracy-percent" id="accuracyPercent"></div>
+  </div>
+  <div class="result-grid" id="accuracyMetrics"></div>
+</div>
+<div class="life-box">
+  <h3>Ďalší postup</h3>
+  <div class="step-list" id="nextSteps"></div>
+</div><div class="scenario"><h3>Porovnanie dnešného kúrenia a tepelného čerpadla</h3><div class="compare-grid" id="scenarioTable"></div></div><div class="life-box"><h3>Vývoj cien energií</h3><div class="result-grid" id="energyPriceMetrics"></div><div class="summary">Výpočet pracuje s orientačným rastom cien energií o 4 % ročne.</div></div><div class="reason-box"><div class="reason"><h3>Prečo to môže dávať zmysel</h3><ul id="positiveReasons"></ul></div><div class="reason"><h3>Čo môže ovplyvniť výsledok</h3><ul id="negativeReasons"></ul></div></div><div class="life-box"><h3>Čo pravdepodobne bude / nebude treba riešiť</h3><div class="result-grid" id="neededMetrics"></div></div><div class="life-box"><h3>Podklady pre firmu pred presnou ponukou</h3><div class="result-grid" id="infoMetrics"></div></div><div class="cta"><h3>Chcete presnejšie vyhodnotenie?</h3><p>Doplňte adresu/GPS, fotky kotolne, radiátorov, rozvádzača a miesta pre vonkajšiu jednotku.</p><div class="actions"><button class="btn btn-primary" id="continueLeadBtn" type="button">Pre presnejšie vyhodnotenie doplňte informácie tu</button></div></div><div class="summary" id="resultSummary"></div><div class="warning" id="resultWarning"></div><div class="actions"><button class="btn btn-secondary" id="restartBtn" type="button">Začať znova</button></div></div>
+<div id="leadBox" style="display:none;"><h2 class="question">Doplnenie informácií</h2><p class="intro">Tieto údaje sa odošlú firme spolu s výsledkom formulára.</p><div class="field-wrap"><input class="text-input" id="leadName" placeholder="Meno a priezvisko" /><input class="text-input" id="leadPhone" placeholder="Telefón" /><input class="text-input" id="leadEmail" placeholder="Email" /><input class="text-input" id="leadAddress" placeholder="Adresa, obec alebo GPS" /><textarea class="textarea-input" id="leadNote" placeholder="Doplňujúce informácie: kotolňa, radiátory, hlučnosť, dotácia, chladenie, záložné kúrenie..."></textarea><label class="file-input"><strong>Fotka kotolne</strong><br><input type="file" id="leadBoilerPhoto" accept="image/*" /></label><label class="file-input"><strong>Fotka radiátora / podlahovky</strong><br><input type="file" id="leadEmitterPhoto" accept="image/*" /></label><label class="file-input"><strong>Fotka vonkajšieho miesta</strong><br><input type="file" id="leadOutdoorPhoto" accept="image/*" /></label><label class="file-input"><strong>Fotka rozvádzača</strong><br><input type="file" id="leadSwitchPhoto" accept="image/*" /></label></div><div class="contact-card"><h3>Súhrn doplnených údajov</h3><div class="contact-grid" id="leadSummary"></div></div><div class="actions"><button class="btn btn-primary" id="saveLeadBtn" type="button">Zobraziť súhrn</button><button class="btn btn-secondary" id="backToResultBtn" type="button">Späť na výsledok</button></div></div>
+</section></main>
+<script is:inline>
+
+const ENERGY_INFLATION_FACTOR = 0.04;
+function energyFutureValue(amount, years, rate = ENERGY_INFLATION_FACTOR){
+  return Math.max(0, Number(amount||0)) * Math.pow(1 + rate, years);
+}
+function energyLifetimeValue(amount, years, rate = ENERGY_INFLATION_FACTOR){
+  amount = Math.max(0, Number(amount||0));
+  if(!rate) return amount * years;
+  return amount * ((Math.pow(1 + rate, years) - 1) / rate);
+}
+function energyMetric(label, value, note=""){
+  return `<div class="metric"><span>${label}</span><strong>${value}</strong>${note?`<small>${note}</small>`:""}</div>`;
+}
+function energyScenarioNote(years){
+  return `Výpočet počíta s orientačným rastom cien energií ${(ENERGY_INFLATION_FACTOR*100).toFixed(0)} % ročne počas ${years} rokov. Ide o orientačný scenár, nie garantovanú cenu energie.`;
+}
+
+const answers={},historyStack=[];let currentKey="region";
+function q(question,helpTitle,help,options,next){return{type:"choice",question,helpTitle,help,options,next}}function n(question,helpTitle,help,placeholder,suffix,next){return{type:"number",question,helpTitle,help,placeholder,suffix,next}}function o(label,value,score,note,extra={}){return{label,value,score,note,...extra}}
+const questions={
+region:q("1. Kde sa objekt nachádza?","Tepelné čerpadlo sa dá navrhnúť pre rôzne regióny","V teplejších oblastiach býva vyššia účinnosť. V chladnejších oblastiach je dlhšia vykurovacia sezóna a často aj väčší potenciál úspory, ale výkon musí byť navrhnutý presnejšie.",[o("Južné / juhozápadné Slovensko","south",100,"Miernejšie zimy, nižšie nároky na výkon a často veľmi dobrá účinnosť.",{climate:.95,regionText:"Miernejšie zimy a nižšie nároky na výkon."}),o("Západné Slovensko","west",92,"Veľmi vhodné podmienky pre správne navrhnuté TČ.",{climate:1,regionText:"Veľmi vhodné podmienky pre TČ."}),o("Stredné Slovensko","center",82,"Dobré podmienky, dôležitý je správny výkon a vykurovací systém.",{climate:1.08,regionText:"Dobré podmienky, dôležitý je presný návrh."}),o("Severné / horské oblasti","north",78,"Dlhšia vykurovacia sezóna môže znamenať vyšší potenciál úspory, ale systém musí byť navrhnutý presne.",{climate:1.18,regionText:"Vyšší potenciál úspory, nutný presný návrh výkonu."}),o("Neviem","unknown",65,"Použijeme opatrný odhad a odporučíme doplniť adresu/GPS.",{climate:1.08,unknown:true,regionText:"Použitý opatrný odhad."})],"objectType"),
+objectType:q("2. O aký objekt ide?","Typ objektu mení návrh","Rodinný dom, firma alebo novostavba majú rozdielny režim kúrenia.",[o("Rodinný dom","house",85,"Najčastejší prípad.",{objectLabel:"Rodinný dom"}),o("Novostavba","newbuild",90,"Zvyčajne dobré podmienky.",{objectLabel:"Novostavba",heatLossFactor:.8}),o("Starší dom","oldhouse",55,"Treba preveriť zateplenie.",{objectLabel:"Starší dom",heatLossFactor:1.15,inspect:true}),o("Firma / prevádzka","business",80,"Treba riešiť režim prevádzky.",{objectLabel:"Firma / prevádzka"}),o("Chata / víkendový dom","cottage",35,"Často slabší ekonomický zmysel.",{objectLabel:"Chata / víkendový dom",heatLossFactor:1.1})],"ownership"),
+ownership:q("3. Ste vlastníkom objektu?","Vlastníctvo ovplyvňuje realizáciu","Pri nájme alebo spoluvlastníctve môže byť potrebný súhlas.",[o("Som vlastník","owner",100,"Bez prekážky."),o("Som spoluvlastník","coowner",70,"Môže byť potrebný súhlas."),o("Som v nájme","rent",25,"Nutný súhlas vlastníka.",{inspect:true}),o("Neviem / treba overiť","unknown",40,"Treba preveriť.",{unknown:true})],"municipality"),
+municipality:{type:"text",question:"4. V ktorej obci alebo meste je nehnuteľnosť?",helpTitle:"Obec pomáha určiť podporu aj klimatické podmienky",help:"Obec alebo PSČ pomáha spresniť odporúčanie podľa lokality, podpory a klimatických podmienok.",placeholder:"napr. Žilina, Ružomberok, Bratislava, 034 01",next:"area"},
+area:n("5. Aká je vykurovaná plocha objektu?","Plocha je základ pre odhad výkonu","Zadajte približnú vykurovanú plochu v m².","napr. 140","m²","heatLossKnown"),
+heatLossKnown:q("6. Máte projekt domu, energetický certifikát alebo výpočet tepelnej straty?","Pomôže nám to spresniť výsledok","Ak máte projekt, energetický certifikát alebo výpočet tepelnej straty, výsledok bude presnejší. Ak ich nemáte, nevadí – použijeme orientačný odhad.",[o("Áno, poznám tepelnú stratu domu v kW","knownLoss",100,"Najlepší podklad.",{knownLoss:true}),o("Mám energetický certifikát / projekt","certificate",85,"Dobrý podklad.",{certificate:true}),o("Nie","no",55,"Použijeme orientačný odhad."),o("Neviem","unknown",45,"Výsledok bude menej presný.",{unknown:true})],"knownLossValue"),
+knownLossValue:n("7. Ak poznáte tepelnú stratu, zadajte ju v kW. Ak ju nepoznáte, zadajte 0.","Tento údaj pomáha určiť veľkosť tepelného čerpadla","Ak neviete, zadajte 0.","napr. 8 alebo 0","kW","age"),
+age:q("8. Kedy bol objekt postavený alebo rekonštruovaný?","Vek domu ovplyvňuje tepelnú stratu","Staršie domy bez rekonštrukcie často potrebujú vyšší výkon.",[o("Novostavba / po roku 2016","new",100,"Dobré tepelné vlastnosti.",{heatLossFactor:.75}),o("Rekonštrukcia po roku 2010","renovated",85,"Dobrý základ.",{heatLossFactor:.9}),o("1990 – 2010 bez väčšej rekonštrukcie","middle",55,"Treba preveriť izoláciu.",{heatLossFactor:1.1}),o("Starší dom pred 1990","old",35,"Riziko vyššej tepelnej straty.",{heatLossFactor:1.3,inspect:true}),o("Neviem","unknown",50,"Použijeme opatrný odhad.",{heatLossFactor:1.15,unknown:true})],"insulation"),
+insulation:q("9. Ako je objekt zateplený?","Zateplenie je kľúčové","Kvalita zateplenia výrazne ovplyvňuje spotrebu energie, cenu prevádzky a návratnosť.",[o("Dobre zateplený dom","good",100,"Nižšie tepelné straty znamenajú nižšie prevádzkové náklady.",{heatLossFactor:.8}),o("Čiastočne zateplený","partial",65,"Tepelné čerpadlo môže fungovať dobre, výsledok závisí od kvality zateplenia.",{heatLossFactor:1.05}),o("Bez zateplenia","none",20,"Tepelné čerpadlo je možné použiť aj v nezateplenom dome, ale presný návrh je dôležitejší a návratnosť býva dlhšia.",{heatLossFactor:1.4,inspect:true}),o("Neviem","unknown",45,"Treba preveriť.",{heatLossFactor:1.15,unknown:true})],"walls"),
+walls:q("10. Aký typ stavby máte?","Typ konštrukcie pomáha odhadnúť tepelnú stratu","Drevostavba, sendvičová stavba, Ytong, tehla alebo kamenný dom sa správajú rozdielne. Ak neviete presne, vyberte najbližšiu možnosť.",[o("Drevostavba / sendvičová stavba po roku 2010","woodSandwich",100,"Často nízke tepelné straty a veľmi dobrý kandidát pre TČ.",{heatLossFactor:.82,constructionLabel:"Drevostavba / sendvičová stavba"}),o("Moderný murovaný dom: tehla / Ytong / Porfix + zateplenie","modernMasonry",92,"Veľmi dobrý základ pre TČ.",{heatLossFactor:.90,constructionLabel:"Moderný murovaný dom"}),o("Murovaný dom po rekonštrukcii","renovatedMasonry",78,"Zvyčajne použiteľné, rozhoduje kvalita zateplenia.",{heatLossFactor:1.00,constructionLabel:"Murovaný dom po rekonštrukcii"}),o("Montovaný dom","prefab",75,"Individuálne posúdenie, často závisí od veku a izolácie.",{heatLossFactor:1.03,constructionLabel:"Montovaný dom",inspect:true}),o("Starší dom čiastočne zateplený","oldPartial",55,"Môže fungovať, ale treba overiť tepelnú stratu.",{heatLossFactor:1.15,constructionLabel:"Starší čiastočne zateplený dom",inspect:true}),o("Starší dom bez zateplenia","oldNoInsulation",25,"Najprv treba preveriť, či sa neoplatí riešiť zateplenie.",{heatLossFactor:1.35,constructionLabel:"Starší dom bez zateplenia",inspect:true}),o("Kamenný dom / zmiešané murivo","stoneMixed",35,"Vyžaduje individuálne posúdenie.",{heatLossFactor:1.30,constructionLabel:"Kamenný alebo zmiešaný dom",inspect:true}),o("Neviem","unknown",50,"Treba preveriť podľa fotiek alebo dokumentácie.",{heatLossFactor:1.08,unknown:true,constructionLabel:"Neznámy typ stavby"})],"windows"),
+windows:q("11. Aké máte okná?","Okná ovplyvňujú tepelné straty","Slabé okná zvyšujú potrebný výkon.",[o("Trojsklo","triple",100,"Veľmi dobré.",{heatLossFactor:.92}),o("Dvojsklo","double",75,"Bežné.",{heatLossFactor:1}),o("Staré okná","old",25,"Riziko.",{heatLossFactor:1.2,inspect:true}),o("Neviem","unknown",50,"Treba preveriť.",{heatLossFactor:1.08,unknown:true})],"currentHeating"),
+currentHeating:q("12. Čím dnes vykurujete dom?","Pomáha nám odhadnúť úsporu, komfort a ekologický prínos","Podľa dnešného spôsobu vykurovania vieme lepšie odhadnúť, či bude hlavným prínosom úspora, komfort alebo ekológia.",[o("Plynový kotol","gas",70,"Môže priniesť úsporu aj vyšší komfort. Výsledok závisí hlavne od spotreby a stavu domu.",{currentCostFactor:1,currentLabel:"Plyn"}),o("Elektrické kúrenie / priamotopy","electric",100,"Najvyšší potenciál úspory. Tepelné čerpadlo vie výrazne znížiť spotrebu elektriny na vykurovanie.",{currentCostFactor:1.65,currentLabel:"Elektrické kúrenie"}),o("Kotol na drevo alebo uhlie","solid",65,"Vyšší komfort a nižšie emisie. Odpadá prikladanie paliva, čistenie kotla a manipulácia s drevom alebo uhlím.",{currentCostFactor:.75,currentLabel:"Tuhé palivo"}),o("Olej / LPG","oil",95,"Často výrazná úspora a ekologickejšia prevádzka oproti pôvodnému zdroju.",{currentCostFactor:1.45,currentLabel:"Olej / LPG"}),o("Staré tepelné čerpadlo","oldhp",60,"Výmena/modernizácia.",{currentCostFactor:.85,currentLabel:"Staré TČ",inspect:true}),o("Neviem","unknown",50,"Odhad.",{currentCostFactor:1,currentLabel:"Neviem",unknown:true})],"annualHeatingCost"),
+annualHeatingCost:n("13. Koľko približne platíte ročne za kúrenie a teplú vodu?","Náklady sú dôležité pre návratnosť","Zadajte orientačnú sumu za rok.","napr. 1800","€ / rok","emitters"),
+emitters:q("14. Aké vykurovanie máte v dome?","Jedna z najdôležitejších otázok pre tepelné čerpadlo","Tepelné čerpadlá fungujú najlepšie pri vykurovaní, ktoré nepotrebuje veľmi horúcu vodu. Táto odpoveď výrazne ovplyvňuje účinnosť, prevádzkové náklady aj skóre výsledku.",[o("Podlahové vykurovanie (vykurovanie v podlahe)","floor",100,"Najvýhodnejšie riešenie pre TČ. Stačí nižšia teplota vody, preto tepelné čerpadlo pracuje efektívnejšie a lacnejšie.",{flowTemp:35}),o("Veľké radiátory","largeRadiators",85,"Veľmi vhodné riešenie. Väčšie radiátory dokážu vykúriť dom aj pri nižšej teplote vody.",{flowTemp:45}),o("Bežné radiátory","radiators",50,"Vo väčšine prípadov použiteľné. Účinnosť však môže byť nižšia ako pri podlahovom vykurovaní.",{flowTemp:55,inspect:true}),o("Menšie alebo staršie radiátory","smallRadiators",15,"Môže byť potrebné preverenie. Často potrebujú vyššiu teplotu vody a môžu zvýšiť prevádzkové náklady.",{flowTemp:60,inspect:true}),o("Nemám radiátory ani podlahové vykurovanie s vodou","dry",0,"Pre bežné tepelné čerpadlo by bolo potrebné vybudovať nový rozvod vykurovania.",{flowTemp:60,hardStop:true}),o("Neviem","unknown",45,"Treba preveriť.",{flowTemp:55,unknown:true})],"lowTempTest"),
+lowTempTest:q("15. Kúril dom dobre aj pri nižšej teplote vody?","Praktická skúška vhodnosti radiátorov","Ak dom kúri pri nižšej teplote vody, TČ bude efektívnejšie.",[o("Áno, stačilo cca 35–45 °C","good",100,"Výborné.",{flowBonus:.25}),o("Skôr áno, okolo 45–50 °C","medium",75,"Použiteľné.",{flowBonus:.1}),o("Nie, potrebujeme vysokú teplotu","bad",25,"Riziko nižšej účinnosti.",{flowBonus:-.25,inspect:true}),o("Neviem","unknown",45,"Treba preveriť.",{unknown:true})],"coldRoom"),
+coldRoom:q("16. Máte miestnosť, ktorú je ťažké vykúriť?","Najchladnejšia miestnosť odhalí problém","Môže byť potrebná úprava radiátora, izolácie alebo regulácie.",[o("Nie, dom kúri rovnomerne","no",100,"Dobré."),o("Áno, jedna miestnosť","one",65,"Treba preveriť.",{inspect:true}),o("Áno, viac miestností","many",35,"Riziko.",{inspect:true}),o("Neviem","unknown",55,"Treba preveriť.",{unknown:true})],"radiatorUpgrade"),
+radiatorUpgrade:q("17. Ste ochotný meniť alebo zväčšiť radiátory, ak to bude potrebné?","Niekedy stačí vymeniť iba časť radiátorov","Pri nízkoteplotnom systéme môžu byť potrebné väčšie radiátory.",[o("Áno","yes",100,"Dobré.",{upgradeCost:1800}),o("Len ak to bude nevyhnutné","maybe",70,"Použiteľné.",{upgradeCost:1000}),o("Nie","no",25,"Môže obmedziť vhodnosť.",{upgradeCost:0,inspect:true}),o("Neviem","unknown",55,"Treba vysvetliť.",{upgradeCost:1000,unknown:true})],"hotWater"),
+hotWater:q("18. Má tepelné čerpadlo ohrievať aj teplú vodu?","Teplá voda pre kúpeľňu a kuchyňu","Ide o teplú vodu pre sprchu, vaňu, umývadlá a kuchyňu. Ak ju má riešiť tepelné čerpadlo, často treba zásobník vody.",[o("Áno","yes",80,"Bežné.",{cylinderNeeded:true}),o("Nie, len kúrenie","no",90,"Jednoduchší systém.",{cylinderNeeded:false}),o("Neviem","unknown",60,"Treba preveriť.",{cylinderNeeded:true,unknown:true})],"currentBoiler"),
+currentBoiler:q("19. Ako dnes pripravujete teplú vodu?","Pomáha určiť zásobník a napojenie","Dôležité je vedieť, či už existuje bojler alebo zásobník.",[o("Bojler elektrický","electricBoiler",70,"Možno nahradiť zásobníkom TČ.",{cylinderCost:1200}),o("Plynový kotol so zásobníkom","gasCylinder",80,"Možno časť využiť.",{cylinderCost:900}),o("Prietokový ohrev","instant",45,"Často treba nový zásobník.",{cylinderCost:1500,inspect:true}),o("Neviem","unknown",55,"Treba preveriť.",{cylinderCost:1200,unknown:true})],"householdSize"),
+householdSize:q("20. Koľko ľudí bežne používa teplú vodu?","Počet osôb ovplyvňuje zásobník","Viac osôb znamená väčší zásobník.",[o("1 – 2 osoby","1-2",90,"Menší zásobník.",{dhwDemand:.85}),o("3 – 4 osoby","3-4",80,"Bežná domácnosť.",{dhwDemand:1}),o("5 a viac osôb","5plus",65,"Vyššia potreba TÚV.",{dhwDemand:1.2}),o("Neviem","unknown",70,"Bežný odhad.",{dhwDemand:1,unknown:true})],"techRoom"),
+techRoom:q("21. Máte miesto pre zásobník a vnútorné komponenty?","Technická miestnosť je prakticky dôležitá","TČ často potrebuje vnútornú jednotku a zásobník.",[o("Áno, technická miestnosť","good",100,"Výborné.",{indoorCost:0}),o("Obmedzené miesto","limited",55,"Treba preveriť rozmery.",{indoorCost:600,inspect:true}),o("Nie / neviem","unknown",35,"Riziko.",{indoorCost:900,unknown:true,inspect:true})],"outdoorSpace"),
+outdoorSpace:q("22. Máte vhodné miesto pre vonkajšiu jednotku?","Jednotka potrebuje priestor a prúdenie vzduchu","Nemala by byť nevhodne pri oknách alebo susedoch.",[o("Áno, pri dome na zemi","ground",100,"Najbežnejšie.",{outdoorCost:0}),o("Áno, na stene","wall",75,"Treba riešiť vibrácie.",{outdoorCost:400}),o("Miesto je ďaleko od technickej miestnosti","far",55,"Vyššie náklady.",{outdoorCost:1000,inspect:true}),o("Nie / neviem","unknown",30,"Treba preveriť.",{outdoorCost:800,unknown:true,inspect:true})],"distanceNeighbors"),
+distanceNeighbors:q("23. Ako ďaleko bude vonkajšia jednotka od susedného domu, okien alebo terasy?","Pomáha preveriť vhodné umiestnenie a hlučnosť","Vonkajšia jednotka by mala byť umiestnená tak, aby zbytočne nerušila domácnosť ani susedov.",[o("Viac ako 10 m","far",100,"Najlepšia situácia z pohľadu hlučnosti a umiestnenia."),o("5 až 10 m","medium",75,"Zvyčajne použiteľné, presné umiestnenie treba navrhnúť rozumne.",{inspect:true}),o("Menej ako 5 m","near",35,"Treba preveriť hluk, okná, terasu a vzdialenosť od susedov.",{inspect:true}),o("Neviem","unknown",55,"Treba preveriť.",{unknown:true})],"condensate"),
+condensate:q("24. Dá sa odviesť kondenzát z vonkajšej jednotky?","V zime vzniká voda a námraza","Kondenzát treba bezpečne odviesť.",[o("Áno, bez problému","yes",100,"Dobré."),o("Asi áno, treba pripraviť odvod","maybe",70,"Bežné riešenie.",{outdoorCost:250}),o("Neviem","unknown",55,"Treba preveriť.",{unknown:true,inspect:true}),o("Pravdepodobne problém","no",30,"Riziko montáže.",{inspect:true})],"phase"),
+phase:q("25. Akú máte elektrickú prípojku?","Elektrická prípojka ovplyvňuje výkon","Väčšie TČ potrebuje vhodnú prípojku a istenie.",[o("3-fázová","3f",100,"Najlepšie."),o("1-fázová","1f",55,"Môže obmedziť výkon.",{inspect:true}),o("Neviem","unknown",50,"Treba preveriť.",{unknown:true})],"breaker"),
+breaker:q("26. Aký máte hlavný istič?","Istič je dôležitý pre elektrikára","Fotka rozvádzača a faktúra pomôžu overiť.",[o("1×25 A alebo menej","1low",45,"Môže byť obmedzenie.",{inspect:true}),o("3×20 A","3x20",75,"Použiteľné."),o("3×25 A","3x25",95,"Dobré."),o("3×32 A a viac","3x32",100,"Veľmi dobré."),o("Neviem","unknown",50,"Treba preveriť.",{unknown:true})],"pv"),
+pv:q("27. Máte fotovoltaické panely alebo ich plánujete?","Fotovoltaika môže znížiť spotrebu elektriny tepelného čerpadla","Fotovoltaické panely môžu vyrábať časť elektriny pre tepelné čerpadlo priamo na vašej streche.",[o("Áno, už ich mám","yes",90,"Časť elektriny pre tepelné čerpadlo môže byť vyrobená priamo na vašej streche.",{pvBonus:.08}),o("Plánujem ich","planned",75,"Kombinácia fotovoltaiky a tepelného čerpadla patrí medzi najúspornejšie riešenia pre rodinné domy.",{pvBonus:.05}),o("Nie","no",60,"Tepelné čerpadlo môže fungovať výhodne aj bez fotovoltaiky.",{pvBonus:0}),o("Neviem","unknown",60,"Bez bonusu.",{pvBonus:0,unknown:true})],"cooling"),
+cooling:q("28. Chcete využívať tepelné čerpadlo aj na chladenie počas leta?","Chladenie môže zvýšiť komfort, ale aj cenu riešenia","Niektoré tepelné čerpadlá dokážu v lete dom aj príjemne ochladzovať. Riešenie s chladením môže zvýšiť cenu približne o 5 až 15 % podľa typu domu a vykurovacieho systému.",[o("Áno, chcem aj chladenie","yes",80,"Zvýši komfort v lete, ale môže mierne zvýšiť cenu riešenia.",{coolingCostFactor:.10,coolingWanted:true}),o("Nie, zaujíma ma iba vykurovanie","no",75,"Systém sa bude posudzovať hlavne na kúrenie a ohrev vody.",{coolingCostFactor:0,coolingWanted:false}),o("Neviem","unknown",60,"Možnosť chladenia odporúčame preveriť pri presnom návrhu.",{coolingCostFactor:.05,coolingWanted:false,unknown:true})],"backupHeating"),
+backupHeating:q("29. Chcete ponechať súčasné kúrenie ako zálohu?","Súčasné kúrenie môže zostať zachované pre prípad potreby","Napríklad plynový kotol alebo kotol na drevo môže zostať zachovaný ako záložný zdroj. Tepelné čerpadlo potom môže byť hlavný zdroj vykurovania a pôvodné kúrenie zostane ako rezerva.",[o("Áno, chcem ponechať súčasné kúrenie ako zálohu","yes",80,"Môže zvýšiť istotu prevádzky, hlavne pri staršom dome alebo veľmi chladných dňoch.",{backup:true}),o("Nie, tepelné čerpadlo bude jediným zdrojom vykurovania","no",75,"Jednoduchšie riešenie, ale výkon musí byť navrhnutý presnejšie.",{backup:false}),o("Neviem","unknown",60,"Odporúčame preveriť pri návrhu podľa stavu domu a pôvodného kúrenia.",{backup:false,unknown:true})],"subsidy"),
+subsidy:q("30. Chcete využiť dotáciu alebo štátnu podporu?","Dotácia mení ekonomiku, nie technickú vhodnosť","Podmienky podpory sa menia.",[o("Áno","yes",80,"Ukážeme variant s podporou.",{subsidy:true}),o("Nie","no",60,"Bez vplyvu na techniku.",{subsidy:false}),o("Neviem","unknown",70,"Treba preveriť.",{subsidy:false,unknown:true})],"solidReplacement"),
+solidReplacement:q("31. Nahradí tepelné čerpadlo kotol na drevo, uhlie alebo iné tuhé palivo?","Môže to ovplyvniť zvýhodnenú podporu","Ak sa pôvodné kúrenie na drevo alebo uhlie nahradí ekologickejším riešením, môže vzniknúť nárok na zvýhodnenú podporu. Presný nárok treba overiť podľa aktuálnych pravidiel.",[o("Áno, nahradí tuhé palivo","yes",100,"Môže vzniknúť nárok na zvýhodnenie.",{bonusGrant:true}),o("Nie","no",70,"Použije sa štandardná podpora, ak sú splnené podmienky."),o("Neviem","unknown",60,"Treba overiť pri ponuke.",{unknown:true})],"goal"),
+goal:q("32. Čo je pre vás najdôležitejšie?","Finálny status vychádza hlavne z tohto cieľa","Výsledok bude odpovedať na váš hlavný dôvod: náklady, návratnosť, komfort, ekológia, nezávislosť alebo vyvážený kompromis.",[o("Najnižšie mesačné náklady","runningCost",100,"Hodnotíme hlavne mesačnú a ročnú úsporu."),o("Najrýchlejšia návratnosť investície","payback",100,"Hodnotíme hlavne návratnosť bez podpory a s podporou."),o("Najvyšší komfort","comfort",85,"Hodnotíme komfort, automatickú prevádzku a prípravu teplej vody."),o("Ekologickejšia domácnosť","eco",85,"Hodnotíme hlavne zníženie emisií CO₂."),o("Väčšia energetická nezávislosť","independence",80,"Hodnotíme zníženie závislosti od tradičných zdrojov a možnosť prepojenia s FVE."),o("Vyvážený kompromis","balanced",75,"Hodnotíme úsporu, komfort, ekológiu aj technickú vhodnosť.")],"term"),
+term:q("33. Kedy chcete realizáciu?","Termín určuje pripravenosť leadu","Firma potrebuje vedieť, či ide o horúci dopyt.",[o("Do 1 mesiaca","1m",100,"Horúci lead."),o("Do 3 mesiacov","3m",80,"Veľmi dobrý lead."),o("Do 6 mesiacov","6m",55,"Stredný horizont."),o("Len zisťujem","info",20,"Skôr informačný dopyt.")],"financing"),
+financing:q("34. Ako chcete riešiť financovanie?","Financovanie ovplyvňuje pripravenosť","Pomáha firme odhadnúť ďalší postup.",[o("Vlastné zdroje","cash",100,"Najlepšie."),o("Úver / financovanie","loan",80,"Použiteľné."),o("Čakám na dotáciu","subsidyWait",65,"Treba overiť program."),o("Neviem","unknown",25,"Nízka pripravenosť.",{unknown:true})],"RESULT")};
+function renderStep(){questionBox.style.display="block";resultBox.style.display="none";leadBox.style.display="none";const c=questions[currentKey];progressBar.style.width=Math.min(96,5+historyStack.length*3.2)+"%";questionText.textContent=c.question;helpBox.innerHTML="<strong>"+c.helpTitle+"</strong><span>"+c.help+"</span>";inputBox.innerHTML="";if(c.type==="choice"){const box=document.createElement("div");box.className="options";c.options.forEach(a=>{const b=document.createElement("button");b.type="button";b.className="option";b.innerHTML="<span>"+a.label+"</span><small>"+a.note+"</small>";b.onclick=()=>{answers[currentKey]=a;historyStack.push(currentKey);const next=c.next||"RESULT";next==="RESULT"?renderResult():(currentKey=next,renderStep())};box.appendChild(b)});inputBox.appendChild(box)}if(c.type==="text"){const wrap=document.createElement("div");wrap.className="field-wrap";const input=document.createElement("input");input.type="text";input.className="text-input";input.placeholder=c.placeholder||"";const b=document.createElement("button");b.type="button";b.className="btn btn-primary";b.textContent="Pokračovať";b.onclick=()=>{const text=input.value.trim();if(!text){alert("Zadajte prosím obec, mesto alebo PSČ.");return}answers[currentKey]={value:text,label:text};historyStack.push(currentKey);const next=c.next||"RESULT";next==="RESULT"?renderResult():(currentKey=next,renderStep())};wrap.appendChild(input);wrap.appendChild(b);inputBox.appendChild(wrap);setTimeout(()=>input.focus(),50)}if(c.type==="number"){const wrap=document.createElement("div");wrap.className="field-wrap";const input=document.createElement("input");input.type="number";input.className="number-input";input.placeholder=c.placeholder||"";input.min="0";const b=document.createElement("button");b.type="button";b.className="btn btn-primary";b.textContent="Pokračovať";b.onclick=()=>{const v=Number(input.value);if(v<0||input.value===""){alert("Zadajte prosím platnú hodnotu.");return}answers[currentKey]={value:v,label:v+" "+c.suffix};historyStack.push(currentKey);const next=c.next||"RESULT";next==="RESULT"?renderResult():(currentKey=next,renderStep())};wrap.appendChild(input);wrap.appendChild(b);inputBox.appendChild(wrap);setTimeout(()=>input.focus(),50)}backBtn.style.display=historyStack.length?"inline-block":"none"}
+function value(k){return answers[k]?answers[k].value:null}function score(k){return Number(answers[k]&&answers[k].score!==undefined?answers[k].score:50)}function opt(k,p,f){return answers[k]&&answers[k][p]!==undefined?answers[k][p]:f}function clamp(n,min,max){return Math.max(min,Math.min(max,n))}function euro(n){return Math.round(n).toLocaleString("sk-SK")+" €"}function unknownCount(){return Object.keys(answers).filter(k=>answers[k]&&answers[k].unknown).length}function scorePayback(y){if(!isFinite(y)||y>30)return 0;if(y<=7)return 100;if(y<=10)return 85;if(y<=15)return 65;if(y<=20)return 45;if(y<=25)return 25;if(y<=30)return 10;return 0}function scoreSaving(p){if(!isFinite(p)||p<10)return 0;if(p>=60)return 100;if(p>=50)return 85;if(p>=40)return 70;if(p>=30)return 50;if(p>=20)return 30;if(p>=10)return 15;return 0}function scoreCategory(s){if(s>=75)return{label:"Veľmi vhodný kandidát",note:"Výsledok vychádza veľmi dobre, odporúčame presný návrh."};if(s>=55)return{label:"Vhodné, odporúčame presný návrh",note:"Výsledok dáva zmysel, rozhodnú presné údaje a obhliadka."};if(s>=40)return{label:"Hraničné, rozhodne obhliadka",note:"Výsledok je na hranici, treba spresniť techniku, cenu a podporu."};if(s>=25)return{label:"Skôr komfortné riešenie",note:"Ekonomika je slabšia, význam môže mať komfort alebo ekológia."};return{label:"Nutné individuálne posúdenie",note:"Predbežný výsledok je slabý, rozhodne až presné technické posúdenie."}}
+function normalizeMunicipality(text){
+  return String(text || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9 ]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function isOrkoMunicipality(text){
+  const m = normalizeMunicipality(text);
+  const orko = [
+    "rumberok","ruzomberok","dolny kubin","namestovo","trstena","tvrdosin","cadca","kysucke nove mesto",
+    "zilina","martin","vrutky","turcianske teplice","liptovsky mikulas","poprad","kezmarok","stara lubovna",
+    "banska bystrica","brezno","zvolen","ziar nad hronom","prievidza","handlova","novaky","partizanske",
+    "kosice","presov","humenne","vranov nad toplou","trebisov","michalovce","snina","svidnik","bardejov",
+    "jelšava","jelsava","revuca","tornala","krompachy"
+  ];
+  return orko.some(name => m.includes(name));
+}
+
+function grantRegionLabel(text){
+  if(!text) return "obec nebola zadaná";
+  return isOrkoMunicipality(text) ? "obec môže patriť do zvýhodnenej oblasti – treba overiť" : "zvýhodnenie podľa obce treba overiť";
+}
+
+function estimateCo2Before(annualHeatKwh, source){
+  const factors = { gas:0.202, electric:0.18, solid:0.34, oil:0.267, oldhp:0.18, unknown:0.22 };
+  return annualHeatKwh * (factors[source] || 0.22) / 1000;
+}
+
+function estimate(){const area=Number(value("area"));const known=Number(value("knownLossValue"));const factor=Number(opt("region","climate",1))*Number(opt("objectType","heatLossFactor",1))*Number(opt("age","heatLossFactor",1))*Number(opt("insulation","heatLossFactor",1))*Number(opt("walls","heatLossFactor",1))*Number(opt("windows","heatLossFactor",1));let heatLossKw=known>0?known:area*55*factor/1000;heatLossKw=clamp(heatLossKw,3,24);const annualHeatKwh=heatLossKw*1450*Number(opt("householdSize","dhwDemand",1));const flowTemp=Number(opt("emitters","flowTemp",50));let scop=4.4-((flowTemp-35)*.045)-((Number(opt("region","climate",1))-1)*.9)+Number(opt("lowTempTest","flowBonus",0))+Number(opt("pv","pvBonus",0));scop=clamp(scop,2.1,4.7);const electricityPrice=.23;const currentCost=Number(value("annualHeatingCost"))||annualHeatKwh*.10*Number(opt("currentHeating","currentCostFactor",1));const hpRunningCost=annualHeatKwh/scop*electricityPrice;const baseInstall=7600+heatLossKw*520;const rawInvestment=baseInstall+Number(opt("radiatorUpgrade","upgradeCost",0))+Number(opt("currentBoiler","cylinderCost",0))+Number(opt("techRoom","indoorCost",0))+Number(opt("outdoorSpace","outdoorCost",0))+Number(opt("condensate","outdoorCost",0))+900;const coolingFactor=Number(opt("cooling","coolingCostFactor",0));const investment=Math.round(rawInvestment*(1+coolingFactor));const standardGrant=Math.min(3800,heatLossKw*380);
+  const bonusGrant=Math.min(4370,heatLossKw*437);
+  const municipalityBonus=isOrkoMunicipality(value("municipality"));
+  const solidBonus=value("solidReplacement")==="yes" || value("currentHeating")==="solid";
+  const hasGrantBonus=municipalityBonus || solidBonus;
+  const comparisonGrant=hasGrantBonus ? bonusGrant : standardGrant;
+  const subsidy=comparisonGrant;const investmentAfterSubsidy=investment-subsidy;const annualSaving=currentCost-hpRunningCost;const savingPercent=currentCost>0?(annualSaving/currentCost*100):0;const paybackNoGrant=annualSaving>0?investment/annualSaving:99;const payback=annualSaving>0?investmentAfterSubsidy/annualSaving:99;const co2Before=estimateCo2Before(annualHeatKwh,value("currentHeating"));const co2After=(annualHeatKwh/scop)*0.18/1000;const co2Saving=Math.max(0,co2Before-co2After);return{area,heatLossKw,annualHeatKwh,scop,currentCost,hpRunningCost,investment,subsidy,standardGrant,bonusGrant,comparisonGrant,municipalityBonus,solidBonus,hasGrantBonus,investmentAfterSubsidy,annualSaving,savingPercent,payback,paybackNoGrant,co2Before,co2After,co2Saving}}
+function renderResult(){questionBox.style.display="none";resultBox.style.display="block";leadBox.style.display="none";progressBar.style.width="100%";const e=estimate();const building=clamp(Math.round(score("heatLossKnown")*.15+score("age")*.18+score("insulation")*.27+score("walls")*.15+score("windows")*.15+score("region")*.10),0,100);const technical=clamp(Math.round(score("emitters")*.18+score("lowTempTest")*.15+score("coldRoom")*.10+score("radiatorUpgrade")*.10+score("techRoom")*.12+score("outdoorSpace")*.10+score("distanceNeighbors")*.08+score("condensate")*.05+score("phase")*.06+score("breaker")*.06),0,100);const paybackScore=scorePayback(e.payback);const savingScore=scoreSaving(e.savingPercent);const grantScore=e.subsidy>0?(e.hasGrantBonus?100:80):40;const economy=clamp(Math.round(paybackScore*.70+savingScore*.30),0,100);const comfort=clamp(Math.round(score("hotWater")*.13+score("currentBoiler")*.10+score("householdSize")*.08+score("emitters")*.22+score("coldRoom")*.15+score("cooling")*.12+score("backupHeating")*.07+score("goal")*.13),0,100);const business=clamp(Math.round(score("ownership")*.25+score("term")*.40+score("financing")*.35),0,100);const confidence=clamp(100-unknownCount()*5,25,100);let finalScore=clamp(Math.round(paybackScore*.40+savingScore*.20+technical*.20+building*.15+grantScore*.05),0,100);if(e.payback<=10){finalScore=Math.max(finalScore,75)}else if(e.payback<=18){finalScore=Math.max(finalScore,55)}else if(e.payback<=30){finalScore=Math.max(finalScore,40)}const weighted=finalScore;let finalCategory=scoreCategory(finalScore);const hardStops=[],inspectReasons=[];if(value("emitters")==="dry")hardStops.push("Objekt nemá teplovodné kúrenie. Pre bežné tepelné čerpadlo by bolo potrebné vybudovať nový rozvod alebo zvoliť iný typ riešenia.");if(value("insulation")==="none"&&value("windows")==="old")inspectReasons.push("Dom je bez zateplenia a má staré okná. Najprv treba presne overiť tepelnú stratu.");if(e.payback>30)inspectReasons.push("Ekonomická návratnosť podľa zadaných údajov nevychádza rozumne.");if(e.scop<2.7)inspectReasons.push("Odhadovaná účinnosť je nízka, pravdepodobne kvôli vysokoteplotným radiátorom alebo chladnejšej lokalite.");Object.keys(answers).forEach(k=>{if(answers[k]&&answers[k].inspect)inspectReasons.push(answers[k].note||"Vyžaduje odborné overenie.")});
+const needsInspection=inspectReasons.length>0;
+if(needsInspection && finalScore>=80){
+  finalCategory={label:"Vhodné, odporúčame presný návrh",note:"Pred finálnym odporúčaním odporúčame obhliadku."};
+}
+if(value("emitters")==="smallRadiators" && finalScore>=80){
+  finalCategory={label:"Vhodné, odporúčame presný návrh",note:"Staršie alebo menšie radiátory treba preveriť."};
+}
+if(e.payback>15 && finalScore>=80){
+  finalCategory={label:"Vhodné, odporúčame presný návrh",note:"Návratnosť je potrebné individuálne posúdiť."};
+}
+function formatPayback(y){if(!isFinite(y)||y>=80)return"ekonomicky nevychádza";if(y>30)return"viac ako 30 rokov";return y.toFixed(1).replace(".",",")+" roka"}
+function moneyMonthly(n){return euro(Math.max(0,n/12))+" mesačne"}
+function finalDetail(intro){
+  const yearlySaving=e.annualSaving>0?euro(e.annualSaving)+" ročne":"úspora zatiaľ nevychádza";
+  const monthlySaving=e.annualSaving>0?moneyMonthly(e.annualSaving):"mesačná úspora zatiaľ nevychádza";
+  const percentSaving=e.annualSaving>0?Math.max(0,e.savingPercent).toFixed(0).replace(".",",")+" %":"0 %";
+  const co2Year=(e.co2Saving||0).toFixed(1).replace(".",",")+" t CO₂ ročne";
+  const co2Life=((e.co2Saving||0)*15).toFixed(1).replace(".",",")+" t CO₂ počas 15 rokov prevádzky";
+  const noGrant=formatPayback(e.paybackNoGrant||99);
+  const withGrant=formatPayback(e.payback);
+  return "<div class='final-detail'><p>"+intro+"</p><p><strong>Úspora:</strong> na základe zadaných údajov môže tepelné čerpadlo priniesť úsporu približne <strong>"+yearlySaving+"</strong>, teda približne <strong>"+monthlySaving+"</strong>. To predstavuje zníženie nákladov približne o <strong>"+percentSaving+"</strong>.</p><p><strong>Návratnosť:</strong> orientačná návratnosť je <strong>"+noGrant+" bez podpory</strong> a <strong>"+withGrant+" po započítaní podpory</strong>.</p><p><strong>Ekologický prínos:</strong> predpokladané zníženie emisií predstavuje približne <strong>"+co2Year+"</strong>, teda približne <strong>"+co2Life+"</strong>.</p><p>Výsledok je predbežný odhad. Spresní sa po doplnení adresy, fotiek kotolne, radiátorov, rozvádzača a miesta pre vonkajšiu jednotku.</p><p><strong>Odporúčame doplniť ďalšie údaje pre presnejší návrh.</strong></p></div>";
+}
+function recommendation(){const goal=value("goal");
+  if(hardStops.length)return{title:"POTREBNÉ POSÚDIŤ VYKUROVACÍ SYSTÉM",detail:"<div class='final-detail'><p>"+hardStops[0]+"</p><p>Bez úpravy vykurovacieho systému nie je vhodné zobrazovať ekonomiku ako hotové riešenie.</p><p><strong>Odporúčame doplniť ďalšie údaje pre presnejší návrh.</strong></p></div>",action:"Doplňte fotky kúrenia, kotolne a technickej miestnosti."};
+  if(goal==="runningCost")return{title:"MOŽNÉ ZNÍŽENIE NÁKLADOV NA KÚRENIE A TEPLÚ VODU",detail:finalDetail("Vaším hlavným cieľom sú nižšie mesačné náklady. Tepelné čerpadlo môže znížiť náklady na kúrenie a prípravu teplej vody, ak sa potvrdí vhodný návrh výkonu a vykurovacieho systému."),action:"Doplňte adresu, fotky radiátorov a presné ročné náklady."};
+  if(goal==="payback")return{title:"DÔLEŽITÁ JE PRE VÁS EKONOMICKÁ NÁVRATNOSŤ",detail:finalDetail("Vaším hlavným cieľom je návratnosť investície. Preto je dôležité porovnať dnešné náklady, cenu systému, možnú podporu a očakávanú ročnú úsporu."),action:"Doplňte údaje pre presnejší ekonomický výpočet."};
+  if(goal==="comfort")return{title:"PRIORITOU JE POHODLNEJŠIA PREVÁDZKA DOMÁCNOSTI",detail:finalDetail("Vaším hlavným cieľom je komfort. Tepelné čerpadlo môže zabezpečiť automatické vykurovanie a prípravu teplej vody bez každodennej obsluhy pôvodného zdroja tepla."),action:"Doplňte fotky kotolne, radiátorov a vonkajšieho miesta."};
+  if(goal==="eco")return{title:"DÔLEŽITÉ JE PRE VÁS ZNÍŽENIE EMISIÍ A EKOLOGICKEJ ZÁŤAŽE",detail:finalDetail("Vaším hlavným cieľom je ekologickejšia domácnosť. Tepelné čerpadlo môže znížiť spotrebu tradičných palív a znížiť emisie spojené s vykurovaním."),action:"Doplňte údaje pre presnejší odhad ekologického prínosu."};
+  if(goal==="independence")return{title:"CIEĽOM JE ZNÍŽIŤ ZÁVISLOSŤ OD TRADIČNÝCH ZDROJOV ENERGIE",detail:finalDetail("Vaším hlavným cieľom je väčšia energetická nezávislosť. Tepelné čerpadlo môže znížiť závislosť od plynu, uhlia, dreva alebo iných zdrojov a vytvoriť dobrý základ pre budúce prepojenie s fotovoltaikou."),action:"Doplňte informácie o fotovoltaike, elektrickej prípojke a súčasnom vykurovaní."};
+  return{title:"VYVÁŽENÝ POMER ÚSPORY, KOMFORTU A EKOLÓGIE",detail:finalDetail("Zvolili ste vyvážený kompromis. Výsledok preto kombinuje úsporu, návratnosť, komfort, technickú vhodnosť aj ekologický prínos."),action:"Doplňte údaje pre presnejší návrh."};
+}
+const rec=recommendation();finalStatus.textContent=rec.title;resultIntro.innerHTML="<h3 class=\"result-headline\">"+rec.title+"</h3>"+rec.detail;economicScore.textContent=economy+" / 100";technicalScore.textContent=technical+" / 100";buildingScore.textContent=building+" / 100";comfortScore.textContent=comfort+" / 100";businessScore.textContent=business+" / 100";confidenceScore.textContent=confidence+" / 100";const risk=hardStops[0]||inspectReasons[0]||"Bez výrazného rizika podľa zadaných údajov.";
+const paybackText=e.payback>80?"ekonomicky nevychádza":(e.payback>30?"viac ako 30 rokov":e.payback.toFixed(1)+" roka");
+const fitLabel = hardStops.length ? "Nízka" : finalCategory.label;
+if(hardStops.length){kpiInvestment.textContent="neposudzované";kpiInvestmentNote.textContent="bez úpravy systému";kpiSaving.textContent="neposudzované";kpiPayback.textContent="neposudzované";kpiFit.textContent="nízka"}else{kpiInvestment.textContent=euro(e.investmentAfterSubsidy);kpiInvestmentNote.textContent="orientačne po podpore";kpiSaving.textContent=e.annualSaving>0?euro(e.annualSaving)+" / rok ("+Math.max(0,e.savingPercent).toFixed(0)+" %)":"nevychádza";kpiPayback.textContent=paybackText;kpiFit.textContent=fitLabel;}
+
+let solutionKw = e.heatLossKw <= 6 ? "6 kW" : (e.heatLossKw <= 9 ? "8–9 kW" : (e.heatLossKw <= 13 ? "10–12 kW" : "individuálny výkon"));
+recommendedSolution.textContent = hardStops.length ? "Najprv vyriešiť vykurovací systém" : "Tepelné čerpadlo vzduch-voda • " + solutionKw;
+recommendedText.textContent = hardStops.length
+  ? "Pre bežné riešenie je potrebné teplovodné kúrenie. Ak ho objekt nemá, treba posúdiť nový rozvod, iný typ systému alebo najprv stavebno-technickú úpravu."
+  : "Odporúčanie vychádza z odhadu tepelnej straty, typu vykurovania, zateplenia, lokality a dnešných nákladov. Presný výkon musí potvrdiť výpočet tepelnej straty a obhliadka.";
+
+if(document.getElementById("grantAmount")){
+  if(document.getElementById("investmentNoGrant")) investmentNoGrant.textContent=euro(e.investment);
+  grantAmount.textContent=euro(e.subsidy);
+  if(document.getElementById("investmentWithGrant")) investmentWithGrant.textContent=euro(e.investmentAfterSubsidy);
+  grantIntro.textContent=e.hasGrantBonus
+    ? "Orientačne počítame so zvýhodnenou podporou. Dôvodom môže byť obec/oblasť alebo náhrada tuhého paliva."
+    : "Orientačne počítame so štandardnou podporou podľa výkonu.";
+  hardStops.length?(paybackNoGrant.textContent="neposudzované",paybackWithGrant.textContent="neposudzované"):(paybackNoGrant.textContent=e.paybackNoGrant>80?"nevychádza":(e.paybackNoGrant>30?"viac ako 30 rokov":e.paybackNoGrant.toFixed(1)+" roka"),paybackWithGrant.textContent=e.payback>80?"nevychádza":(e.payback>30?"viac ako 30 rokov":e.payback.toFixed(1)+" roka"));
+  grantConditions.innerHTML="";
+  [
+    "obec/PSČ: " + (value("municipality") || "nezadané") + " – " + grantRegionLabel(value("municipality")),
+    e.solidBonus ? "náhrada tuhého paliva môže podporiť zvýhodnenú sadzbu" : "náhradu tuhého paliva treba overiť, ak sa má uplatniť zvýhodnenie",
+    "rodinný dom musí spĺňať aktuálne podmienky programu podpory",
+    "zariadenie musí byť oprávnené a vhodné pre daný objekt",
+    "montáž musí vykonať oprávnený zhotoviteľ",
+    "výška podpory závisí od výkonu, typu zariadenia a aktuálnych pravidiel"
+  ].forEach(function(text){const div=document.createElement("div");div.textContent="✓ "+text;grantConditions.appendChild(div);});
+}
+if(document.getElementById("co2Metrics")){
+  fillGrid("co2Metrics",[
+    ["Odhad zníženia emisií",e.co2Saving.toFixed(1)+" t CO₂ / rok"],
+    ["Za 15 rokov",(e.co2Saving*15).toFixed(1)+" t CO₂"],
+    ["Poznámka","Orientačne podľa typu dnešného kúrenia a odhadovanej spotreby."]
+  ]);
+}
+if(document.getElementById("comfortList")){
+  comfortList.innerHTML="";
+  [
+    "automatickejšia prevádzka bez každodenného zásahu",
+    "stabilnejšia teplota v dome",
+    opt("hotWater","cylinderNeeded",false)?"možnosť prípravy teplej vody v zásobníku":"jednoduchší systém iba na kúrenie",
+    value("currentHeating")==="solid"?"ekologickejšia prevádzka bez prikladania paliva a čistenia kotla":"nižšia závislosť od pôvodného zdroja tepla",
+    value("cooling")==="yes"?"možnosť príjemnejšieho chladenia počas leta":"možnosť doplniť chladenie podľa typu systému",
+    value("backupHeating")==="yes"?"súčasné kúrenie môže zostať ako záloha":"jednoduchší systém bez ponechania pôvodného zdroja",
+    value("pv")==="yes"||value("pv")==="planned"?"možnosť lepšie využiť fotovoltaiku":"možnosť doplniť fotovoltaiku v budúcnosti"
+  ].forEach(function(text){const li=document.createElement("li");li.textContent="✓ "+text;comfortList.appendChild(li);});
+}
+
+if(document.getElementById("summerComfortBox")){
+  summerComfortBox.style.display=value("cooling")==="yes" ? "block" : "none";
+  if(value("cooling")==="yes"){
+    summerComfortList.innerHTML="";
+    [
+      ["Možnosť chladenia","Tepelné čerpadlo môže zvýšiť komfort počas leta, ak sa potvrdí vhodný systém a regulácia."],
+      ["Vplyv na cenu","Riešenie s chladením môže orientačne zvýšiť cenu približne o 5 až 15 % podľa typu domu a vykurovania."],
+      ["Čo treba preveriť","Presné možnosti závisia hlavne od podlahového vykurovania, radiátorov alebo iného spôsobu odovzdávania chladu."]
+    ].forEach(function(item){const div=document.createElement("div");div.className="human-item";div.innerHTML=item[0]+"<small>"+item[1]+"</small>";summerComfortList.appendChild(div);});
+  }
+}
+if(document.getElementById("humanPositives")){
+  humanPositives.innerHTML="";
+  const hp=[];
+  if(value("emitters")==="floor") hp.push(["Podlahové vykurovanie","Stačí nižšia teplota vody, preto môže TČ pracovať úspornejšie."]);
+  if(value("emitters")==="largeRadiators") hp.push(["Veľké radiátory","Môžu dobre fungovať aj s nižšou teplotou vody."]);
+  if(building>=75) hp.push(["Dobrý stav domu","Zateplenie, okná a typ stavby vyzerajú podľa odpovedí priaznivo."]);
+  if(e.savingPercent>=30) hp.push(["Reálna úspora","Podľa zadaných údajov môže vzniknúť zaujímavá percentuálna úspora oproti dnešnému kúreniu."]);
+  if(value("currentHeating")==="solid") hp.push(["Ekologickejšie a komfortnejšie kúrenie","Odpadá prikladanie paliva, čistenie kotla a manipulácia s drevom alebo uhlím."]);
+  if(value("pv")==="yes" || value("pv")==="planned") hp.push(["Fotovoltaika","Časť elektriny pre TČ môže byť pokrytá z fotovoltaiky."]);
+  if(!hp.length) hp.push(["Možnosť presného návrhu","Po doplnení fotiek a údajov sa dá lepšie posúdiť výkon, cena aj úspora."]);
+  hp.forEach(function(item){const div=document.createElement("div");div.className="human-item";div.innerHTML="✓ "+item[0]+"<small>"+item[1]+"</small>";humanPositives.appendChild(div);});
+}
+if(document.getElementById("humanChecks")){
+  humanChecks.innerHTML="";
+  const hc=[];
+  if(value("emitters")==="radiators" || value("emitters")==="smallRadiators") hc.push(["Radiátory","Treba preveriť, či dokážu vykúriť dom aj pri nižšej teplote vody."]);
+  if(value("distanceNeighbors")==="near" || value("outdoorSpace")==="unknown") hc.push(["Umiestnenie vonkajšej jednotky","Treba preveriť hlučnosť, vzdialenosť od okien, terasy a susedov."]);
+  if(value("cooling")==="yes") hc.push(["Chladenie","Treba preveriť, či bude chladenie technicky vhodné a koľko zvýši cenu riešenia."]);
+  if(value("backupHeating")==="yes") hc.push(["Záložné kúrenie","Treba navrhnúť, ako zostane súčasné kúrenie zapojené ako rezerva."]);
+  if(value("heatLossKnown")!=="knownLoss") hc.push(["Tepelná strata domu","Pre presný výkon TČ odporúčame doplniť projekt, certifikát alebo výpočet."]);
+  hc.push(["Dotácia","Výšku podpory treba overiť podľa aktuálnych pravidiel programu."]);
+  hc.forEach(function(item){const div=document.createElement("div");div.className="human-item";div.innerHTML="• "+item[0]+"<small>"+item[1]+"</small>";humanChecks.appendChild(div);});
+}
+scenarioTable.innerHTML="";
+[
+  ["Dnes", euro(e.currentCost)+" / rok", opt("currentHeating","currentLabel","Dnešné kúrenie")],
+  ["Po TČ", hardStops.length ? "neposudzované" : euro(e.hpRunningCost)+" / rok", hardStops.length ? "najprv treba upraviť vykurovací systém" : "z 1 kWh elektriny približne "+e.scop.toFixed(1)+" kWh tepla"],
+  ["Rozdiel", hardStops.length ? "neposudzované" : (e.annualSaving>0 ? euro(e.annualSaving)+" / rok ("+Math.max(0,e.savingPercent).toFixed(0)+" %)" : "úspora nevychádza"), hardStops.length ? "bez úprav systému nedáva porovnanie zmysel" : (e.annualSaving>0 ? "predpokladaná ročná a percentuálna úspora" : "treba preveriť presné náklady")]
+].forEach(function(item){
+  const card=document.createElement("div");
+  card.className="compare-card";
+  card.innerHTML="<span>"+item[0]+"</span><strong>"+item[1]+"</strong><small>"+item[2]+"</small>";
+  scenarioTable.appendChild(card);
+});
+const energyYears=15;
+const currentCost15=energyLifetimeValue(e.currentCost, energyYears);
+const hpCost15=hardStops.length?0:energyLifetimeValue(e.hpRunningCost, energyYears);
+const savingToday=Math.max(0,e.annualSaving||0);
+const saving15=hardStops.length?0:energyLifetimeValue(savingToday, energyYears);
+energyPriceMetrics.innerHTML =
+  energyMetric("Predpoklad rastu cien energií",(ENERGY_INFLATION_FACTOR*100).toFixed(0)+" % ročne","Použitý pri orientačnom výpočte.")+
+  energyMetric("Ročná úspora dnes",hardStops.length?"neposudzované":euro(savingToday)+" / rok","Rozdiel medzi dnešným kúrením a TČ pri dnešných cenách.")+
+  energyMetric("Dnešné kúrenie za 15 rokov",hardStops.length?"neposudzované":euro(currentCost15),energyScenarioNote(energyYears))+
+  energyMetric("Prevádzka TČ za 15 rokov",hardStops.length?"neposudzované":euro(hpCost15),"Odhad pri raste ceny elektriny o 4 % ročne.")+
+  energyMetric("Úspora za 15 rokov s rastom cien",hardStops.length?"neposudzované":euro(saving15),"Orientačný kumulatívny rozdiel pri 4 % raste cien energií.");
+const positives=[],negatives=[];if(building>=75)positives.push("Dom má podľa zadaných údajov dobrý základ pre tepelné čerpadlo.");if(technical>=75)positives.push("Vykurovací systém neukazuje zásadnú prekážku.");if(e.scop>=3.5)positives.push("Predbežná účinnosť vychádza dobre.");if(e.savingPercent>=20)positives.push("Oproti dnešnému kúreniu môže vzniknúť reálna percentuálna úspora.");if(value("pv")==="yes"||value("pv")==="planned")positives.push("Fotovoltaika môže znížiť časť nákladov na elektrinu pre TČ.");if(building<55)negatives.push("Slabšie zateplenie budovy môže zvýšiť potrebný výkon a investíciu.");if(score("emitters")<60)negatives.push("Vyššia požadovaná teplota vody pre radiátory môže ovplyvniť účinnosť tepelného čerpadla.");if(score("lowTempTest")<60)negatives.push("Ak dom potrebuje vysokú teplotu vody, účinnosť TČ bude slabšia.");if(score("coldRoom")<70)negatives.push("Najchladnejšia miestnosť môže vyžadovať väčší radiátor alebo úpravu izolácie.");if(e.payback>20)negatives.push("Vyššia reálna cena montáže alebo nižšia úspora môže predĺžiť návratnosť.");if(value("distanceNeighbors")==="near")negatives.push("Umiestnenie vonkajšej jednotky treba preveriť kvôli hluku, oknám alebo susedom.");if(finalScore<50)negatives.push("Celkové skóre je nižšie najmä kvôli návratnosti, ročnej úspore alebo technickým rizikám. Výsledok treba spresniť pred ponukou.");inspectReasons.forEach(r=>negatives.push(r));hardStops.forEach(r=>negatives.push(r));renderList("positiveReasons",positives);renderList("negativeReasons",negatives);fillGrid("neededMetrics",[["Výkon čerpadla",value("heatLossKnown")==="knownLoss"?"Máte tepelnú stratu, návrh sa dá spresniť.":"Treba výpočet tepelnej straty alebo presnejšie údaje o dome."],["Radiátory / podlahovka",score("emitters")<75||score("lowTempTest")<75?"Pravdepodobne treba preveriť veľkosť radiátorov alebo teplotu vody.":"Vyzerá použiteľne, ale overenie je stále vhodné."],["Teplá voda",opt("hotWater","cylinderNeeded",false)?"Treba navrhnúť zásobník TÚV a miesto v technickej miestnosti.":"Riešenie bez TÚV je jednoduchšie."],["Vonkajšia jednotka",score("outdoorSpace")<75||score("distanceNeighbors")<75?"Treba preveriť miesto, hluk, kondenzát a vzdialenosť od susedov.":"Miesto vyzerá predbežne vhodne."],["Elektroinštalácia",score("phase")<80||score("breaker")<80?"Treba preveriť prípojku, istič a rozvádzač.":"Elektrická prípojka vyzerá predbežne vhodne."],["Dokumenty","Ideálne doplniť faktúru za energie, energetický certifikát, fotky kotolne, radiátorov a rozvádzača."]]);fillGrid("infoMetrics",[["Presný návrh","Nemá sa robiť iba podľa m². Rozhoduje tepelná strata domu."],["Životnosť","TČ má často životnosť približne 15–20 rokov podľa typu, montáže a servisu."],["Servis","Počítať treba s pravidelnou kontrolou, čistením a servisom systému."],["Hluk","Vonkajšia jednotka musí byť rozumne umiestnená voči oknám, terase a susedom."],["Kondenzát","V zime vzniká voda a námraza, preto treba riešiť bezpečný odvod."],["Dotácia","Podmienky podpory sa menia, preto ju treba overiť aktuálne pred ponukou."]]);if(document.getElementById("lifetimeMetrics")){fillGrid("lifetimeMetrics",[["Životnosť systému","Približne 15 – 20 rokov pri správnom návrhu a pravidelnom servise."],["Odporúčaný servis","1 preventívna kontrola ročne."],["Ročné náklady na servis","Orientačne približne 100 – 200 € ročne."],["Kompresor","Najdôležitejšia súčiastka systému. Pri správnej prevádzke býva jeho životnosť približne 15 – 20 rokov."]]);}if(document.getElementById("accuracyPercent")){
+  const accuracy = Math.max(35, Math.min(95, confidence));
+  accuracyPercent.textContent = accuracy + " %";
+  const used = [];
+  const missing = [];
+  used.push("lokalita / región");
+  used.push("typ objektu a vykurovaná plocha");
+  used.push("súčasný zdroj kúrenia");
+  used.push("ročné náklady na kúrenie a TÚV");
+  used.push("typ vykurovacieho systému");
+  if(value("knownLossValue") && Number(value("knownLossValue"))>0) used.push("tepelná strata v kW"); else missing.push("výpočet tepelnej straty");
+  if(value("heatLossKnown")==="certificate") used.push("energetický certifikát / projekt"); else missing.push("energetický certifikát alebo projekt");
+  missing.push("fotky kotolne / technickej miestnosti");
+  missing.push("fotky radiátorov alebo podlahovky");
+  missing.push("fotka rozvádzača");
+  missing.push("fotka miesta pre vonkajšiu jednotku");
+  fillGrid("accuracyMetrics",[["Použité údaje",used.map(x=>"✓ "+x).join("<br>")],["Chýbajúce údaje",missing.map(x=>"✗ "+x).join("<br>")],["Čo sa spresní po doplnení", "výkon TČ, investícia, podpora, prevádzkové náklady a návratnosť"]]);
+}
+if(document.getElementById("nextSteps")){
+  nextSteps.innerHTML="";
+  ["Doplnenie chýbajúcich údajov a fotografií.","Predbežné technické posúdenie objektu.","Overenie nároku na podporu.","Presný návrh výkonu tepelného čerpadla.","Cenová ponuka a odporúčané riešenie."].forEach(function(text,i){const div=document.createElement("div");div.className="step-item";div.textContent=(i+1)+". "+text;nextSteps.appendChild(div);});
+}
+resultSummary.textContent="Celkové skóre: "+finalScore+" / 100 – "+finalCategory.label+". Výsledok zohľadňuje cieľ zákazníka, úsporu, návratnosť, stav budovy, technické podmienky a možnú podporu.";resultWarning.textContent=finalCategory.note+" "+rec.action+" Presný návrh musí vychádzať z výpočtu tepelnej straty, kontroly radiátorov/podlahovky, elektroinštalácie, priestoru pre jednotku a aktuálnych cien."}
+function fillGrid(id,items){const box=document.getElementById(id);box.innerHTML="";items.forEach(i=>{const d=document.createElement("div");d.className="metric";d.innerHTML="<span>"+i[0]+"</span><strong>"+i[1]+"</strong>";box.appendChild(d)})}function renderList(id,items){const ul=document.getElementById(id);ul.innerHTML="";if(!items.length)items=["Bez výrazných položiek."];items.forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.appendChild(li)})}
+backBtn.onclick=()=>{if(historyStack.length){const prev=historyStack.pop();delete answers[prev];currentKey=prev;renderStep()}};restartBtn.onclick=()=>{Object.keys(answers).forEach(k=>delete answers[k]);historyStack.length=0;currentKey="region";renderStep()};function openLeadBox(){resultBox.style.display="none";leadBox.style.display="block";questionBox.style.display="none";window.scrollTo({top:0,behavior:"smooth"})}continueLeadBtn.onclick=openLeadBox;continueLeadTopBtn.onclick=openLeadBox;backToResultBtn.onclick=()=>{leadBox.style.display="none";resultBox.style.display="block";window.scrollTo({top:0,behavior:"smooth"})};saveLeadBtn.onclick=()=>{const items=[["Meno",leadName.value||"Neuvedené"],["Telefón",leadPhone.value||"Neuvedené"],["Email",leadEmail.value||"Neuvedené"],["Adresa / GPS",leadAddress.value||"Neuvedené"],["Poznámka",leadNote.value||"Neuvedené"],["Fotka kotolne",leadBoilerPhoto.files[0]?.name||"Nenahraté"],["Fotka radiátora/podlahovky",leadEmitterPhoto.files[0]?.name||"Nenahraté"],["Fotka miesta pre jednotku",leadOutdoorPhoto.files[0]?.name||"Nenahraté"],["Fotka rozvádzača",leadSwitchPhoto.files[0]?.name||"Nenahraté"]];leadSummary.innerHTML="";items.forEach(i=>{const d=document.createElement("div");d.className="contact-item";d.innerHTML="<span>"+i[0]+"</span><strong>"+i[1]+"</strong>";leadSummary.appendChild(d)})};renderStep();
+</script>
+
+<footer class="ec-final-footer">
+  <div class="ec-final-footer__grid">
+    <nav class="ec-final-footer__col" aria-label="Zákaznícka podpora">
+      <strong>Zákaznícka podpora</strong>
+      <a href="/o-produkte">O produkte</a>
+      <a href="/#vystup">Ukážka výstupu</a>
+      <a href="/cennik">Cenník</a>
+      <a href="/formular">Demo formulár</a>
+      <a href="/integracia">Vloženie na web</a>
+      <a href="/faq">Najčastejšie otázky</a>
+      <a href="/kontakt">Kontakt</a>
+    </nav>
+    <nav class="ec-final-footer__col" aria-label="Dôležité informácie">
+      <strong>Dôležité informácie</strong>
+      <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>
+      <a href="/gdpr">GDPR</a>
+      <a href="/cookies">Cookies</a>
+      <a href="/obchodne-podmienky">Obchodné podmienky</a>
+      <a href="/reklamacne-podmienky">Reklamačné podmienky</a>
+      <a href="/spracovanie-udajov">Spracovanie údajov</a>
+      <a href="/vylucenie-zodpovednosti">Vylúčenie zodpovednosti</a>
+    </nav>
+    <div class="ec-final-footer__col ec-final-footer__contact">
+      <strong>Prevádzkovateľ</strong>
+      <p>Roman Babčan INkarus<br>Tajov 265, 976 34 Tajov</p>
+      <p>IČO: 37 328 344<br>DIČ: 1020059920<br>IČ DPH: SK1020059920</p>
+      <p><a href="tel:+421917859206">+421 917 859 206</a><br><a href="mailto:info@ecoscout.sk">info@ecoscout.sk</a></p>
+    </div>
+  </div>
+  <div class="ec-final-footer__bottom">© 2026 EcoScout. Všetky práva vyhradené.</div>
+</footer>
+
+
+<button class="ec-cookie-fab" id="ecCookieFab" type="button" aria-label="Upraviť nastavenie cookies">🍪</button>
+<div class="ec-cookie-banner" id="ecCookieBanner" role="dialog" aria-live="polite" aria-label="Nastavenie cookies">
+  <div class="ec-cookie-content">
+    <div class="ec-cookie-text">
+      <h3>Používame cookies</h3>
+      <p>Cookies používame na správne fungovanie webu, základné meranie návštevnosti a zlepšovanie služieb.</p>
+    </div>
+    <div class="ec-cookie-actions">
+      <button class="ec-cookie-btn" type="button" data-cookie-settings>Nastavenia</button>
+      <button class="ec-cookie-btn" type="button" data-cookie-necessary>Len nevyhnutné</button>
+      <button class="ec-cookie-btn primary" type="button" data-cookie-all>Prijať všetko</button>
+    </div>
+  </div>
+  <div class="ec-cookie-settings" id="ecCookieSettings">
+    <label class="ec-cookie-option"><input type="checkbox" checked disabled> Nevyhnutné cookies – potrebné na fungovanie webu.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieAnalytics"> Analytické cookies – pomáhajú nám zlepšovať web.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieMarketing"> Marketingové cookies – pomáhajú vyhodnocovať kampane.</label>
+    <div class="ec-cookie-actions settings-actions">
+      <button class="ec-cookie-btn primary" type="button" data-cookie-save>Uložiť nastavenie</button>
+      <a class="ec-cookie-btn" href="/cookies">Viac informácií</a>
+    </div>
+  </div>
+</div>
+<script is:inline>
+(() => {
+  const key = 'ecoscout_cookie_choice_v3';
+  const banner = document.getElementById('ecCookieBanner');
+  const fab = document.getElementById('ecCookieFab');
+  const settings = document.getElementById('ecCookieSettings');
+  if (!banner || !fab) return;
+  const saved = localStorage.getItem(key);
+  const showFab = () => fab.classList.add('is-visible');
+  const hideBanner = () => banner.classList.remove('is-visible');
+  const showBanner = () => { banner.classList.add('is-visible'); fab.classList.remove('is-visible'); };
+  const save = (value) => { localStorage.setItem(key, JSON.stringify(value)); hideBanner(); showFab(); };
+  if (saved) showFab(); else showBanner();
+  fab.addEventListener('click', showBanner);
+  banner.querySelector('[data-cookie-all]')?.addEventListener('click', () => save({necessary:true, analytics:true, marketing:true}));
+  banner.querySelector('[data-cookie-necessary]')?.addEventListener('click', () => save({necessary:true, analytics:false, marketing:false}));
+  banner.querySelector('[data-cookie-settings]')?.addEventListener('click', () => settings?.classList.toggle('is-open'));
+  banner.querySelector('[data-cookie-save]')?.addEventListener('click', () => save({
+    necessary:true,
+    analytics: Boolean(document.getElementById('ecCookieAnalytics')?.checked),
+    marketing: Boolean(document.getElementById('ecCookieMarketing')?.checked)
+  }));
+})();
+</script>
+
+</body>
+</html>

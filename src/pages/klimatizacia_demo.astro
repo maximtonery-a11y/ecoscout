@@ -1,0 +1,445 @@
+---
+const title = "EcoScout - formulár pre klimatizáciu";
+---
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+<style is:global>
+
+
+/* EcoScout jednotný footer a cookies – finálna verzia */
+.es-site-footer{
+  width:min(1180px, calc(100% - 44px)) !important;
+  margin:56px auto 0 !important;
+  padding:0 !important;
+  background:#0f172a !important;
+  color:#cbd5e1 !important;
+  border:0 !important;
+  border-radius:30px 30px 0 0 !important;
+  box-shadow:0 -18px 60px rgba(15,23,42,.10) !important;
+  overflow:hidden !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  text-align:left !important;
+}
+.es-site-footer__grid{
+  display:grid !important;
+  grid-template-columns:1fr 1fr 1.15fr !important;
+  gap:48px !important;
+  padding:40px 42px 34px !important;
+  align-items:start !important;
+}
+.es-site-footer__col{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  min-width:0 !important;
+  font-size:13px !important;
+  line-height:1.55 !important;
+  color:#cbd5e1 !important;
+}
+.es-site-footer__col strong{
+  display:block !important;
+  color:#ffffff !important;
+  font-size:13px !important;
+  line-height:1.2 !important;
+  margin:0 0 8px !important;
+  letter-spacing:.01em !important;
+  font-weight:900 !important;
+}
+.es-site-footer a{
+  color:#cbd5e1 !important;
+  text-decoration:none !important;
+  font-weight:750 !important;
+}
+.es-site-footer a:hover{color:#ffffff !important;}
+.es-site-footer__contact p{
+  margin:0 0 6px !important;
+  color:#cbd5e1 !important;
+  font-weight:650 !important;
+}
+.es-site-footer__bottom{
+  display:block !important;
+  padding:17px 42px !important;
+  border-top:1px solid rgba(255,255,255,.09) !important;
+  color:#94a3b8 !important;
+  font-size:12px !important;
+  line-height:1.4 !important;
+  font-weight:700 !important;
+  background:rgba(0,0,0,.12) !important;
+}
+.es-cookie-banner{
+  position:fixed !important;
+  left:50% !important;
+  bottom:22px !important;
+  transform:translateX(-50%) !important;
+  width:min(900px, calc(100% - 32px)) !important;
+  z-index:9999 !important;
+  display:none !important;
+  padding:18px !important;
+  background:rgba(255,255,255,.97) !important;
+  color:#111827 !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  border-radius:22px !important;
+  box-shadow:0 24px 70px rgba(15,23,42,.18) !important;
+  backdrop-filter:blur(18px) !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+}
+.es-cookie-banner.is-visible{display:block !important;}
+.es-cookie-content{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+}
+.es-cookie-text h3{
+  margin:0 0 6px !important;
+  font-size:17px !important;
+  line-height:1.2 !important;
+  letter-spacing:-.03em !important;
+  color:#111827 !important;
+}
+.es-cookie-text p{
+  margin:0 !important;
+  max-width:620px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.5 !important;
+  font-weight:650 !important;
+}
+.es-cookie-actions{
+  display:flex !important;
+  gap:10px !important;
+  flex-wrap:wrap !important;
+  justify-content:flex-end !important;
+  min-width:280px !important;
+}
+.es-cookie-btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:40px !important;
+  border:1px solid rgba(17,24,39,.10) !important;
+  background:#fff !important;
+  color:#111827 !important;
+  border-radius:999px !important;
+  padding:10px 14px !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  font-weight:900 !important;
+  cursor:pointer !important;
+  white-space:nowrap !important;
+  text-decoration:none !important;
+  font-family:inherit !important;
+}
+.es-cookie-btn.primary{
+  background:#0f172a !important;
+  color:#fff !important;
+  border-color:#0f172a !important;
+}
+.es-cookie-settings{
+  display:none !important;
+  margin-top:14px !important;
+  padding-top:14px !important;
+  border-top:1px solid rgba(17,24,39,.08) !important;
+}
+.es-cookie-settings.is-open{display:grid !important;gap:10px !important;}
+.es-cookie-option{
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:10px !important;
+  color:#475467 !important;
+  font-size:13px !important;
+  line-height:1.45 !important;
+  font-weight:650 !important;
+}
+.es-cookie-option input{width:auto !important;margin:2px 0 0 !important;padding:0 !important;}
+.es-cookie-actions.settings-actions{justify-content:flex-start !important;min-width:0 !important;margin-top:4px !important;}
+.es-cookie-fab{
+  position:fixed !important;
+  left:18px !important;
+  bottom:18px !important;
+  z-index:9998 !important;
+  width:44px !important;
+  height:44px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  background:#0f172a !important;
+  color:#fff !important;
+  box-shadow:0 16px 45px rgba(15,23,42,.24) !important;
+  display:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+  cursor:pointer !important;
+  font-size:19px !important;
+}
+.es-cookie-fab.is-visible{display:flex !important;}
+@media(max-width:900px){
+  .es-site-footer{width:min(100% - 28px,1180px) !important;margin-top:40px !important;border-radius:24px 24px 0 0 !important;}
+  .es-site-footer__grid{grid-template-columns:1fr !important;gap:28px !important;padding:30px 24px 26px !important;}
+  .es-site-footer__bottom{padding:16px 24px !important;}
+  .es-cookie-banner{bottom:14px !important;width:calc(100% - 28px) !important;padding:16px !important;border-radius:18px !important;}
+  .es-cookie-content{display:block !important;}
+  .es-cookie-actions{justify-content:flex-start !important;margin-top:14px !important;min-width:0 !important;}
+  .es-cookie-fab{left:14px !important;bottom:14px !important;}
+}
+
+</style>
+
+<style id="ecoscout-footer-cookie-final-css" is:global>
+.ec-final-footer{width:min(1180px,calc(100% - 44px))!important;margin:56px auto 0!important;padding:0!important;background:#0f172a!important;color:#cbd5e1!important;border:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -18px 60px rgba(15,23,42,.10)!important;overflow:hidden!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-align:left!important;display:block!important;clear:both!important}.ec-final-footer *{box-sizing:border-box!important}.ec-final-footer__grid{display:grid!important;grid-template-columns:1fr 1fr 1.15fr!important;gap:48px!important;padding:40px 42px 34px!important;align-items:start!important}.ec-final-footer__col{display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important;font-size:13px!important;line-height:1.55!important;color:#cbd5e1!important;margin:0!important;padding:0!important}.ec-final-footer__col strong{display:block!important;color:#fff!important;font-size:13px!important;line-height:1.2!important;margin:0 0 8px!important;letter-spacing:.01em!important;font-weight:900!important}.ec-final-footer a{color:#cbd5e1!important;text-decoration:none!important;font-weight:750!important}.ec-final-footer a:hover{color:#fff!important}.ec-final-footer__contact p{margin:0 0 6px!important;color:#cbd5e1!important;font-weight:650!important}.ec-final-footer__bottom{display:block!important;padding:17px 42px!important;border-top:1px solid rgba(255,255,255,.09)!important;color:#94a3b8!important;font-size:12px!important;line-height:1.4!important;font-weight:700!important;background:rgba(0,0,0,.12)!important}.ec-cookie-fab{position:fixed!important;left:18px!important;bottom:18px!important;z-index:10000!important;width:42px!important;height:42px!important;border-radius:999px!important;border:1px solid rgba(17,24,39,.10)!important;background:#0f172a!important;color:#fff!important;box-shadow:0 12px 30px rgba(15,23,42,.22)!important;display:none!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;font-size:18px!important}.ec-cookie-fab.is-visible{display:flex!important}.ec-cookie-banner{position:fixed!important;left:50%!important;bottom:22px!important;transform:translateX(-50%)!important;width:min(900px,calc(100% - 32px))!important;z-index:9999!important;display:none!important;padding:18px!important;background:rgba(255,255,255,.97)!important;color:#111827!important;border:1px solid rgba(17,24,39,.10)!important;border-radius:22px!important;box-shadow:0 24px 70px rgba(15,23,42,.18)!important;backdrop-filter:blur(18px)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}.ec-cookie-banner.is-visible{display:block!important}.ec-cookie-content{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:20px!important}.ec-cookie-text h3{margin:0 0 6px!important;font-size:17px!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#111827!important}.ec-cookie-text p{margin:0!important;max-width:620px!important;color:#475467!important;font-size:13px!important;line-height:1.5!important;font-weight:650!important}.ec-cookie-actions{display:flex!important;gap:8px!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;min-width:300px!important}.ec-cookie-btn{appearance:none!important;border:1px solid rgba(17,24,39,.10)!important;background:#fff!important;color:#111827!important;border-radius:999px!important;padding:10px 14px!important;font-size:12px!important;font-weight:900!important;cursor:pointer!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}.ec-cookie-btn.primary{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}.ec-cookie-settings{display:none!important;margin-top:14px!important;padding-top:14px!important;border-top:1px solid rgba(17,24,39,.08)!important}.ec-cookie-settings.is-open{display:grid!important;gap:10px!important}.ec-cookie-option{display:flex!important;align-items:center!important;gap:8px!important;color:#344054!important;font-size:13px!important;font-weight:650!important}.ec-cookie-option input{width:auto!important;margin:0!important}.ec-cookie-actions.settings-actions{justify-content:flex-start!important;min-width:0!important;margin-top:2px!important}@media(max-width:900px){.ec-final-footer{width:min(100% - 28px,1180px)!important;margin-top:40px!important;border-radius:24px 24px 0 0!important}.ec-final-footer__grid{grid-template-columns:1fr!important;gap:28px!important;padding:30px 24px 26px!important}.ec-final-footer__bottom{padding:16px 24px!important}.ec-cookie-banner{bottom:14px!important;width:calc(100% - 28px)!important;padding:16px!important;border-radius:18px!important}.ec-cookie-content{display:block!important}.ec-cookie-actions{justify-content:flex-start!important;margin-top:14px!important;min-width:0!important}.ec-cookie-fab{left:14px!important;bottom:14px!important}}
+</style>
+
+</head>
+<body>
+  <nav class="demo-sticky-nav">
+    <a class="demo-sticky-brand" href="/"><span class="demo-sticky-mark">E</span><span>EcoScout</span></a>
+    <div class="demo-sticky-links"><a href="/">Domov</a><a href="/formular">Demo formuláre</a><a href="/cennik">Cenník</a><a href="/integracia">Vloženie na web</a><a href="/kontakt">Kontakt</a></div>
+    <a class="demo-sticky-btn" href="/">Späť domov</a>
+  </nav>
+
+<main class="page"><section class="wizard">
+<div class="badge">EcoScout • Klimatizácia</div>
+<h1>Inteligentný formulár pre klimatizáciu</h1>
+<p class="intro">Formulár predbežne vyhodnotí výkon, typ klimatizácie, montážne podmienky a orientačné prevádzkové náklady.</p>
+<div class="progress"><span id="progressBar"></span></div>
+<div id="questionBox"><h2 class="question" id="questionText"></h2><div class="help" id="helpBox"></div><div id="inputBox"></div><div class="actions"><button class="btn btn-secondary" id="backBtn" type="button">Späť</button></div></div>
+<div id="resultBox" style="display:none;"><h2 class="question">Výsledok predbežného posúdenia</h2><p class="intro" id="resultIntro"></p><div class="kpi-grid"><div class="kpi-card"><span>Odporúčaný výkon</span><strong id="kpiPower"></strong><small id="kpiPowerNote"></small></div><div class="kpi-card"><span>Typ riešenia</span><strong id="kpiSystem"></strong><small id="kpiSystemNote"></small></div><div class="kpi-card"><span>Odhad investície</span><strong id="kpiInvestment"></strong><small>orientačne s montážou</small></div><div class="kpi-card"><span>Ročná prevádzka</span><strong id="kpiRunning"></strong><small>orientačné náklady</small></div></div><div class="panel"><h3>Odporúčané riešenie</h3><div class="result-headline" id="recommendedTitle"></div><div id="recommendedText" class="final-detail"></div></div><div class="panel"><h3>Výkon po miestnostiach</h3><div class="compare-grid" id="roomGrid"></div></div><div class="panel"><h3>Čo hovorí vo váš prospech</h3><div class="human-list" id="positives"></div></div><div class="panel"><h3>Čo odporúčame preveriť</h3><div class="human-list" id="checks"></div></div><div class="panel"><h3>Ekonomika a prevádzka</h3><div class="result-grid" id="economyGrid"></div></div><div class="panel"><h3>Vývoj cien energií</h3><div class="result-grid" id="energyPriceMetrics"></div><div class="summary">Výpočet pracuje s orientačným rastom cien energií o 4 % ročne.</div></div><div class="panel"><h3>Fotovoltaika</h3><div class="result-grid" id="pvGrid"></div></div><div class="panel"><h3>Kúrenie klimatizáciou</h3><div class="result-grid" id="heatingGrid"></div></div><div class="panel"><h3>Byt / správca / prevádzka</h3><div class="result-grid" id="permissionGrid"></div></div><div class="panel"><h3>Typ prevádzky a FVE</h3><div class="result-grid" id="businessPvDetailGrid"></div></div><div class="panel"><h3>Fasáda a prevádzkové riziká</h3><div class="result-grid" id="riskDetailGrid"></div></div><div class="panel"><h3>Hlučnosť a údržba</h3><div class="result-grid" id="noiseServiceGrid"></div></div><div class="panel"><h3>Porovnanie riešení</h3><div class="result-grid" id="splitCompareGrid"></div></div><div class="panel"><h3>Podklady pre presnú ponuku</h3><div class="result-grid" id="infoGrid"></div></div><div class="cta"><h3>Chcete presnejší návrh?</h3><p>Doplňte fotky miestnosti, okien, fasády/balkóna a miesta pre vonkajšiu jednotku.</p><div class="actions"><button class="btn btn-primary" id="continueLeadBtn" type="button">Pre presnejšie vyhodnotenie doplňte informácie tu</button></div></div><div class="summary" id="resultSummary"></div><div class="warning" id="resultWarning"></div><div class="actions"><button class="btn btn-secondary" id="restartBtn" type="button">Začať znova</button></div></div>
+<div id="leadBox" style="display:none;"><h2 class="question">Doplnenie informácií</h2><p class="intro">Tieto údaje sa odošlú firme spolu s výsledkom formulára.</p><div class="field-wrap"><input class="text-input" id="leadName" placeholder="Meno a priezvisko" /><input class="text-input" id="leadPhone" placeholder="Telefón" /><input class="text-input" id="leadEmail" placeholder="Email" /><input class="text-input" id="leadAddress" placeholder="Adresa, obec alebo GPS" /><textarea class="textarea-input" id="leadNote" placeholder="Doplňujúce informácie: miestnosti, fasáda, balkón, hlučnosť, kúrenie, viac vnútorných jednotiek..."></textarea><label class="file-input"><strong>Fotka miestnosti / okien</strong><br><input type="file" id="leadRoomPhoto" accept="image/*" /></label><label class="file-input"><strong>Fotka miesta pre vonkajšiu jednotku</strong><br><input type="file" id="leadOutdoorPhoto" accept="image/*" /></label><label class="file-input"><strong>Fotka rozvádzača / zásuvky</strong><br><input type="file" id="leadElectricPhoto" accept="image/*" /></label></div><div class="panel"><h3>Súhrn doplnených údajov</h3><div class="result-grid" id="leadSummary"></div></div><div class="panel"><h3>Obchodnícky súhrn</h3><div class="result-grid" id="salesSummary"></div></div><textarea class="textarea-input" id="leadJsonExport" readonly style="display:none"></textarea><div class="actions"><button class="btn btn-primary" id="saveLeadBtn" type="button">Zobraziť súhrn</button><button class="btn btn-secondary" id="backToResultBtn" type="button">Späť na výsledok</button></div></div>
+</section></main>
+<script is:inline>
+
+const ENERGY_INFLATION_FACTOR = 0.04;
+function energyFutureValue(amount, years, rate = ENERGY_INFLATION_FACTOR){
+  return Math.max(0, Number(amount||0)) * Math.pow(1 + rate, years);
+}
+function energyLifetimeValue(amount, years, rate = ENERGY_INFLATION_FACTOR){
+  amount = Math.max(0, Number(amount||0));
+  if(!rate) return amount * years;
+  return amount * ((Math.pow(1 + rate, years) - 1) / rate);
+}
+function energyMetric(label, value, note=""){
+  return `<div class="metric"><span>${label}</span><strong>${value}</strong>${note?`<small>${note}</small>`:""}</div>`;
+}
+function energyScenarioNote(years){
+  return `Výpočet počíta s orientačným rastom cien energií ${(ENERGY_INFLATION_FACTOR*100).toFixed(0)} % ročne počas ${years} rokov. Ide o orientačný scenár, nie garantovanú cenu energie.`;
+}
+
+const answers={},historyStack=[];let currentKey="goal";
+function q(question,helpTitle,help,options,next){return{type:"choice",question,helpTitle,help,options,next}}function n(question,helpTitle,help,placeholder,suffix,next){return{type:"number",question,helpTitle,help,placeholder,suffix,next}}function o(label,value,score,note,extra={}){return{label,value,score,note,...extra}}
+const questions={
+goal:q("1. Čo chcete klimatizáciou riešiť?","Najprv určíme hlavný cieľ","Klimatizácia môže chladiť jednu miestnosť, viac miestností, celý byt/dom alebo slúžiť aj na kúrenie. Podľa toho sa mení výkon, počet jednotiek aj cena.",[o("Chladenie jednej miestnosti","oneRoom",85,"Najjednoduchšie riešenie, zvyčajne single-split.",{roomsDefault:1}),o("Chladenie viacerých miestností","multiRooms",90,"Môže ísť o multi-split alebo viac samostatných jednotiek.",{roomsDefault:3}),o("Chladenie celého bytu alebo domu","wholeHome",75,"Vyžaduje presnejší návrh po miestnostiach.",{roomsDefault:4,inspect:true}),o("Klimatizácia aj na kúrenie","heatingCooling",95,"Dôležitý je výkon v zime, účinnosť a umiestnenie jednotiek.",{heating:true}),o("Kancelária, obchod alebo prevádzka","business",80,"Treba zohľadniť ľudí, techniku a prevádzkové hodiny.",{business:true,inspect:true})],"propertyType"),
+propertyType:q("2. O aký priestor ide?","Typ priestoru mení tepelnú záťaž","Byt na poslednom poschodí, podkrovie alebo obchod s výkladom sa prehrieva inak ako bežná izba v dome.",[o("Rodinný dom","house",85,"Bežné riešenie, väčšinou dobré možnosti montáže."),o("Byt","flat",75,"Treba preveriť súhlas, fasádu, balkón a umiestnenie jednotky.",{inspect:true}),o("Podkrovie","attic",55,"Vyššia tepelná záťaž, často treba silnejší výkon.",{loadFactor:1.25,inspect:true}),o("Kancelária","office",80,"Treba zohľadniť ľudí a počítače.",{loadFactor:1.10,business:true}),o("Obchod / prevádzka","shop",70,"Treba zohľadniť výklad, dvere a prevádzkové hodiny.",{loadFactor:1.20,business:true,inspect:true})],"businessType"),
+businessType:q("3. Ak ide o prevádzku, aký typ priestoru chcete chladiť?","Rôzne prevádzky majú rozdielnu tepelnú záťaž","Kancelária, obchod, reštaurácia alebo sklad sa správajú inak. Ak nejde o prevádzku, túto otázku preskočíme automaticky.",[o("Netýka sa ma, nejde o prevádzku","notBusiness",90,"Pokračujeme ako domácnosť.",{loadFactor:1}),o("Kancelária","office",85,"Ľudia a počítače zvyšujú tepelnú záťaž.",{loadFactor:1.10,business:true}),o("Obchod / showroom","shop",75,"Výklad a otváranie dverí zvyšujú záťaž.",{loadFactor:1.20,business:true,inspect:true}),o("Reštaurácia / kaviareň","restaurant",55,"Kuchyňa a ľudia výrazne zvyšujú záťaž.",{loadFactor:1.32,business:true,inspect:true}),o("Kaderníctvo / salón","salon",65,"Fény, ľudia a dlhšia prevádzka zvyšujú záťaž.",{loadFactor:1.22,business:true,inspect:true}),o("Servis / dielňa","workshop",60,"Technika a otvorené brány môžu zvyšovať záťaž.",{loadFactor:1.25,business:true,inspect:true}),o("Sklad","warehouse",70,"Záleží na objeme priestoru a bránach.",{loadFactor:1.15,business:true,inspect:true})],"flatConsent"),
+flatConsent:q("4. Pri byte: máte súhlas správcu, vlastníkov alebo SVB s umiestnením vonkajšej jednotky?","Pri byte môže byť súhlas rozhodujúci","Ak nejde o byt, túto otázku preskočíme automaticky. Pri byte môže byť problém fasáda, balkón, hluk a odvod kondenzátu.",[o("Áno, súhlas mám","yes",95,"Výborné, administratívne riziko je nižšie."),o("Zatiaľ nie, ale viem ho riešiť","planned",70,"Treba preveriť pred montážou.",{inspect:true}),o("Nie / neviem","unknown",45,"Vysoké riziko, treba preveriť pravidlá domu.",{inspect:true,complexInstall:true}),o("Netýka sa ma, nejde o byt","notFlat",90,"Pokračujeme bez bytového obmedzenia.")],"flatOutdoorPlace"),
+flatOutdoorPlace:q("5. Pri byte: kde by mohla byť vonkajšia jednotka?","Pri byte rozhoduje balkón, lodžia, fasáda alebo strecha","Ak nejde o byt, túto otázku preskočíme automaticky.",[o("Balkón","balcony",85,"Najčastejšie riešenie v byte.",{outdoorCost:150,inspect:true}),o("Lodžia","loggia",88,"Často lepšie kryté riešenie.",{outdoorCost:150,inspect:true}),o("Fasáda","facade",60,"Vyžaduje súhlas a pravidlá domu.",{outdoorCost:250,inspect:true,complexInstall:true}),o("Strecha","roof",50,"Náročnejšia montáž.",{outdoorCost:600,inspect:true,complexInstall:true}),o("Neviem","unknown",55,"Treba preveriť.",{outdoorCost:350,unknown:true,inspect:true})],"facadeRestriction"),
+facadeRestriction:q("6. Pri byte: je fasáda domu pamiatkovo chránená alebo má prísne pravidlá?","Niektoré bytové domy majú obmedzenia na zásah do fasády","Ak nejde o byt, túto otázku preskočíme automaticky.",[o("Nie, bežný bytový dom","no",90,"Nižšie administratívne riziko."),o("Áno, pamiatkovo chránená fasáda","heritage",30,"Vysoké riziko, treba preveriť povolenie.",{inspect:true,complexInstall:true}),o("Dom má prísne pravidlá pre fasádu","strict",45,"Treba preveriť pravidlá domu.",{inspect:true,complexInstall:true}),o("Neviem","unknown",55,"Treba preveriť pred montážou.",{inspect:true,unknown:true})],"businessHours"),
+businessHours:q("7. Pri kancelárii alebo prevádzke: koľko hodín denne bude klimatizácia približne bežať?","Prevádzkové hodiny výrazne ovplyvňujú spotrebu","Ak nejde o firemný alebo prevádzkový priestor, túto otázku preskočíme automaticky.",[o("Netýka sa ma, nejde o prevádzku","notBusiness",90,"Bežné použitie domácnosti."),o("Do 4 hodín denne","short",90,"Nižšia spotreba.",{businessUsageFactor:.85}),o("4 – 8 hodín denne","normal",75,"Bežná firemná prevádzka.",{businessUsageFactor:1.10,inspect:true}),o("Viac ako 8 hodín denne","long",55,"Vyššia spotreba, treba presnejší návrh.",{businessUsageFactor:1.35,inspect:true})],"businessDoors"),
+businessDoors:q("8. Pri prevádzke: máte veľký výklad alebo často otvorené dvere?","Výklad a otvorené dvere výrazne zvyšujú tepelnú záťaž","Ak nejde o prevádzku, túto otázku preskočíme automaticky.",[o("Netýka sa ma, nejde o prevádzku","notBusiness",90,"Bez vplyvu na výpočet.",{doorLoadFactor:1}),o("Nie, priestor je väčšinou zatvorený","closed",85,"Nižšia tepelná záťaž.",{doorLoadFactor:1}),o("Áno, veľký výklad","shopWindow",65,"Vyššia tepelná záťaž od slnka.",{doorLoadFactor:1.10,inspect:true}),o("Dvere sa často otvárajú","frequentDoors",55,"Teplo preniká dovnútra častejšie.",{doorLoadFactor:1.16,inspect:true}),o("Veľký výklad aj časté otváranie dverí","both",40,"Výrazne vyššia záťaž, treba presnejší návrh.",{doorLoadFactor:1.25,inspect:true,complexInstall:true})],"roomsCount"),
+roomsCount:q("9. Koľko miestností chcete chladiť alebo vykurovať?","Počet miestností rozhoduje o type systému","Pri jednej miestnosti zvyčajne stačí single-split. Pri viacerých miestnostiach môže byť vhodný multi-split alebo viac samostatných jednotiek.",[o("1 miestnosť","1",95,"Najjednoduchšie riešenie.",{rooms:1}),o("2 miestnosti","2",85,"Môže byť multi-split alebo 2 samostatné jednotky.",{rooms:2}),o("3 miestnosti","3",75,"Často multi-split alebo viac jednotiek.",{rooms:3,inspect:true}),o("4 a viac miestností","4plus",60,"Vyžaduje návrh po miestnostiach.",{rooms:4,inspect:true})],"systemPreference"),
+systemPreference:q("10. Chcete jednu vonkajšiu jednotku pre viac miestností?","Single-split alebo multi-split","Multi-split znamená viac vnútorných jednotiek napojených na jednu vonkajšiu jednotku. Je čistejší na fasáde, ale zvyčajne drahší ako samostatné jednotky.",[o("Áno, chcem multi-split","multi",85,"Menej vonkajších jednotiek, čistejšie riešenie, vyššia cena.",{multi:true,costFactor:1.18}),o("Nie, môžu byť samostatné jednotky","singleMultiple",80,"Často lacnejšie a servisne jednoduchšie pri viacerých miestnostiach.",{multi:false,costFactor:1.00}),o("Neviem, odporučte riešenie","unknown",70,"Porovnáme orientačne obe možnosti.",{unknown:true,costFactor:1.08})],"area"),
+area:n("11. Aká je približná plocha hlavnej miestnosti?","Výkon počítame po miestnostiach","Zadajte najväčšiu alebo najdôležitejšiu miestnosť.","napr. 35","m²","area2"),
+area2:n("12. Aká je plocha druhej miestnosti?","Ak riešite len jednu miestnosť, zadajte 0","Pri multi-splite alebo viacerých jednotkách zadajte druhú miestnosť. Ak ju neriešite, zadajte 0.","napr. 18 alebo 0","m²","room2Orientation"),room2Orientation:q("13. Druhá miestnosť: na ktorú stranu má hlavné okná?","Druhá miestnosť môže mať inú tepelnú záťaž","Ak riešite len jednu miestnosť, otázku preskočíme automaticky.",[o("Sever","north",95,"Najnižšia záťaž.",{room2SunFactor:.90}),o("Východ","east",85,"Ranné slnko.",{room2SunFactor:1}),o("Juh","south",65,"Vyššia záťaž.",{room2SunFactor:1.15,inspect:true}),o("Západ","west",55,"Najväčšie prehrievanie popoludní.",{room2SunFactor:1.22,inspect:true}),o("Neviem","unknown",70,"Opatrný odhad.",{room2SunFactor:1.08,unknown:true})],"room2Shading"),room2Shading:q("14. Druhá miestnosť: má tienenie?","Tienenie znižuje prehrievanie","Ak riešite len jednu miestnosť, otázku preskočíme automaticky.",[o("Exteriérové","external",100,"Najlepšie.",{room2ShadeFactor:.85}),o("Vnútorné","internal",75,"Pomôže menej.",{room2ShadeFactor:1}),o("Čiastočne","partial",65,"Treba preveriť.",{room2ShadeFactor:1.08,inspect:true}),o("Nie","none",45,"Vyššia záťaž.",{room2ShadeFactor:1.18,inspect:true}),o("Neviem","unknown",60,"Opatrný odhad.",{room2ShadeFactor:1.08,unknown:true})],"room2Overheat"),room2Overheat:q("15. Druhá miestnosť: ako veľmi sa prehrieva?","Reálna skúsenosť spresní výkon","Ak riešite len jednu miestnosť, otázku preskočíme automaticky.",[o("Vôbec","none",100,"Nižšia záťaž.",{room2OverheatFactor:.92}),o("Mierne","light",85,"Bežné.",{room2OverheatFactor:1}),o("Výrazne","high",60,"Treba preveriť.",{room2OverheatFactor:1.12,inspect:true}),o("Neznesiteľne","extreme",35,"Riziko poddimenzovania.",{room2OverheatFactor:1.25,inspect:true})],"area3"),
+area3:n("13. Aká je plocha tretej miestnosti?","Ak tretiu miestnosť neriešite, zadajte 0","Tento údaj pomôže rozdeliť výkon po miestnostiach.","napr. 14 alebo 0","m²","room3Orientation"),room3Orientation:q("16. Tretia miestnosť: na ktorú stranu má hlavné okná?","Tretia miestnosť môže mať inú tepelnú záťaž","Ak riešite len dve miestnosti, otázku preskočíme automaticky.",[o("Sever","north",95,"Najnižšia záťaž.",{room3SunFactor:.90}),o("Východ","east",85,"Ranné slnko.",{room3SunFactor:1}),o("Juh","south",65,"Vyššia záťaž.",{room3SunFactor:1.15,inspect:true}),o("Západ","west",55,"Najväčšie prehrievanie popoludní.",{room3SunFactor:1.22,inspect:true}),o("Neviem","unknown",70,"Opatrný odhad.",{room3SunFactor:1.08,unknown:true})],"room3Shading"),room3Shading:q("17. Tretia miestnosť: má tienenie?","Tienenie znižuje prehrievanie","Ak riešite len dve miestnosti, otázku preskočíme automaticky.",[o("Exteriérové","external",100,"Najlepšie.",{room3ShadeFactor:.85}),o("Vnútorné","internal",75,"Pomôže menej.",{room3ShadeFactor:1}),o("Čiastočne","partial",65,"Treba preveriť.",{room3ShadeFactor:1.08,inspect:true}),o("Nie","none",45,"Vyššia záťaž.",{room3ShadeFactor:1.18,inspect:true}),o("Neviem","unknown",60,"Opatrný odhad.",{room3ShadeFactor:1.08,unknown:true})],"room3Overheat"),room3Overheat:q("18. Tretia miestnosť: ako veľmi sa prehrieva?","Reálna skúsenosť spresní výkon","Ak riešite len dve miestnosti, otázku preskočíme automaticky.",[o("Vôbec","none",100,"Nižšia záťaž.",{room3OverheatFactor:.92}),o("Mierne","light",85,"Bežné.",{room3OverheatFactor:1}),o("Výrazne","high",60,"Treba preveriť.",{room3OverheatFactor:1.12,inspect:true}),o("Neznesiteľne","extreme",35,"Riziko poddimenzovania.",{room3OverheatFactor:1.25,inspect:true})],"area4"),
+area4:n("14. Aká je plocha štvrtej miestnosti?","Ak štvrtú miestnosť neriešite, zadajte 0","Pri väčších bytoch alebo domoch pomôže určiť výkon každej vnútornej jednotky.","napr. 12 alebo 0","m²","room4Orientation"),room4Orientation:q("19. Štvrtá miestnosť: na ktorú stranu má hlavné okná?","Štvrtá miestnosť môže mať inú tepelnú záťaž","Ak riešite najviac tri miestnosti, otázku preskočíme automaticky.",[o("Sever","north",95,"Najnižšia záťaž.",{room4SunFactor:.90}),o("Východ","east",85,"Ranné slnko.",{room4SunFactor:1}),o("Juh","south",65,"Vyššia záťaž.",{room4SunFactor:1.15,inspect:true}),o("Západ","west",55,"Najväčšie prehrievanie popoludní.",{room4SunFactor:1.22,inspect:true}),o("Neviem","unknown",70,"Opatrný odhad.",{room4SunFactor:1.08,unknown:true})],"room4Shading"),room4Shading:q("20. Štvrtá miestnosť: má tienenie?","Tienenie znižuje prehrievanie","Ak riešite najviac tri miestnosti, otázku preskočíme automaticky.",[o("Exteriérové","external",100,"Najlepšie.",{room4ShadeFactor:.85}),o("Vnútorné","internal",75,"Pomôže menej.",{room4ShadeFactor:1}),o("Čiastočne","partial",65,"Treba preveriť.",{room4ShadeFactor:1.08,inspect:true}),o("Nie","none",45,"Vyššia záťaž.",{room4ShadeFactor:1.18,inspect:true}),o("Neviem","unknown",60,"Opatrný odhad.",{room4ShadeFactor:1.08,unknown:true})],"room4Overheat"),room4Overheat:q("21. Štvrtá miestnosť: ako veľmi sa prehrieva?","Reálna skúsenosť spresní výkon","Ak riešite najviac tri miestnosti, otázku preskočíme automaticky.",[o("Vôbec","none",100,"Nižšia záťaž.",{room4OverheatFactor:.92}),o("Mierne","light",85,"Bežné.",{room4OverheatFactor:1}),o("Výrazne","high",60,"Treba preveriť.",{room4OverheatFactor:1.12,inspect:true}),o("Neznesiteľne","extreme",35,"Riziko poddimenzovania.",{room4OverheatFactor:1.25,inspect:true})],"roomType"),
+
+roomType:q("15. Ktorá miestnosť je najdôležitejšia alebo najcitlivejšia?","Pomáha spresniť odporúčanie","Spálňa alebo detská izba má iné požiadavky na hlučnosť ako obývačka alebo pracovňa.",[o("Obývačka","living",90,"Najčastejšia miestnosť."),o("Spálňa","bedroom",95,"Dôležitá je tichá prevádzka."),o("Detská izba","kids",95,"Dôležitá je tichá prevádzka."),o("Pracovňa","officeRoom",85,"Dôležitý komfort počas práce."),o("Kuchyňa","kitchenRoom",80,"Vyššia tepelná záťaž."),o("Iné","other",75,"Individuálne riešenie.")],"windowSize"),
+windowSize:q("16. Aké veľké okná máte?","Okná výrazne ovplyvňujú prehrievanie","Veľké presklené plochy zvyšujú potrebu chladenia.",[o("Malé okná","small",95,"Nižšia tepelná záťaž.",{sunFactor:.95}),o("Bežné okná","normal",85,"Štandardné riešenie.",{sunFactor:1}),o("Veľké francúzske okná","large",60,"Vyššia tepelná záťaž.",{sunFactor:1.10,inspect:true}),o("Presklená stena","glasswall",40,"Veľmi vysoká tepelná záťaž.",{sunFactor:1.20,inspect:true})],"overheat"),
+overheat:q("17. Ako veľmi sa priestor v lete prehrieva?","Reálna skúsenosť je veľmi cenná","Táto otázka často odhalí problémy, ktoré sa nedajú zistiť iba z plochy.",[o("Vôbec","none",100,"Priestor sa prehrieva minimálne."),o("Mierne","light",85,"Bežné správanie priestoru."),o("Výrazne","high",60,"Odporúčame dôkladnejší návrh.",{inspect:true}),o("Neznesiteľne","extreme",35,"Pravdepodobne bude potrebný vyšší výkon.",{inspect:true})],"ceiling"),
+
+ceiling:q("18. Aká je výška stropu?","Objem miestnosti je presnejší ako samotná plocha","Vyšší strop znamená viac vzduchu a často vyšší potrebný výkon.",[o("Do 2,5 m","low",95,"Bežná výška.",{volumeFactor:.95}),o("2,5 – 3,0 m","normal",85,"Štandardný odhad.",{volumeFactor:1}),o("Viac ako 3,0 m","high",60,"Vyšší objem vzduchu, vyšší výkon.",{volumeFactor:1.15,inspect:true}),o("Neviem","unknown",70,"Použijeme bežný odhad.",{volumeFactor:1,unknown:true})],"orientation"),
+orientation:q("19. Na ktorú svetovú stranu smerujú hlavné okná?","Slnko výrazne ovplyvňuje prehrievanie","Juh a západ bývajú najnáročnejšie na chladenie, najmä pri veľkých oknách.",[o("Sever","north",95,"Najnižšia tepelná záťaž.",{sunFactor:.90}),o("Východ","east",85,"Ranné slnko.",{sunFactor:1.00}),o("Juh","south",65,"Vyššia tepelná záťaž.",{sunFactor:1.15,inspect:true}),o("Západ","west",55,"Často najväčšie prehrievanie popoludní.",{sunFactor:1.22,inspect:true}),o("Viac strán / neviem","mixed",70,"Použijeme opatrný odhad.",{sunFactor:1.10,unknown:true})],"shading"),
+shading:q("20. Máte na oknách tienenie?","Tienenie môže výrazne znížiť potrebný výkon","Exteriérové žalúzie alebo rolety sú pri prehrievaní oveľa účinnejšie ako vnútorné žalúzie.",[o("Áno, exteriérové žalúzie / rolety","external",100,"Najlepšie riešenie proti prehrievaniu.",{shadeFactor:.85}),o("Áno, vnútorné žalúzie / závesy","internal",75,"Pomôže, ale menej ako exteriérové tienenie.",{shadeFactor:1.00}),o("Čiastočne","partial",65,"Odhad závisí od miestnosti.",{shadeFactor:1.08,inspect:true}),o("Nie","none",45,"Vyššie prehrievanie a vyšší výkon.",{shadeFactor:1.18,inspect:true})],"topFloor"),
+topFloor:q("21. Je priestor pod strechou alebo na poslednom poschodí?","Strecha a posledné poschodie zvyšujú prehrievanie","Podkrovie alebo posledné poschodie býva v lete výrazne teplejšie.",[o("Nie","no",90,"Bežná tepelná záťaž.",{topFactor:1}),o("Áno, posledné poschodie","top",65,"Vyššia tepelná záťaž.",{topFactor:1.15,inspect:true}),o("Áno, podkrovie","attic",50,"Často výrazne vyššia tepelná záťaž.",{topFactor:1.28,inspect:true}),o("Neviem","unknown",70,"Použijeme opatrný odhad.",{topFactor:1.08,unknown:true})],"insulation"),
+insulation:q("22. Ako je priestor zateplený?","Zateplenie ovplyvňuje chladenie aj kúrenie","Dobre zateplený objekt sa menej prehrieva a pri kúrení klimatizáciou má nižšiu spotrebu.",[o("Novostavba / veľmi dobre zateplené","excellent",100,"Najlepší základ.",{insulationFactor:.88}),o("Dobre zateplené","good",90,"Dobré podmienky.",{insulationFactor:.95}),o("Čiastočne zateplené","partial",65,"Použiteľné, ale výkon treba odhadnúť opatrnejšie.",{insulationFactor:1.08,inspect:true}),o("Bez zateplenia","none",40,"Vyšší výkon a vyššia spotreba.",{insulationFactor:1.22,inspect:true}),o("Neviem","unknown",60,"Použijeme opatrný odhad.",{insulationFactor:1.10,unknown:true})],"people"),
+people:q("23. Koľko ľudí sa bežne nachádza v priestore?","Ľudia sú zdroj tepla","Každý človek v miestnosti produkuje teplo, preto pri kanceláriách alebo prevádzkach rastie potrebný výkon.",[o("1 – 2 osoby","1-2",90,"Bežná domácnosť.",{peopleFactor:1.00}),o("3 – 4 osoby","3-4",80,"Mierne vyššia záťaž.",{peopleFactor:1.05}),o("5 – 6 osôb","5-6",65,"Vyššia záťaž.",{peopleFactor:1.12,inspect:true}),o("Viac ako 6 osôb","more",45,"Treba presnejší návrh.",{peopleFactor:1.22,inspect:true})],"heatSources"),
+heatSources:q("24. Sú v priestore výrazné zdroje tepla?","Elektronika a kuchyňa zvyšujú potrebu chladenia","Počítače, kuchyňa, veľká TV alebo technológia dokážu citeľne zvýšiť potrebný výkon.",[o("Nie, len bežné vybavenie","none",90,"Bežná záťaž.",{heatSourceFactor:1}),o("TV a bežná elektronika","normal",80,"Mierna záťaž.",{heatSourceFactor:1.05}),o("Viac počítačov","computers",60,"Vyššia tepelná záťaž.",{heatSourceFactor:1.15,inspect:true}),o("Kuchyňa / varenie","kitchen",55,"Vyššia tepelná záťaž.",{heatSourceFactor:1.18,inspect:true}),o("Server / technológia","server",35,"Nutný presný návrh.",{heatSourceFactor:1.30,inspect:true})],"useHeating"),
+useHeating:q("25. Má klimatizácia slúžiť aj na kúrenie?","Klimatizácia vie aj efektívne vykurovať","Moderné klimatizácie typu vzduch-vzduch vedia okrem chladenia aj kúriť. Môže ísť o doplnkové kúrenie alebo hlavný zdroj v prechodnom období.",[o("Áno, chcem chladiť aj kúriť","yes",95,"Treba vybrať model vhodný aj na kúrenie.",{heating:true,heatingCostFactor:1.12}),o("Len občasné prikurovanie","occasional",85,"Dobré pre jar/jeseň alebo miestnosti mimo hlavného kúrenia.",{heating:true,heatingCostFactor:1.06}),o("Nie, iba chladenie","no",80,"Jednoduchší návrh.",{heating:false,heatingCostFactor:1}),o("Neviem","unknown",70,"Odporúčame preveriť, často sa kúrenie oplatí mať ako možnosť.",{heating:false,heatingCostFactor:1.04,unknown:true})],"heatingMode"),
+heatingMode:q("26. Ako chcete klimatizáciou kúriť?","Spôsob kúrenia mení ekonomiku aj vhodnosť","Ak klimatizáciu nechcete používať na kúrenie, túto otázku preskočíme automaticky.",[o("Netýka sa, nechcem kúriť","none",80,"Výpočet ostáva hlavne pre chladenie.",{heatingUseFactor:0}),o("Len občas prikúriť","occasional",90,"Vhodné pre jar/jeseň.",{heatingUseFactor:.55}),o("Pravidelne na jar/jeseň","transition",85,"Dobré doplnkové kúrenie.",{heatingUseFactor:1}),o("Väčšinu zimy","winter",60,"Treba preveriť výkon.",{heatingUseFactor:1.55,inspect:true}),o("Hlavný zdroj kúrenia","main",45,"Vyžaduje presný návrh.",{heatingUseFactor:2.1,inspect:true,complexInstall:true})],"usage"),
+usage:q("27. Ako často budete klimatizáciu používať?","Používanie ovplyvňuje spotrebu","Rozdiel je, či má klimatizácia bežať len počas horúčav alebo denne celé leto a ešte aj v zime na kúrenie.",[o("Iba počas horúčav","hotDays",90,"Nižšia spotreba.",{usageHours:180}),o("Bežne v lete","summer",80,"Stredná spotreba.",{usageHours:360}),o("Každý deň počas leta","dailySummer",65,"Vyššia spotreba.",{usageHours:650}),o("Celoročne aj na kúrenie","yearRound",55,"Vyššia spotreba, ale aj vyšší komfort.",{usageHours:1100,inspect:true})],"quiet"),
+quiet:q("28. Je pre vás dôležitá tichá prevádzka?","Hlučnosť je pri klimatizácii veľmi dôležitá","Do spálne alebo detskej izby treba voliť tichšie vnútorné jednotky a dobre umiestniť vonkajšiu jednotku.",[o("Kriticky dôležitá – spálňa / detská izba","critical",65,"Treba vybrať veľmi tichý model.",{quiet:true,costFactor:1.10,inspect:true}),o("Dôležitá","important",80,"Odporúčame tichší model.",{quiet:true,costFactor:1.06}),o("Skôr áno","medium",85,"Bežné kvalitné modely stačia.",{quiet:false,costFactor:1.03}),o("Nie je to priorita","no",90,"Výber môže byť jednoduchší.",{quiet:false,costFactor:1})],"outdoorPlace"),
+outdoorPlace:q("29. Kde by mohla byť umiestnená vonkajšia časť klimatizácie?","Umiestnenie rozhoduje o montáži, hlučnosti a cene","Najjednoduchšie býva umiestnenie na balkóne, fasáde alebo na zemi pri dome. Byty môžu vyžadovať súhlas správcu.",[o("Balkón","balcony",85,"Často riešenie pri bytoch, treba preveriť odvod kondenzátu a hluk.",{outdoorCost:150,inspect:true}),o("Fasáda","facade",80,"Bežné riešenie, treba riešiť súhlas a estetiku.",{outdoorCost:250,inspect:true}),o("Dvor / zem pri dome","ground",95,"Najjednoduchšie pri rodinnom dome.",{outdoorCost:100}),o("Strecha","roof",60,"Vyššie náklady a náročnejšia montáž.",{outdoorCost:600,inspect:true}),o("Neviem","unknown",55,"Treba preveriť podľa fotiek.",{outdoorCost:350,unknown:true,inspect:true})],"neighborDistance"),
+neighborDistance:q("30. Ako blízko bude vonkajšia časť klimatizácie k susedom, oknám alebo spálni?","Pomáha preveriť hlučnosť","Vonkajšia časť klimatizácie nesmie zbytočne rušiť vás ani susedov. Pri malej vzdialenosti treba riešiť vhodný model a umiestnenie.",[o("Viac ako 5 m","far",95,"Dobré.",{noiseRisk:false}),o("3 – 5 m","medium",75,"Zvyčajne použiteľné, treba rozumné umiestnenie.",{noiseRisk:false,inspect:true}),o("Menej ako 3 m","near",40,"Treba preveriť hlučnosť a presné umiestnenie.",{noiseRisk:true,inspect:true}),o("Neviem","unknown",60,"Treba preveriť.",{unknown:true,inspect:true})],"pipeLength"),
+pipeLength:q("31. Aká dlhá bude približne trasa potrubia medzi vnútornou a vonkajšou časťou?","Dĺžka potrubia ovplyvňuje cenu aj montáž","Čím dlhšia trasa, tým vyššia cena a vyššia potreba presného návrhu. Pri multi-splite sa posudzuje trasa ku každej vnútornej jednotke.",[o("Krátka trasa do 3 m","short",95,"Najjednoduchšia montáž.",{pipeCost:0}),o("Stredná trasa 3 – 7 m","medium",75,"Bežná montáž, môže mierne zvýšiť cenu.",{pipeCost:180,inspect:true}),o("Dlhšia trasa nad 7 m","long",45,"Treba preveriť trasu, výkon a cenu montáže.",{pipeCost:450,inspect:true,complexInstall:true}),o("Neviem","unknown",55,"Treba preveriť podľa fotiek a obhliadky.",{pipeCost:250,unknown:true,inspect:true})],"condensate"),
+condensate:q("32. Ako sa bude odvádzať kondenzát z klimatizácie?","Kondenzát je voda, ktorá vzniká pri chladení","Pri chladení vzniká voda. Ideálne je odviesť ju samospádom do odpadu alebo bezpečne von. Niekedy je potrebné čerpadlo.",[o("Do odpadu / pripravený odtok","drain",95,"Najlepšie riešenie.",{condensateCost:0}),o("Von na balkón alebo fasádu","outside",75,"Použiteľné, treba preveriť pravidlá a kvapkanie vody.",{condensateCost:80,inspect:true}),o("Bude potrebné čerpadlo kondenzátu","pump",45,"Zvyšuje cenu, hlučnosť a servis.",{condensateCost:220,inspect:true,complexInstall:true}),o("Neviem","unknown",55,"Treba preveriť podľa miesta montáže.",{condensateCost:120,unknown:true,inspect:true})],"electric"),
+electric:q("33. Máte pripravené elektrické napájanie v blízkosti?","Klimatizácia potrebuje vhodne pripravené napájanie","Pri presnej ponuke elektrikár preverí istič, kábel a miesto napojenia.",[o("Áno, je pripravené","yes",95,"Dobré.",{electricCost:0}),o("Je tam zásuvka, ale neviem či stačí","socket",75,"Treba preveriť.",{electricCost:120,inspect:true}),o("Nie","no",50,"Treba dorobiť napájanie.",{electricCost:250,inspect:true}),o("Neviem","unknown",60,"Treba preveriť.",{electricCost:180,unknown:true,inspect:true})],"airQuality"),
+airQuality:q("34. Je pre vás dôležité čistenie vzduchu?","Filtrácia môže byť dôležitá pri alergiách alebo prachu","Niektoré modely majú lepšiu filtráciu, ionizátor alebo pokročilé čistenie vzduchu. Môže to mierne zvýšiť cenu.",[o("Áno, alergie / peľ","allergy",80,"Odporúčame model s lepšou filtráciou.",{filterCostFactor:1.08}),o("Áno, prach / zápach","dust",80,"Odporúčame lepšiu filtráciu.",{filterCostFactor:1.05}),o("Nie je to priorita","no",90,"Stačí bežný filter.",{filterCostFactor:1}),o("Neviem","unknown",75,"Možno odporučiť strednú triedu.",{filterCostFactor:1.03,unknown:true})],"wifi"),
+wifi:q("35. Chcete ovládanie cez mobil?","Wi‑Fi ovládanie je dnes časté","Umožní zapnúť klimatizáciu pred príchodom domov alebo nastaviť režimy na diaľku.",[o("Áno","yes",85,"Praktické.",{wifiCost:80}),o("Nie","no",90,"Bez príplatku.",{wifiCost:0}),o("Je mi to jedno","unknown",85,"Závisí od modelu.",{wifiCost:40})],"fotovoltika"),
+fotovoltika:q("36. Máte alebo plánujete fotovoltiku?","Môže zlepšiť ekonomiku kúrenia klimatizáciou","Pri vlastnej výrobe elektriny môže byť kúrenie klimatizáciou výrazne výhodnejšie.",[o("Áno, mám fotovoltiku","yes",95,"Najlepšia ekonomika prevádzky."),o("Plánujem fotovoltiku","plan",85,"Dobrý predpoklad do budúcnosti."),o("Nie","no",75,"Bežná prevádzka zo siete."),o("Neviem","unknown",70,"Bez vplyvu na výpočet.")],"pvSize"),
+pvSize:q("37. Akú veľkú fotovoltiku máte alebo plánujete?","Veľkosť FVE spresňuje ekonomiku prevádzky","Ak fotovoltiku nemáte ani neplánujete, túto otázku preskočíme automaticky.",[o("Netýka sa, nemám FVE","none",75,"Bez vplyvu.",{pvSizeBonus:0}),o("Do 5 kWp","small",85,"Pomôže pri časti dennej spotreby.",{pvSizeBonus:3}),o("5 – 10 kWp","medium",95,"Dobrá veľkosť pre chladenie aj prikurovanie cez deň.",{pvSizeBonus:6}),o("Nad 10 kWp","large",100,"Silný vplyv pri dennej prevádzke.",{pvSizeBonus:9}),o("Neviem","unknown",80,"Započítame mierny vplyv.",{pvSizeBonus:2})],"priority"),
+priority:q("38. Čo je pre vás najdôležitejšie?","Finálny status bude odpovedať na túto prioritu","Inak sa odporúča klimatizácia pre najnižšiu cenu, inak pre tichú spálňu, multi-split alebo kúrenie v zime.",[o("Najnižšia cena","price",90,"Hľadáme rozumné minimum."),o("Tichá prevádzka","quiet",85,"Dôraz na hlučnosť jednotiek."),o("Komfort počas leta","comfort",90,"Dôraz na príjemné chladenie a stabilnú teplotu."),o("Chladenie aj kúrenie","heating",90,"Dôraz na účinnosť aj pri kúrení."),o("Čistejší vzduch","air",80,"Dôraz na filtráciu."),o("Vyvážený kompromis","balanced",85,"Cena, výkon, hlučnosť aj spotreba.")],"term"),
+term:q("39. Kedy chcete realizáciu?","Pomáha odhadnúť pripravenosť dopytu","V lete bývajú termíny montáží vyťaženejšie. Skorší termín znamená vyššiu pripravenosť.",[o("Čím skôr","asap",100,"Horúci dopyt."),o("Do 1 mesiaca","1m",90,"Veľmi dobrý dopyt."),o("Do 3 mesiacov","3m",70,"Stredný horizont."),o("Len zisťujem možnosti","info",35,"Informačný dopyt.")],"RESULT")};
+function stripQuestionNumber(q){return String(q||"").replace(/^\d+\.\s*/,"")}function dynamicQuestionText(q){return (historyStack.length+1)+". "+stripQuestionNumber(q)}function safeJsonText(v){return String(v||"").replace(/[<>]/g,"")}function value(k){return answers[k]?answers[k].value:null}function score(k){return Number(answers[k]&&answers[k].score!==undefined?answers[k].score:50)}function opt(k,p,f){return answers[k]&&answers[k][p]!==undefined?answers[k][p]:f}function euro(n){return Math.round(n).toLocaleString("sk-SK")+" €"}function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
+function selectedRooms(){if(value("goal")==="oneRoom")return 1;return Number(opt("roomsCount","rooms",1))}
+function autoSingleRoom(){answers.roomsCount={label:"1 miestnosť",value:"1",score:95,note:"Automaticky podľa výberu jednej miestnosti.",rooms:1};answers.systemPreference={label:"single-split",value:"single",score:95,note:"Automaticky pri jednej miestnosti.",multi:false,costFactor:1}}
+function autoBusinessSpace(){answers.propertyType={label:"Kancelária alebo prevádzka",value:"office",score:80,note:"Automaticky podľa výberu v prvej otázke.",loadFactor:1.10,business:true,inspect:true}}
+function normalizeNext(next){const rooms=selectedRooms();
+if(next==="businessType"&&value("goal")!=="business"){answers.businessType={label:"Netýka sa ma, nejde o prevádzku",value:"notBusiness",score:90,note:"Automaticky preskočené.",loadFactor:1};return"flatConsent"}
+if(next==="flatOutdoorPlace"&&value("propertyType")!=="flat"){answers.flatOutdoorPlace={label:"Netýka sa ma, nejde o byt",value:"notFlat",score:90,note:"Automaticky preskočené.",outdoorCost:0};return"facadeRestriction"}
+if(next==="heatingMode"&&value("useHeating")!=="yes"&&value("useHeating")!=="occasional"&&value("priority")!=="heating"){answers.heatingMode={label:"Netýka sa, nechcem kúriť",value:"none",score:80,note:"Automaticky preskočené.",heatingUseFactor:0};return"usage"}
+if(next==="pvSize"&&value("fotovoltika")!=="yes"&&value("fotovoltika")!=="plan"){answers.pvSize={label:"Netýka sa, nemám FVE",value:"none",score:75,note:"Automaticky preskočené.",pvSizeBonus:0};return"priority"}if(next==="flatConsent"&&value("propertyType")!=="flat"){answers.flatConsent={label:"Netýka sa ma, nejde o byt",value:"notFlat",score:90,note:"Automaticky preskočené."};return"flatOutdoorPlace"}if(next==="facadeRestriction"&&value("propertyType")!=="flat"){answers.facadeRestriction={label:"Netýka sa ma, nejde o byt",value:"notFlat",score:90,note:"Automaticky preskočené."};return"businessHours"}if(next==="businessHours"&&value("goal")!=="business"&&value("propertyType")!=="office"&&value("propertyType")!=="shop"){answers.businessHours={label:"Netýka sa ma, nejde o prevádzku",value:"notBusiness",score:90,note:"Automaticky preskočené.",businessUsageFactor:1};return"businessDoors"}if(next==="businessDoors"&&value("goal")!=="business"&&value("propertyType")!=="office"&&value("propertyType")!=="shop"){answers.businessDoors={label:"Netýka sa ma, nejde o prevádzku",value:"notBusiness",score:90,note:"Automaticky preskočené.",doorLoadFactor:1};return"roomsCount"}if(value("goal")==="business"&&next==="propertyType"){autoBusinessSpace();return"businessType"}if(value("goal")==="oneRoom"&&(next==="roomsCount"||next==="systemPreference")){autoSingleRoom();return"area"}if(next==="systemPreference"&&rooms===1){answers.systemPreference={label:"single-split",value:"single",score:95,note:"Automaticky pri jednej miestnosti.",multi:false,costFactor:1};return"area"}if(next==="area2"&&rooms<=1)return"roomType";if(next==="room2Orientation"&&rooms<=1)return"roomType";if(next==="room2Shading"&&rooms<=1)return"roomType";if(next==="room2Overheat"&&rooms<=1)return"roomType";if(next==="area3"&&rooms<=2)return"roomType";if(next==="room3Orientation"&&rooms<=2)return"roomType";if(next==="room3Shading"&&rooms<=2)return"roomType";if(next==="room3Overheat"&&rooms<=2)return"roomType";if(next==="area4"&&rooms<=3)return"roomType";if(next==="room4Orientation"&&rooms<=3)return"roomType";if(next==="room4Shading"&&rooms<=3)return"roomType";if(next==="room4Overheat"&&rooms<=3)return"roomType";return next}
+function renderStep(){questionBox.style.display="block";resultBox.style.display="none";leadBox.style.display="none";const c=questions[currentKey];progressBar.style.width=Math.min(96,5+historyStack.length*4.2)+"%";questionText.textContent=dynamicQuestionText(c.question);helpBox.innerHTML="<strong>"+c.helpTitle+"</strong><span>"+c.help+"</span>";inputBox.innerHTML="";if(c.type==="choice"){const box=document.createElement("div");box.className="options";c.options.forEach(a=>{const b=document.createElement("button");b.type="button";b.className="option";b.innerHTML="<span>"+a.label+"</span><small>"+a.note+"</small>";b.onclick=()=>{answers[currentKey]=a;historyStack.push(currentKey);let next=normalizeNext(c.next||"RESULT");next==="RESULT"?renderResult():(currentKey=next,renderStep())};box.appendChild(b)});inputBox.appendChild(box)}if(c.type==="number"){const wrap=document.createElement("div");wrap.className="field-wrap";const input=document.createElement("input");input.type="number";input.className="number-input";input.placeholder=c.placeholder||"";input.min="0";const b=document.createElement("button");b.type="button";b.className="btn btn-primary";b.textContent="Pokračovať";b.onclick=()=>{const v=Number(input.value);if((currentKey==="area"&&v<=0)||v<0||input.value===""){alert("Zadajte prosím platnú hodnotu.");return}answers[currentKey]={value:v,label:v+" "+c.suffix};historyStack.push(currentKey);let next=normalizeNext(c.next||"RESULT");next==="RESULT"?renderResult():(currentKey=next,renderStep())};wrap.appendChild(input);wrap.appendChild(b);inputBox.appendChild(wrap);setTimeout(()=>input.focus(),50)}backBtn.style.display=historyStack.length?"inline-block":"none"}
+function systemType(){const rooms=Number(opt("roomsCount","rooms",1));const pref=value("systemPreference");if(rooms===1)return{label:"single-split",note:"1 vnútorná + 1 vonkajšia časť klimatizácie",units:1,outdoor:1};if(pref==="multi")return{label:"multi-split",note:rooms+" vnútorných jednotiek + 1 vonkajšia časť klimatizácie",units:rooms,outdoor:1};if(pref==="singleMultiple")return{label:"viac single-split jednotiek",note:rooms+" vnútorné + "+rooms+" vonkajšie jednotky",units:rooms,outdoor:rooms};return{label:"porovnať multi/single",note:"odporúčame porovnať multi-split aj samostatné jednotky",units:rooms,outdoor:1}}
+function roomAreas(){const base=Number(value("area"))||0;const a2=Number(value("area2"))||0;const a3=Number(value("area3"))||0;const a4=Number(value("area4"))||0;const arr=[base,a2,a3,a4].filter(x=>x>0);const expected=Number(opt("roomsCount","rooms",1));while(arr.length<expected)arr.push(Math.max(8,Math.round(base*.55)));return arr.slice(0,expected)}
+function estimate(){const roomsList=roomAreas();const area=roomsList.reduce((a,b)=>a+b,0);const rooms=roomsList.length;const sys=systemType();sys.units=rooms;
+const windowFactor=Number(opt("windowSize","sunFactor",1));
+const overheatFactor=value("overheat")==="none"?.92:value("overheat")==="light"?1:value("overheat")==="high"?1.12:value("overheat")==="extreme"?1.25:1;
+const roomTypeFactor=value("roomType")==="kitchenRoom"?1.08:value("roomType")==="officeRoom"?1.05:1;
+const factor=Number(opt("propertyType","loadFactor",1))*Number(opt("businessType","loadFactor",1))*Number(opt("businessDoors","doorLoadFactor",1))*Number(opt("ceiling","volumeFactor",1))*Number(opt("orientation","sunFactor",1))*Number(opt("shading","shadeFactor",1))*Number(opt("topFloor","topFactor",1))*Number(opt("insulation","insulationFactor",1))*Number(opt("people","peopleFactor",1))*Number(opt("heatSources","heatSourceFactor",1))*windowFactor*overheatFactor*roomTypeFactor;
+const room2Factor=Number(opt("room2Orientation","room2SunFactor",1))*Number(opt("room2Shading","room2ShadeFactor",1))*Number(opt("room2Overheat","room2OverheatFactor",1));const room3Factor=Number(opt("room3Orientation","room3SunFactor",1))*Number(opt("room3Shading","room3ShadeFactor",1))*Number(opt("room3Overheat","room3OverheatFactor",1));const room4Factor=Number(opt("room4Orientation","room4SunFactor",1))*Number(opt("room4Shading","room4ShadeFactor",1))*Number(opt("room4Overheat","room4OverheatFactor",1));const roomPowers=roomsList.map((m2,i)=>{let localFactor=factor;if(i===1)localFactor*=room2Factor;if(i===2)localFactor*=room3Factor;if(i===3)localFactor*=room4Factor;if(i===0&&value("heatSources")==="kitchen")localFactor*=1.08;let kw=m2*.085*localFactor;return clamp(kw,1.6,7.1)});
+let coolingKw=roomPowers.reduce((a,b)=>a+b,0);coolingKw=clamp(coolingKw,2,22);
+const heatingNeeded=!!opt("useHeating","heating",false)||value("priority")==="heating";const heatingKw=heatingNeeded?coolingKw*1.1:0;const indoorUnits=rooms;let basePrice=0;
+if(sys.label==="single-split")basePrice=1150+coolingKw*260;else if(sys.label==="multi-split")basePrice=1850+indoorUnits*760+coolingKw*300;else if(sys.label==="viac single-split jednotiek")basePrice=indoorUnits*1250+coolingKw*230;else basePrice=1750+indoorUnits*690+coolingKw*280;
+const price=basePrice*Number(opt("systemPreference","costFactor",1))*Number(opt("useHeating","heatingCostFactor",1))*Number(opt("quiet","costFactor",1))*Number(opt("airQuality","filterCostFactor",1))+Number(opt("outdoorPlace","outdoorCost",0))+Number(opt("flatOutdoorPlace","outdoorCost",0))+Number(opt("pipeLength","pipeCost",0))+Number(opt("condensate","condensateCost",0))+Number(opt("electric","electricCost",0))+Number(opt("wifi","wifiCost",0));
+const usageHours=Number(opt("usage","usageHours",360))*Number(opt("businessHours","businessUsageFactor",1));const seer=heatingNeeded?6.1:6.5;const scop=heatingNeeded?4:0;const coolingKwh=coolingKw*usageHours/seer;const heatingKwh=heatingNeeded?heatingKw*350*Math.max(1,Number(opt("heatingMode","heatingUseFactor",1)))/scop:0;const totalKwh=coolingKwh+heatingKwh;const runningCost=totalKwh*.23;const monthlyCost=runningCost/12;const co2=totalKwh*.18/1000;
+const serviceCost=rooms<=1?80:rooms===2?120:rooms===3?150:180;
+const noiseIndoor=(value("roomType")==="bedroom"||value("roomType")==="kids")?"do 20 dB":"do 25 dB";
+const noiseOutdoor=value("neighborDistance")==="near"?"odporúčame veľmi tichú vonkajšiu jednotku":"bežná tichá vonkajšia jednotka";
+const preparedScore=clamp(Math.round(score("outdoorPlace")*.23+score("neighborDistance")*.18+score("pipeLength")*.17+score("condensate")*.17+score("electric")*.17+score("systemPreference")*.08),0,100);
+const technicalScore=clamp(Math.round(score("shading")*.07+score("topFloor")*.07+score("insulation")*.08+score("windowSize")*.09+score("overheat")*.11+score("outdoorPlace")*.11+score("neighborDistance")*.10+score("pipeLength")*.10+score("condensate")*.10+score("electric")*.08+score("quiet")*.05+score("heatSources")*.04),0,100);
+const comfortScore=clamp(Math.round(score("priority")*.13+score("usage")*.13+score("quiet")*.14+score("airQuality")*.09+score("wifi")*.05+score("orientation")*.08+score("shading")*.10+score("roomType")*.08+score("useHeating")*.20),0,100);
+const pvBonus=(value("fotovoltika")==="yes"?10:value("fotovoltika")==="plan"?5:0)+Number(opt("pvSize","pvSizeBonus",0));const economyScore=clamp(Math.round((price<1800?100:price<3000?85:price<4500?70:price<6500?55:40)*.45+(runningCost<80?100:runningCost<150?85:runningCost<250?65:45)*.35+score("term")*.20+pvBonus),0,100);
+const finalScore=clamp(Math.round(technicalScore*.34+comfortScore*.33+economyScore*.23+preparedScore*.10),0,100);
+const economyPrice=Math.round(price*.88);const middlePrice=Math.round(price);const premiumPrice=Math.round(price*1.28);
+return{area,rooms,roomsList,roomPowers,sys,coolingKw,heatingKw,heatingNeeded,indoorUnits,price,economyPrice,middlePrice,premiumPrice,usageHours,coolingKwh,heatingKwh,totalKwh,runningCost,monthlyCost,serviceCost,noiseIndoor,noiseOutdoor,co2,technicalScore,comfortScore,economyScore,preparedScore,finalScore}}
+function inspectReasons(){const out=[];Object.keys(answers).forEach(k=>{if(answers[k]&&answers[k].inspect)out.push(answers[k].note||"Treba preveriť.")});if(value("neighborDistance")==="near")out.push("Vonkajšia časť klimatizácie je blízko susedov, okien alebo spálne.");if(value("propertyType")==="flat")out.push("Pri byte treba preveriť súhlas správcu alebo vlastníkov.");if(value("flatConsent")==="unknown")out.push("Súhlas správcu alebo SVB zatiaľ nie je potvrdený.");if(value("facadeRestriction")==="heritage")out.push("Pamiatkovo chránená fasáda môže montáž výrazne obmedziť.");if(value("facadeRestriction")==="strict")out.push("Dom má prísne pravidlá pre fasádu, treba preveriť povolenie.");if(value("businessHours")==="long")out.push("Dlhá denná prevádzka zvyšuje spotrebu a nároky na presný návrh.");if(value("businessDoors")==="shopWindow")out.push("Veľký výklad zvyšuje prehrievanie priestoru.");if(value("businessDoors")==="frequentDoors")out.push("Časté otváranie dverí zvyšuje tepelnú záťaž.");if(value("businessDoors")==="both")out.push("Veľký výklad aj časté otváranie dverí výrazne zvyšujú tepelnú záťaž.");if(["restaurant","salon","workshop"].includes(value("businessType")))out.push("Typ prevádzky má vyššiu tepelnú záťaž, preto treba presnejší návrh.");if(value("flatOutdoorPlace")==="facade"||value("flatOutdoorPlace")==="roof")out.push("Umiestnenie vonkajšej jednotky pri byte môže vyžadovať súhlas a technické preverenie.");if(value("heatingMode")==="winter"||value("heatingMode")==="main")out.push("Kúrenie klimatizáciou väčšinu zimy alebo ako hlavný zdroj vyžaduje presný návrh.");if(value("heatSources")==="server")out.push("Pri technológii alebo serveri je potrebný presný tepelný výpočet.");if(value("room2Orientation")==="west"||value("room2Orientation")==="south")out.push("Druhá miestnosť má vyššiu slnečnú záťaž.");if(value("room2Shading")==="none")out.push("Druhá miestnosť nemá tienenie, môže sa viac prehrievať.");if(value("room2Overheat")==="high"||value("room2Overheat")==="extreme")out.push("Druhá miestnosť sa podľa odpovede výrazne prehrieva.");if(value("room3Orientation")==="west"||value("room3Orientation")==="south")out.push("Tretia miestnosť má vyššiu slnečnú záťaž.");if(value("room3Shading")==="none")out.push("Tretia miestnosť nemá tienenie, môže sa viac prehrievať.");if(value("room3Overheat")==="high"||value("room3Overheat")==="extreme")out.push("Tretia miestnosť sa podľa odpovede výrazne prehrieva.");if(value("room4Orientation")==="west"||value("room4Orientation")==="south")out.push("Štvrtá miestnosť má vyššiu slnečnú záťaž.");if(value("room4Shading")==="none")out.push("Štvrtá miestnosť nemá tienenie, môže sa viac prehrievať.");if(value("room4Overheat")==="high"||value("room4Overheat")==="extreme")out.push("Štvrtá miestnosť sa podľa odpovede výrazne prehrieva.");if(value("windowSize")==="glasswall")out.push("Presklená stena výrazne zvyšuje potrebu chladenia.");if(value("overheat")==="extreme")out.push("Priestor sa podľa odpovede prehrieva neznesiteľne, výkon treba preveriť presnejšie.");if(value("roomType")==="bedroom"||value("roomType")==="kids")out.push("Pri spálni alebo detskej izbe treba vybrať veľmi tichú vnútornú jednotku.");if(value("pipeLength")==="long")out.push("Dlhšia trasa potrubia môže zvýšiť cenu a vyžaduje presnejší návrh.");if(value("condensate")==="pump")out.push("Čerpadlo kondenzátu zvyšuje cenu, servis a môže mať vlastnú hlučnosť.");if(value("condensate")==="outside")out.push("Odvod kondenzátu von treba preveriť, aby voda neprekážala susedom alebo fasáde.");return[...new Set(out)]}
+function statusLabel(e){const inspect=inspectReasons().length>0;const complexCount=(!!opt("pipeLength","complexInstall",false)?1:0)+(!!opt("condensate","complexInstall",false)?1:0)+(value("propertyType")==="flat"&&value("flatConsent")!=="yes"?1:0)+((value("facadeRestriction")==="heritage"||value("facadeRestriction")==="strict")?1:0)+((value("outdoorPlace")==="roof"||value("flatOutdoorPlace")==="roof"||value("flatOutdoorPlace")==="facade")?1:0)+(value("neighborDistance")==="near"?1:0)+(value("heatingMode")==="main"?1:0);if(value("propertyType")==="flat"&&value("facadeRestriction")==="heritage"&&e.finalScore>=50)return"Hraničné, rozhodne obhliadka";const complex=complexCount>=2;if(e.finalScore>=80&&!inspect&&!complex)return"Veľmi vhodné riešenie";if(complex&&e.finalScore>=78)return"Vhodné, odporúčame presný návrh";if(complex&&e.finalScore>=60)return"Hraničné, rozhodne obhliadka";if(e.finalScore>=65)return"Vhodné, odporúčame presný návrh";if(e.finalScore>=50)return"Hraničné, rozhodne obhliadka";if(e.finalScore>=35)return"Skôr komfortné riešenie";return"Nutné individuálne posúdenie"}
+
+function salesNextStep(status,reasons){if(status.includes("Hraničné"))return"Najprv telefonicky overiť montážne riziká a poslať technika na obhliadku.";if(reasons.length>=3)return"Zavolať zákazníkovi, preveriť riziká a pripraviť orientačnú ponuku s podmienkou obhliadky.";return"Pripraviť orientačnú ponuku a odporučiť doplnenie fotiek pre presnejšiu cenu."}
+function salesPriorityText(){const p=value("priority");return p==="price"?"najnižšia cena":p==="quiet"?"tichá prevádzka":p==="comfort"?"komfort v lete":p==="heating"?"chladenie aj kúrenie":p==="air"?"čistejší vzduch":"vyvážený kompromis"}
+
+function metric(label,value,note=""){return`<div class="metric"><span>${label}</span><strong>${value}</strong>${note?`<small>${note}</small>`:""}</div>`}
+function renderResult(){document.getElementById("brandsPanelDynamic")?.remove();document.getElementById("riskPanelDynamic")?.remove();questionBox.style.display="none";resultBox.style.display="block";leadBox.style.display="none";progressBar.style.width="100%";const e=estimate();const status=statusLabel(e);const reasons=inspectReasons();kpiPower.textContent=e.coolingKw.toFixed(1).replace(".",",")+" kW";kpiPowerNote.textContent=e.heatingNeeded?"chladenie + kúrenie":"hlavne chladenie";kpiSystem.textContent=e.sys.label;kpiSystemNote.textContent=e.sys.note;kpiInvestment.textContent=euro(e.price);kpiRunning.textContent=euro(e.runningCost)+" / rok";resultIntro.innerHTML=`<h3 class="result-headline">${status}</h3>`;let priority=value("priority");let intro="Na základe zadaných údajov odporúčame riešenie dimenzované podľa plochy, orientácie, tienenia, počtu miestností a spôsobu používania.";if(priority==="price")intro="Vašou prioritou je najnižšia cena. Odporúčame držať sa jednoduchšieho riešenia a nepreplácať funkcie, ktoré nevyužijete.";if(priority==="quiet")intro="Vašou prioritou je tichá prevádzka. Odporúčame tichší model a dôkladné posúdenie umiestnenia vonkajšej jednotky.";if(priority==="comfort")intro="Vašou prioritou je letný komfort. Dôležitý je správny výkon, smerovanie výduchu a vhodné umiestnenie jednotiek.";if(priority==="heating")intro="Vašou prioritou je chladenie aj kúrenie. Odporúčame model vhodný aj na vykurovanie s dobrým výkonom v chladnejšom počasí.";if(priority==="air")intro="Vašou prioritou je čistejší vzduch. Odporúčame model s lepšou filtráciou a jednoduchou údržbou filtrov.";recommendedTitle.textContent=e.sys.label+" • "+e.rooms+" miestnosť/miestnosti • približne "+e.coolingKw.toFixed(1).replace(".",",")+" kW";recommendedText.innerHTML=`<p>${intro}</p><p><strong>Výkon:</strong> orientačne ${e.coolingKw.toFixed(1).replace(".",",")} kW na chladenie${e.heatingNeeded?" a približne "+e.heatingKw.toFixed(1).replace(".",",")+" kW pri použití na kúrenie":""}.</p><p><strong>Cena:</strong> orientačne ${euro(e.price)} vrátane základnej montáže.</p><p><strong>Prevádzka:</strong> odhadovaná spotreba približne ${Math.round(e.totalKwh)} kWh ročne, teda približne ${euro(e.runningCost)} ročne / ${euro(e.monthlyCost)} mesačne.</p><p><strong>Hlučnosť:</strong> pre hlavnú miestnosť odporúčame vnútornú jednotku ${e.noiseIndoor}.</p><p><strong>Údržba:</strong> orientačne ${euro(e.serviceCost)} ročne podľa počtu jednotiek a rozsahu servisu.</p><p><strong>Fotovoltaika:</strong> ${value("fotovoltika")==="yes"?"vlastná elektrina môže znížiť reálne náklady na prevádzku.":value("fotovoltika")==="plan"?"plánovaná fotovoltika môže zlepšiť ekonomiku v budúcnosti.":"výpočet počíta s bežnou prevádzkou zo siete."}</p><p><strong>Emisie:</strong> orientačne približne ${e.co2.toFixed(2).replace(".",",")} t CO₂ ročne podľa odhadovanej spotreby elektriny.</p><p><strong>Odporúčame doplniť ďalšie údaje pre presnejší návrh.</strong></p>`;roomGrid.innerHTML="";for(let i=0;i<e.rooms;i++){const roomKw=e.roomPowers[i];const roomArea=e.roomsList[i];const div=document.createElement("div");div.className="compare-card";div.innerHTML=`<span>Miestnosť ${i+1}</span><strong>${roomKw.toFixed(1).replace(".",",")} kW</strong><small>orientačne pre ${Math.round(roomArea)} m²${e.rooms>1?" • detail miestnosti odporúčame preveriť samostatne":""}</small>`;roomGrid.appendChild(div)}positives.innerHTML="";const pos=[];if(value("shading")==="external")pos.push(["Exteriérové tienenie","Znižuje prehrievanie a môže znížiť potrebný výkon."]);if(value("outdoorPlace")==="ground")pos.push(["Dobré miesto pre vonkajšiu jednotku","Montáž býva jednoduchšia a servis dostupnejší."]);if(value("neighborDistance")==="far")pos.push(["Väčšia vzdialenosť od susedov","Nižšie riziko problémov s hlučnosťou."]);if(value("useHeating")==="yes"||value("useHeating")==="occasional")pos.push(["Možnosť kúrenia","Klimatizácia môže pomôcť aj pri kúrení v prechodnom období."]);if(value("goal")==="business")pos.push(["Firemný alebo prevádzkový priestor","Výpočet počíta s vyššou tepelnou záťažou ľudí a techniky."]);if(value("systemPreference")==="multi")pos.push(["Čistejšie riešenie fasády","Multi-split používa jednu vonkajšiu jednotku pre viac miestností."]);if(value("windowSize")==="small"||value("windowSize")==="normal")pos.push(["Okná bez extrémnej záťaže","Veľkosť okien podľa odpovede výrazne nezvyšuje potrebu výkonu."]);if(value("overheat")==="none"||value("overheat")==="light")pos.push(["Priestor sa neprehrieva výrazne","To znižuje riziko poddimenzovania klimatizácie."]);if(!pos.length)pos.push(["Možnosť presného návrhu","Po doplnení fotiek sa dá riešenie lepšie posúdiť."]);pos.forEach(x=>{const div=document.createElement("div");div.className="human-item";div.innerHTML="✓ "+x[0]+"<small>"+x[1]+"</small>";positives.appendChild(div)});checks.innerHTML="";const chk=[];reasons.forEach(r=>chk.push(["Preverenie",r]));if(value("systemPreference")==="multi")chk.push(["Multi-split","Treba preveriť trasy potrubí ku každej vnútornej jednotke."]);if(value("propertyType")==="flat")chk.push(["Byt / fasáda","Treba preveriť pravidlá domu, balkón, fasádu a súhlas správcu."]);if(value("quiet")==="critical")chk.push(["Hlučnosť","Do spálne odporúčame vyberať veľmi tichú vnútornú jednotku."]);if(value("pipeLength")==="long"||value("pipeLength")==="unknown")chk.push(["Trasa potrubia","Treba preveriť dĺžku trasy medzi vnútornou a vonkajšou časťou."]);if(value("condensate")==="pump"||value("condensate")==="unknown")chk.push(["Odvod kondenzátu","Treba preveriť, kam bude odvádzaná voda vznikajúca pri chladení."]);if(!chk.length)chk.push(["Montáž","Pre presnú ponuku stačí doplniť fotky miestností a miesta pre vonkajšiu jednotku."]);chk.forEach(x=>{const div=document.createElement("div");div.className="human-item";div.innerHTML="• "+x[0]+"<small>"+x[1]+"</small>";checks.appendChild(div)});economyGrid.innerHTML=metric("Ekonomická trieda",euro(e.economyPrice),"základné riešenie")+metric("Stredná trieda",euro(e.middlePrice),"odporúčaný kompromis")+metric("Prémiová trieda",euro(e.premiumPrice),"tichší model, lepšia filtrácia alebo výbava")+metric("Pripravenosť montáže",e.preparedScore+" %","miesto, elektrina, hlučnosť a typ systému")+metric("Ročná spotreba",Math.round(e.totalKwh)+" kWh","chladenie"+(e.heatingNeeded?" + kúrenie":""))+metric("Ročné náklady",euro(e.runningCost),"pri cene elektriny 0,23 €/kWh")+metric("Mesačné náklady",euro(e.monthlyCost),"orientačný priemer za rok")+metric("Odhad CO₂",e.co2.toFixed(2).replace(".",",")+" t/rok","podľa spotreby elektriny");
+
+const climateEnergyYears10=10;
+const climateEnergyYears15=15;
+energyPriceMetrics.innerHTML =
+  energyMetric("Koeficient rastu cien elektriny",(ENERGY_INFLATION_FACTOR*100).toFixed(0)+" % ročne","Použitý pri orientačnom výpočte.")+
+  energyMetric("Prevádzka dnes",euro(e.monthlyCost)+" / mesiac",euro(e.runningCost)+" ročne pri dnešnej cene elektriny.")+
+  energyMetric("Mesačne o 10 rokov",euro(energyFutureValue(e.monthlyCost, climateEnergyYears10))+" / mesiac",energyScenarioNote(climateEnergyYears10))+
+  energyMetric("Mesačne o 15 rokov",euro(energyFutureValue(e.monthlyCost, climateEnergyYears15))+" / mesiac",energyScenarioNote(climateEnergyYears15))+
+  energyMetric("Prevádzka za 15 rokov spolu",euro(energyLifetimeValue(e.runningCost, climateEnergyYears15)),"Súčet ročných nákladov pri raste ceny elektriny o 4 % ročne.");
+const pvText=value("fotovoltika")==="yes"?"Máte fotovoltiku. Pri častej prevádzke alebo kúrení klimatizáciou môže časť spotreby pokryť vlastná elektrina.":value("fotovoltika")==="plan"?"Plánovaná fotovoltika môže do budúcna zlepšiť ekonomiku prevádzky klimatizácie.":value("fotovoltika")==="no"?"Prevádzka je počítaná ako bežná spotreba zo siete.":"Vplyv fotovoltiky nie je započítaný, pretože odpoveď nie je istá.";
+pvGrid.innerHTML=metric("Vplyv fotovoltiky",value("fotovoltika")==="yes"?"započítaný":value("fotovoltika")==="plan"?"čiastočne započítaný":"nezapočítaný",pvText)+metric("Veľkosť FVE",value("pvSize")==="small"?"do 5 kWp":value("pvSize")==="medium"?"5 – 10 kWp":value("pvSize")==="large"?"nad 10 kWp":value("pvSize")==="unknown"?"neviem":"nezadané","väčšia FVE zlepšuje ekonomiku dennej prevádzky")+metric("Ekonomické skóre",e.economyScore+" / 100","fotovoltika pridáva bonus hlavne pri kúrení alebo častej prevádzke");
+const heatingSuitability=e.heatingNeeded?(value("heatingMode")==="main"?"hlavný zdroj len po presnom návrhu":value("heatingMode")==="winter"?"vhodné po presnom návrhu":e.coolingKw<=5?"vhodné ako doplnkové kúrenie":e.coolingKw<=9?"vhodné po presnom návrhu":"vyžaduje presný návrh"):"nevyužíva sa";
+const heatingText=e.heatingNeeded?"Klimatizácia môže slúžiť na prikurovanie alebo doplnkové kúrenie. Pri hlavnom zdroji kúrenia treba preveriť výkon v chladnom počasí, umiestnenie jednotiek a komfort prúdenia vzduchu.":"Použitie na kúrenie nebolo zvolené. Výsledok je zameraný hlavne na chladenie.";
+heatingGrid.innerHTML=metric("Vhodnosť kúrenia",heatingSuitability,heatingText)+metric("Odhad spotreby pri kúrení",Math.round(e.heatingKwh)+" kWh / rok",e.heatingNeeded?"orientačný doplnkový výpočet":"nezapočítané")+metric("Výkon pri kúrení",e.heatingNeeded?e.heatingKw.toFixed(1).replace(".",",")+" kW":"nezapočítané","orientačný odhad pre klimatizáciu s kúrením");
+
+const flatText=value("propertyType")==="flat"?(value("flatConsent")==="yes"?"Súhlas je podľa odpovede vyriešený.":"Pred montážou treba preveriť pravidlá domu, fasádu, balkón, hluk a odvod kondenzátu."):"Netýka sa, nejde o byt.";
+const businessText=(value("goal")==="business"||value("propertyType")==="office"||value("propertyType")==="shop")?(value("businessHours")==="long"?"Dlhá denná prevádzka zvyšuje spotrebu a nároky na presnejší návrh.":value("businessHours")==="normal"?"Bežná firemná prevádzka, spotreba je mierne navýšená.":"Kratšia prevádzka alebo bežné využitie."):"Netýka sa, nejde o prevádzku.";
+permissionGrid.innerHTML=metric("Byt / súhlas",value("propertyType")==="flat"?(value("flatConsent")==="yes"?"súhlas potvrdený":"treba preveriť"):"netýka sa",flatText)+metric("Umiestnenie pri byte",value("flatOutdoorPlace")==="balcony"?"balkón":value("flatOutdoorPlace")==="loggia"?"lodžia":value("flatOutdoorPlace")==="facade"?"fasáda":value("flatOutdoorPlace")==="roof"?"strecha":value("flatOutdoorPlace")==="unknown"?"neviem":"netýka sa","pri byte zásadne ovplyvňuje realizovateľnosť")+metric("Prevádzkové hodiny",value("businessHours")==="long"?"viac ako 8 h denne":value("businessHours")==="normal"?"4 – 8 h denne":value("businessHours")==="short"?"do 4 h denne":"netýka sa",businessText);
+const businessTypeLabel=value("businessType")==="office"?"kancelária":value("businessType")==="shop"?"obchod / showroom":value("businessType")==="restaurant"?"reštaurácia / kaviareň":value("businessType")==="salon"?"kaderníctvo / salón":value("businessType")==="workshop"?"servis / dielňa":value("businessType")==="warehouse"?"sklad":"netýka sa";
+businessPvDetailGrid.innerHTML=metric("Typ prevádzky",businessTypeLabel,value("businessType")==="notBusiness"?"domácnosť alebo byt":"typ prevádzky ovplyvňuje tepelnú záťaž")+metric("Režim kúrenia",value("heatingMode")==="main"?"hlavný zdroj":value("heatingMode")==="winter"?"väčšinu zimy":value("heatingMode")==="transition"?"jar/jeseň":value("heatingMode")==="occasional"?"občas":"nevyužíva sa","určuje spotrebu a vhodnosť klimatizácie na kúrenie");riskDetailGrid.innerHTML=metric("Fasáda / pravidlá",value("facadeRestriction")==="heritage"?"pamiatkovo chránená":value("facadeRestriction")==="strict"?"prísne pravidlá":value("facadeRestriction")==="unknown"?"neviem":"bez obmedzenia / netýka sa","pri byte môže rozhodovať o realizovateľnosti")+metric("Výklad / dvere",value("businessDoors")==="shopWindow"?"veľký výklad":value("businessDoors")==="frequentDoors"?"časté otváranie dverí":value("businessDoors")==="both"?"výklad aj časté dvere":value("businessDoors")==="closed"?"väčšinou zatvorené":"netýka sa","pri prevádzke ovplyvňuje tepelnú záťaž");noiseServiceGrid.innerHTML=metric("Odporúčaná hlučnosť vnútornej jednotky",e.noiseIndoor,"spálňa/detská izba vyžaduje tichší model")+metric("Vonkajšia časť",e.noiseOutdoor,"podľa vzdialenosti od susedov, okien alebo spálne")+metric("Odporúčaná údržba",euro(e.serviceCost)+" / rok","čistenie filtrov a servisná kontrola")+metric("Počet vnútorných jednotiek",e.rooms+" ks","podľa počtu riešených miestností");const multiPrice=Math.round((1850+e.rooms*760+e.coolingKw*300)*1.18+Number(opt("pipeLength","pipeCost",0))+Number(opt("condensate","condensateCost",0)));const singlePrice=Math.round((e.rooms*1250+e.coolingKw*230)+Number(opt("pipeLength","pipeCost",0))*e.rooms*.6+Number(opt("condensate","condensateCost",0)));splitCompareGrid.innerHTML=metric("Multi-split",euro(multiPrice),"jedna vonkajšia časť, čistejšia fasáda, zvyčajne drahšie")+metric("Viac single-split jednotiek",euro(singlePrice),e.rooms+" vonkajších častí, často lacnejšie a servisne jednoduchšie")+metric("Rozdiel ceny",euro(Math.abs(multiPrice-singlePrice)),multiPrice>singlePrice?"multi-split vychádza drahšie":"multi-split vychádza podobne alebo lacnejšie")+metric("Odporúčanie",value("systemPreference")==="multi"?"multi-split preveriť obhliadkou":"porovnať obe riešenia","finálne rozhodnutie závisí od trasy potrubí a možností fasády");infoGrid.innerHTML=metric("Fotky miestností","potrebné","okná, orientácia, tienenie")+metric("Vonkajšia časť klimatizácie","potrebné","balkón, fasáda, strecha alebo dvor")+metric("Elektrické napájanie","preveriť","zásuvka, istič, trasa kábla")+metric("Trasy potrubí","preveriť","hlavne pri multi-splite")+metric("Odvod kondenzátu","preveriť","odpad, fasáda, balkón alebo čerpadlo")+metric("Súhlas / pravidlá domu","preveriť","hlavne pri byte, fasáde alebo balkóne")+metric("Výklad / otváranie dverí","preveriť","hlavne pri obchode, salóne alebo prevádzke");resultSummary.textContent="Predbežný výsledok: "+status+". Odporúčané riešenie: "+e.sys.label+", približný výkon "+e.coolingKw.toFixed(1).replace(".",",")+" kW.";
+const brandClass=e.price<3000?"Ekonomická trieda":e.price<5000?"Stredná trieda":"Prémiová trieda";
+const brands=brandClass==="Ekonomická trieda"?"Midea, Gree, Sinclair":brandClass==="Stredná trieda"?"LG, Samsung, Hisense":"Daikin, Mitsubishi Electric, Panasonic";
+const brandsPanel=document.createElement("div");
+brandsPanel.id="brandsPanelDynamic";
+brandsPanel.className="panel";
+brandsPanel.innerHTML="<h3>Odporúčané značky</h3><div class='human-item'>"+brandClass+"<small>"+brands+"</small></div>";
+resultBox.insertBefore(brandsPanel,resultSummary);
+
+const riskPanel=document.createElement("div");
+riskPanel.id="riskPanelDynamic";
+riskPanel.className="panel";
+riskPanel.innerHTML="<h3>Na čo si dať pozor</h3><div class='human-list'>"+
+(reasons.length?reasons.map(r=>"<div class='human-item'>• "+r+"</div>").join(""):"<div class='human-item'>Bez výrazných rizík podľa zadaných údajov.</div>")+
+"</div>";
+resultBox.insertBefore(riskPanel,resultSummary);
+
+resultWarning.textContent=reasons.length?"Vyžaduje preverenie: "+reasons[0]:"Bez výrazného rizika podľa zadaných údajov."}
+backBtn.onclick=()=>{if(!historyStack.length)return;currentKey=historyStack.pop();renderStep()};restartBtn.onclick=()=>{Object.keys(answers).forEach(k=>delete answers[k]);historyStack.length=0;currentKey="goal";renderStep()};continueLeadBtn.onclick=()=>{resultBox.style.display="none";leadBox.style.display="block"};backToResultBtn.onclick=()=>{leadBox.style.display="none";resultBox.style.display="block"};saveLeadBtn.onclick=()=>{const fields=[["Meno",leadName.value],["Telefón",leadPhone.value],["Email",leadEmail.value],["Adresa",leadAddress.value],["Poznámka",leadNote.value],["Fotka miestnosti",leadRoomPhoto.files[0]?.name||"nepriložené"],["Fotka vonkajšieho miesta",leadOutdoorPhoto.files[0]?.name||"nepriložené"],["Fotka elektriny",leadElectricPhoto.files[0]?.name||"nepriložené"]];leadSummary.innerHTML=fields.map(f=>metric(f[0],f[1]||"nezadané")).join("")};renderStep();
+
+saveLeadBtn.onclick=()=>{const e=estimate();const lead={kontakt:{meno:safeJsonText(leadName.value),telefon:safeJsonText(leadPhone.value),email:safeJsonText(leadEmail.value),adresa:safeJsonText(leadAddress.value),poznamka:safeJsonText(leadNote.value)},vysledok:{status:statusLabel(e),vykonKw:Number(e.coolingKw.toFixed(1)),typSystemu:e.sys.label,cenaOdhad:Math.round(e.price),rocnaPrevadzka:Math.round(e.runningCost),mesacnaPrevadzka:Math.round(e.monthlyCost),pripravenost:e.preparedScore},odpovede:answers,subory:{miestnost:leadRoomPhoto.files[0]?leadRoomPhoto.files[0].name:null,vonkajsiaJednotka:leadOutdoorPhoto.files[0]?leadOutdoorPhoto.files[0].name:null,elektrina:leadElectricPhoto.files[0]?leadElectricPhoto.files[0].name:null}};leadSummary.innerHTML=metric("Meno",leadName.value||"nezadané")+metric("Telefón",leadPhone.value||"nezadané")+metric("Email",leadEmail.value||"nezadané")+metric("Adresa",leadAddress.value||"nezadané")+metric("Poznámka",leadNote.value||"bez poznámky")+metric("Fotka miestnosti",leadRoomPhoto.files[0]?leadRoomPhoto.files[0].name:"nepriložená")+metric("Fotka vonkajšej jednotky",leadOutdoorPhoto.files[0]?leadOutdoorPhoto.files[0].name:"nepriložená")+metric("Fotka elektriny",leadElectricPhoto.files[0]?leadElectricPhoto.files[0].name:"nepriložená");leadJsonExport.value=JSON.stringify(lead,null,2)};
+
+
+saveLeadBtn.onclick=()=>{const e=estimate();const status=statusLabel(e);const reasons=inspectReasons();const topRisks=reasons.slice(0,5);const nextStep=salesNextStep(status,reasons);const lead={kontakt:{meno:safeJsonText(leadName.value),telefon:safeJsonText(leadPhone.value),email:safeJsonText(leadEmail.value),adresa:safeJsonText(leadAddress.value),poznamka:safeJsonText(leadNote.value)},obchod:{priorita:salesPriorityText(),status,hlavneRizika:topRisks,odporucanyDalsiKrok:nextStep},vysledok:{vykonKw:Number(e.coolingKw.toFixed(1)),typSystemu:e.sys.label,cenaOdhad:Math.round(e.price),rocnaPrevadzka:Math.round(e.runningCost),mesacnaPrevadzka:Math.round(e.monthlyCost),pripravenost:e.preparedScore,finalScore:e.finalScore},odpovede:answers,subory:{miestnost:leadRoomPhoto.files[0]?leadRoomPhoto.files[0].name:null,vonkajsiaJednotka:leadOutdoorPhoto.files[0]?leadOutdoorPhoto.files[0].name:null,elektrina:leadElectricPhoto.files[0]?leadElectricPhoto.files[0].name:null}};leadSummary.innerHTML=metric("Meno",leadName.value||"nezadané")+metric("Telefón",leadPhone.value||"nezadané")+metric("Email",leadEmail.value||"nezadané")+metric("Adresa",leadAddress.value||"nezadané")+metric("Poznámka",leadNote.value||"bez poznámky")+metric("Fotka miestnosti",leadRoomPhoto.files[0]?leadRoomPhoto.files[0].name:"nepriložená")+metric("Fotka vonkajšej jednotky",leadOutdoorPhoto.files[0]?leadOutdoorPhoto.files[0].name:"nepriložená")+metric("Fotka elektriny",leadElectricPhoto.files[0]?leadElectricPhoto.files[0].name:"nepriložená");if(typeof salesSummary!=="undefined")salesSummary.innerHTML=metric("Priorita",salesPriorityText())+metric("Status",status)+metric("Hlavné riziká",topRisks.length?topRisks.join(" • "):"bez výrazných rizík")+metric("Odporúčaný ďalší krok",nextStep);leadJsonExport.value=JSON.stringify(lead,null,2)};
+if(typeof copyJsonBtn!=="undefined")copyJsonBtn.onclick=async()=>{if(!leadJsonExport.value)saveLeadBtn.click();try{await navigator.clipboard.writeText(leadJsonExport.value);copyJsonBtn.textContent="Prehľad skopírovaný";setTimeout(()=>copyJsonBtn.textContent="Kopírovať prehľad",1600)}catch(e){leadJsonExport.select();document.execCommand("copy");copyJsonBtn.textContent="Prehľad skopírovaný";setTimeout(()=>copyJsonBtn.textContent="Kopírovať prehľad",1600)}};
+
+</script>
+
+<footer class="ec-final-footer">
+  <div class="ec-final-footer__grid">
+    <nav class="ec-final-footer__col" aria-label="Zákaznícka podpora">
+      <strong>Zákaznícka podpora</strong>
+      <a href="/o-produkte">O produkte</a>
+      <a href="/#vystup">Ukážka výstupu</a>
+      <a href="/cennik">Cenník</a>
+      <a href="/formular">Demo formulár</a>
+      <a href="/integracia">Vloženie na web</a>
+      <a href="/faq">Najčastejšie otázky</a>
+      <a href="/kontakt">Kontakt</a>
+    </nav>
+    <nav class="ec-final-footer__col" aria-label="Dôležité informácie">
+      <strong>Dôležité informácie</strong>
+      <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>
+      <a href="/gdpr">GDPR</a>
+      <a href="/cookies">Cookies</a>
+      <a href="/obchodne-podmienky">Obchodné podmienky</a>
+      <a href="/reklamacne-podmienky">Reklamačné podmienky</a>
+      <a href="/spracovanie-udajov">Spracovanie údajov</a>
+      <a href="/vylucenie-zodpovednosti">Vylúčenie zodpovednosti</a>
+    </nav>
+    <div class="ec-final-footer__col ec-final-footer__contact">
+      <strong>Prevádzkovateľ</strong>
+      <p>Roman Babčan INkarus<br>Tajov 265, 976 34 Tajov</p>
+      <p>IČO: 37 328 344<br>DIČ: 1020059920<br>IČ DPH: SK1020059920</p>
+      <p><a href="tel:+421917859206">+421 917 859 206</a><br><a href="mailto:info@ecoscout.sk">info@ecoscout.sk</a></p>
+    </div>
+  </div>
+  <div class="ec-final-footer__bottom">© 2026 EcoScout. Všetky práva vyhradené.</div>
+</footer>
+
+
+<button class="ec-cookie-fab" id="ecCookieFab" type="button" aria-label="Upraviť nastavenie cookies">🍪</button>
+<div class="ec-cookie-banner" id="ecCookieBanner" role="dialog" aria-live="polite" aria-label="Nastavenie cookies">
+  <div class="ec-cookie-content">
+    <div class="ec-cookie-text">
+      <h3>Používame cookies</h3>
+      <p>Cookies používame na správne fungovanie webu, základné meranie návštevnosti a zlepšovanie služieb.</p>
+    </div>
+    <div class="ec-cookie-actions">
+      <button class="ec-cookie-btn" type="button" data-cookie-settings>Nastavenia</button>
+      <button class="ec-cookie-btn" type="button" data-cookie-necessary>Len nevyhnutné</button>
+      <button class="ec-cookie-btn primary" type="button" data-cookie-all>Prijať všetko</button>
+    </div>
+  </div>
+  <div class="ec-cookie-settings" id="ecCookieSettings">
+    <label class="ec-cookie-option"><input type="checkbox" checked disabled> Nevyhnutné cookies – potrebné na fungovanie webu.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieAnalytics"> Analytické cookies – pomáhajú nám zlepšovať web.</label>
+    <label class="ec-cookie-option"><input type="checkbox" id="ecCookieMarketing"> Marketingové cookies – pomáhajú vyhodnocovať kampane.</label>
+    <div class="ec-cookie-actions settings-actions">
+      <button class="ec-cookie-btn primary" type="button" data-cookie-save>Uložiť nastavenie</button>
+      <a class="ec-cookie-btn" href="/cookies">Viac informácií</a>
+    </div>
+  </div>
+</div>
+<script is:inline>
+(() => {
+  const key = 'ecoscout_cookie_choice_v3';
+  const banner = document.getElementById('ecCookieBanner');
+  const fab = document.getElementById('ecCookieFab');
+  const settings = document.getElementById('ecCookieSettings');
+  if (!banner || !fab) return;
+  const saved = localStorage.getItem(key);
+  const showFab = () => fab.classList.add('is-visible');
+  const hideBanner = () => banner.classList.remove('is-visible');
+  const showBanner = () => { banner.classList.add('is-visible'); fab.classList.remove('is-visible'); };
+  const save = (value) => { localStorage.setItem(key, JSON.stringify(value)); hideBanner(); showFab(); };
+  if (saved) showFab(); else showBanner();
+  fab.addEventListener('click', showBanner);
+  banner.querySelector('[data-cookie-all]')?.addEventListener('click', () => save({necessary:true, analytics:true, marketing:true}));
+  banner.querySelector('[data-cookie-necessary]')?.addEventListener('click', () => save({necessary:true, analytics:false, marketing:false}));
+  banner.querySelector('[data-cookie-settings]')?.addEventListener('click', () => settings?.classList.toggle('is-open'));
+  banner.querySelector('[data-cookie-save]')?.addEventListener('click', () => save({
+    necessary:true,
+    analytics: Boolean(document.getElementById('ecCookieAnalytics')?.checked),
+    marketing: Boolean(document.getElementById('ecCookieMarketing')?.checked)
+  }));
+})();
+</script>
+
+</body>
+</html>
